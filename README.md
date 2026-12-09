@@ -6,17 +6,22 @@ Universidad Popular del Cesar – Seccional Aguachica.
 
 ## Estado actual
 
-Etapa 2: inicialización del entorno tecnológico. Se conserva la arquitectura
-aprobada y se configuran npm Workspaces, TypeScript, Vite, ESLint y Prettier.
+Fase 3: configuración base del frontend. Se conserva la arquitectura aprobada,
+con React, Ionic, TypeScript y Vite, navegación web, estilos globales, componentes
+reutilizables, variables de entorno y cliente HTTP preparado.
 
-Las entradas de los tres paquetes están vacías y permiten verificar la compilación.
-El HTML de la PWA no contiene una interfaz. React, Ionic y Express están instalados,
-pero todavía no se montan componentes ni se inicia un servidor HTTP.
+El frontend muestra una pantalla provisional en `/`, una verificación de navegación
+en `/verification` y una página para direcciones desconocidas. La prueba de interacción
+solo modifica estado local de React; no guarda datos ni consulta el backend.
+Las entradas de API y shared siguen vacías y no se inicia un servidor HTTP de backend.
 
 El manifest, el Service Worker, la instalación de la PWA y el funcionamiento sin
 conexión quedan pendientes de una etapa autorizada posteriormente, al igual que
-las interfaces, funcionalidades, pruebas funcionales, autenticación y bases de datos.
+las interfaces definitivas, funcionalidades de negocio, autenticación y bases de datos.
 El proyecto está destinado a la web multiplataforma; no incluye tecnologías nativas.
+
+Consulta [la arquitectura del frontend](docs/architecture/frontend.md) para ver los
+archivos de esta fase, las decisiones, las pruebas y sus límites.
 
 ## Requisitos
 
@@ -58,7 +63,7 @@ Ejecutar desde la raíz:
 
 | Comando                                   | Resultado                                                                  |
 | ----------------------------------------- | -------------------------------------------------------------------------- |
-| `npm run dev` o `npm run dev:pwa`         | Inicia Vite en `http://127.0.0.1:5173`; la página está vacía.              |
+| `npm run dev` o `npm run dev:pwa`         | Inicia el frontend provisional en `http://127.0.0.1:5173`.                 |
 | `npm run dev:api`                         | Observa la entrada TypeScript de la API; todavía no abre un puerto HTTP.   |
 | `npm run dev:shared`                      | Compila el paquete compartido y observa sus cambios.                       |
 | `npm run build`                           | Compila primero shared, luego API y finalmente PWA.                        |
@@ -76,6 +81,37 @@ Los procesos de desarrollo se ejecutan en terminales separadas y se detienen con
 `Ctrl+C`. Antes de consumir contratos de `@u-scan/shared`, ejecutar `npm run build`
 y mantener `npm run dev:shared` en otra terminal durante su edición.
 
+## Entorno y pruebas del frontend
+
+La configuración predeterminada permite iniciar el frontend sin un archivo `.env`.
+Para personalizarla, copiar `apps/pwa/.env.example` a `apps/pwa/.env.local` y reiniciar
+Vite. `VITE_API_BASE_URL` vale `/api` por defecto y `VITE_HTTP_TIMEOUT_MS`, `10000`.
+Las variables `VITE_*` son públicas: no deben contener secretos. No hay proxy ni
+conexión al backend en esta fase.
+
+```sh
+npm run build --workspace=@u-scan/pwa
+npm run test --workspace=@u-scan/pwa
+npm run test:e2e --workspace=@u-scan/pwa
+```
+
+Las pruebas de navegador inician y cierran su propio Vite; el puerto 5173 debe estar
+libre. Para instalar el Chromium de Playwright en un equipo nuevo:
+
+```sh
+npm exec --workspace=@u-scan/pwa -- playwright install chromium
+```
+
+En Windows también se puede usar Edge ya instalado, sin descargar otro navegador:
+
+```powershell
+$env:PLAYWRIGHT_CHANNEL = 'msedge'
+npm run test:e2e --workspace=@u-scan/pwa
+```
+
+`npm run check` comprueba formato, lint, tipos y compilación. Las pruebas unitarias
+y de navegador se ejecutan por separado con los comandos anteriores.
+
 ## Decisiones de configuración
 
 - Tres workspaces privados y módulos ESM en todo el repositorio.
@@ -85,6 +121,9 @@ y mantener `npm run dev:shared` en otra terminal durante su edición.
   (`>=4.8.4 <6.1.0`), en lugar de instalar TypeScript 7.
 - React 19.3.1 satisface el rango de Ionic React 9.0.15 (`^18 || ^19`).
 - Vite 8.4.2 y su plugin React 6.3.1 tienen versiones principales compatibles.
+- React Router DOM 7.18.7 gestiona la navegación del navegador. Ionic proporciona
+  `IonApp`, `IonPage` e `IonContent`; no se utiliza el adaptador `@ionic/react-router`
+  que exige React Router 6. No se implementan pilas ni transiciones nativas.
 - ESLint usa configuración plana, reglas recomendadas de TypeScript y React, y
   eslint-config-prettier para evitar conflictos con el formateador.
 - Git excluye dependencias, compilaciones, cachés y archivos de entorno; normaliza
@@ -115,3 +154,17 @@ Comprobaciones realizadas con Node.js 24.14.0 y npm 11.9.0:
 Estas comprobaciones validan el entorno tecnológico. Aún no hay una aplicación
 funcional ni pruebas de interfaces, accesibilidad, instalación PWA o lógica de negocio.
 Los servidores temporales usados para la verificación se cerraron al terminar.
+
+## Verificación de la fase 3
+
+- 31 pruebas de entorno y cliente HTTP correctas, con respuestas simuladas.
+- 7 pruebas de navegador correctas en Edge/Chromium: teclado, foco, rutas, historial,
+  recarga directa, pantalla desconocida, reflujo, colores y accesibilidad automática.
+- Cero infracciones detectadas por axe en las reglas WCAG A/AA seleccionadas. Esta
+  comprobación no equivale a una certificación de conformidad WCAG 2.2 AA.
+- Árbol de dependencias válido y auditoría npm con cero vulnerabilidades conocidas.
+- Compilación correcta. Vite advierte de un bloque JavaScript principal de alrededor
+  de 1.4 MB (319 kB comprimidos con gzip); queda pendiente optimizar la carga antes
+  de una publicación de producción.
+
+Los detalles y límites están en [la documentación del frontend](docs/architecture/frontend.md).
