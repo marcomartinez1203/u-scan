@@ -23,7 +23,7 @@ export default defineConfig([
     languageOptions: { globals: globals.browser },
   },
   {
-    files: ['apps/api/**/*.ts', '**/*.config.{js,ts}'],
+    files: ['apps/api/**/*.ts', '**/*.config.{js,ts}', '**/scripts/*.mjs'],
     languageOptions: { globals: globals.node },
   },
   prettier,

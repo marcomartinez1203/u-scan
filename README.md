@@ -6,22 +6,62 @@ Universidad Popular del Cesar – Seccional Aguachica.
 
 ## Estado actual
 
-Fase 3: configuración base del frontend. Se conserva la arquitectura aprobada,
-con React, Ionic, TypeScript y Vite, navegación web, estilos globales, componentes
-reutilizables, variables de entorno y cliente HTTP preparado.
+La fase 7 implementó el modelo relacional en Supabase. Las 15 tablas del esquema privado `uscan` tienen RLS. Express ofrece el catálogo de las cuatro dimensiones en `GET /api/v1/stations` con una sesión autorizada. Para revisar el despliegue ejecuta `npm run check:schema --workspace=@u-scan/api`. [Modelo y diccionario](docs/database/relational-model.md) · [Implementación y pruebas](docs/database/phase-7.md)
+
+En la fase 5 la API Express expone `GET /api/v1/health`. Vite Plugin PWA genera
+el manifest y el Service Worker de producción.
+U-Scan usa modo standalone, iconos provisionales, caché limitada a recursos estáticos,
+detección de conexión, una pantalla offline y actualizaciones con confirmación.
 
 El frontend muestra una pantalla provisional en `/`, una verificación de navegación
 en `/verification` y una página para direcciones desconocidas. La prueba de interacción
 solo modifica estado local de React; no guarda datos ni consulta el backend.
-Las entradas de API y shared siguen vacías y no se inicia un servidor HTTP de backend.
+Para probar la comunicación en desarrollo, ejecuta `npm run dev:api` y
+`npm run dev:pwa` en terminales distintas. Abre
+`http://127.0.0.1:5173/api/v1/health` para ver el JSON servido por Express a través de Vite.
+La [guía del backend](docs/architecture/backend.md) describe el entorno, el contrato y las pruebas.
 
-El manifest, el Service Worker, la instalación de la PWA y el funcionamiento sin
-conexión quedan pendientes de una etapa autorizada posteriormente, al igual que
-las interfaces definitivas, funcionalidades de negocio, autenticación y bases de datos.
-El proyecto está destinado a la web multiplataforma; no incluye tecnologías nativas.
+La fase 6 prepara los clientes Supabase de la API y la PWA. Los campos del proyecto
+se completan en `apps/api/.env` y `apps/pwa/.env.local`. Con esos valores,
+`npm run check:supabase --workspace=@u-scan/api` verifica Auth y PostgreSQL por
+separado. En la prueba de integración, Auth respondió con los ajustes públicos del
+proyecto y PostgreSQL devolvió `1` a través del pooler de sesión con TLS verificado.
+Consulta la [guía de Supabase y RLS](docs/database/supabase.md).
 
 Consulta [la arquitectura del frontend](docs/architecture/frontend.md) para ver los
 archivos de esta fase, las decisiones, las pruebas y sus límites.
+
+La [guía PWA](docs/architecture/pwa.md) detalla instalación en Android, iOS y escritorio,
+despliegue HTTPS, caché, actualizaciones y el inventario de archivos de la fase 4.
+
+## Probar la PWA
+
+El Service Worker está desactivado con `npm run dev:pwa`. Para probarlo, usar producción:
+
+```sh
+npm run build --workspace=@u-scan/pwa
+npm run preview --workspace=@u-scan/pwa
+```
+
+Abrir `http://127.0.0.1:4173` en una ventana normal de Chrome o Edge, esperar el registro
+y usar la opción de instalar aplicación del navegador. Visitar al menos una vez con
+conexión antes de probar el modo offline. Los navegadores permiten Service Workers
+en loopback para desarrollo; en un teléfono se necesita una URL HTTPS con certificado
+válido. Una dirección HTTP de la red local no sustituye ese requisito.
+
+En Android, usar la opción de instalar de Chrome; en iPhone/iPad, abrir la URL HTTPS
+en Safari y elegir Compartir → Añadir a pantalla de inicio. Los nombres de las opciones
+pueden variar según la versión del navegador. No se ha publicado un sitio remoto.
+
+Para las pruebas automatizadas de producción en Windows con Edge instalado, detener
+primero cualquier preview que ocupe el puerto 4173:
+
+```powershell
+$env:PLAYWRIGHT_CHANNEL = 'msedge'
+npm run test:pwa --workspace=@u-scan/pwa
+```
+
+Este comando compila, inicia preview, ejecuta las pruebas y cierra el servidor.
 
 ## Requisitos
 
@@ -51,7 +91,7 @@ en `.npm-cache/` dentro del proyecto y se excluye de Git.
 | `apps/pwa`            | Cliente web React e Ionic, organizado por funcionalidades.         |
 | `apps/api`            | Backend Node.js y Express, organizado por módulos y capas futuras. |
 | `packages/shared`     | Tipos, constantes y esquemas compartidos, todavía sin implementar. |
-| `supabase/migrations` | Carpeta reservada; no hay configuración ni conexión.               |
+| `supabase/migrations` | Migraciones SQL versionadas del esquema relacional.                |
 | `docs`                | Arquitectura, requisitos, base de datos, API y pruebas.            |
 
 Los archivos `.gitkeep` conservan las carpetas vacías en Git. Pueden retirarse cuando
@@ -61,21 +101,21 @@ la carpeta correspondiente tenga contenido real.
 
 Ejecutar desde la raíz:
 
-| Comando                                   | Resultado                                                                  |
-| ----------------------------------------- | -------------------------------------------------------------------------- |
-| `npm run dev` o `npm run dev:pwa`         | Inicia el frontend provisional en `http://127.0.0.1:5173`.                 |
-| `npm run dev:api`                         | Observa la entrada TypeScript de la API; todavía no abre un puerto HTTP.   |
-| `npm run dev:shared`                      | Compila el paquete compartido y observa sus cambios.                       |
-| `npm run build`                           | Compila primero shared, luego API y finalmente PWA.                        |
-| `npm run typecheck`                       | Comprueba los tipos de los tres workspaces y la configuración de Vite.     |
-| `npm run lint`                            | Ejecuta ESLint sin permitir advertencias.                                  |
-| `npm run format`                          | Aplica Prettier.                                                           |
-| `npm run format:check`                    | Comprueba el formato sin modificar archivos.                               |
-| `npm run check`                           | Comprueba formato, lint, tipos y compilación.                              |
-| `npm run preview --workspace=@u-scan/pwa` | Sirve la compilación web en `http://127.0.0.1:4173`.                       |
-| `npm run start --workspace=@u-scan/api`   | Ejecuta la entrada compilada; actualmente termina sin iniciar un servidor. |
-| `npm ls --all`                            | Comprueba el árbol de dependencias y sus relaciones.                       |
-| `npm audit`                               | Consulta las vulnerabilidades conocidas del árbol instalado.               |
+| Comando                                   | Resultado                                                              |
+| ----------------------------------------- | ---------------------------------------------------------------------- |
+| `npm run dev` o `npm run dev:pwa`         | Inicia el frontend provisional en `http://127.0.0.1:5173`.             |
+| `npm run dev:api`                         | Inicia Express con recarga al editar los fuentes.                      |
+| `npm run dev:shared`                      | Compila el paquete compartido y observa sus cambios.                   |
+| `npm run build`                           | Compila primero shared, luego API y finalmente PWA.                    |
+| `npm run typecheck`                       | Comprueba los tipos de los tres workspaces y la configuración de Vite. |
+| `npm run lint`                            | Ejecuta ESLint sin permitir advertencias.                              |
+| `npm run format`                          | Aplica Prettier.                                                       |
+| `npm run format:check`                    | Comprueba el formato sin modificar archivos.                           |
+| `npm run check`                           | Comprueba formato, lint, tipos y compilación.                          |
+| `npm run preview --workspace=@u-scan/pwa` | Sirve la compilación web en `http://127.0.0.1:4173`.                   |
+| `npm run start --workspace=@u-scan/api`   | Inicia el servidor compilado.                                          |
+| `npm ls --all`                            | Comprueba el árbol de dependencias y sus relaciones.                   |
+| `npm audit`                               | Consulta las vulnerabilidades conocidas del árbol instalado.           |
 
 Los procesos de desarrollo se ejecutan en terminales separadas y se detienen con
 `Ctrl+C`. Antes de consumir contratos de `@u-scan/shared`, ejecutar `npm run build`
@@ -86,8 +126,8 @@ y mantener `npm run dev:shared` en otra terminal durante su edición.
 La configuración predeterminada permite iniciar el frontend sin un archivo `.env`.
 Para personalizarla, copiar `apps/pwa/.env.example` a `apps/pwa/.env.local` y reiniciar
 Vite. `VITE_API_BASE_URL` vale `/api` por defecto y `VITE_HTTP_TIMEOUT_MS`, `10000`.
-Las variables `VITE_*` son públicas: no deben contener secretos. No hay proxy ni
-conexión al backend en esta fase.
+Las variables `VITE_*` son públicas. El proxy local de Vite envía `/api/v1` al
+puerto 3000. El cliente puede comprobar la conexión mediante `api.request('v1/health')`.
 
 ```sh
 npm run build --workspace=@u-scan/pwa
@@ -168,3 +208,18 @@ Los servidores temporales usados para la verificación se cerraron al terminar.
   de una publicación de producción.
 
 Los detalles y límites están en [la documentación del frontend](docs/architecture/frontend.md).
+
+## Verificación de la fase 4
+
+- Manifest único, iconos PNG de 192/512 px y maskable, apple-touch-icon de 180 px.
+- Registro del SW, instalación evaluada mediante Chromium fuera de incógnito,
+  arranque y navegación offline, recuperación de conexión y actualización real.
+- Inspección de Cache Storage: únicamente recursos estáticos permitidos; sondas de
+  API y rutas privadas no almacenadas ni servidas offline.
+- Sin regresiones en las 31 pruebas unitarias y 7 escenarios de frontend anteriores.
+- La auditoría de producción (`npm audit --omit=dev`) reporta cero vulnerabilidades.
+  La auditoría completa conserva cuatro alertas moderadas en la cadena de compilación
+  `vite-plugin-pwa → workbox-build → glob → minimatch`. Se documentan en la guía PWA;
+  no se aplicaron correcciones forzadas que rompieran compatibilidad.
+- Se mantiene la advertencia de tamaño de Vite: bloque principal de aproximadamente
+  1.4 MB (321 kB gzip). La precarga inicial requiere alrededor de 1.4 MiB sin comprimir.

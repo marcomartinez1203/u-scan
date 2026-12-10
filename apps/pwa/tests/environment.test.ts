@@ -2,6 +2,18 @@ import { describe, expect, it } from 'vitest';
 import { readEnvironment } from '../src/config/environment';
 
 describe('entorno público', () => {
+  it('rechaza material privado o una configuración parcial antes de compilar', () => {
+    const url = 'https://project.invalid';
+    expect(() => readEnvironment({ VITE_SUPABASE_URL: url })).toThrow();
+    expect(() =>
+      readEnvironment({
+        VITE_SUPABASE_URL: url,
+        VITE_SUPABASE_PUBLISHABLE_KEY: 'sb_secret_test_marker',
+      }),
+    ).toThrow();
+    const misplaced = { VITE_API_BASE_URL: '/api', VITE_DATABASE_URL: 'private-test-marker' };
+    expect(() => readEnvironment(misplaced)).toThrow();
+  });
   it('permite iniciar sin archivos privados de entorno', () => {
     expect(readEnvironment({})).toEqual({ apiBaseUrl: '/api', httpTimeoutMs: 10000 });
   });

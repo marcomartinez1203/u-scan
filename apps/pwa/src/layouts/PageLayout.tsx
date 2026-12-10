@@ -2,6 +2,7 @@ import { IonContent, IonPage } from '@ionic/react';
 import { useEffect, type ReactNode } from 'react';
 import { NavLink } from 'react-router-dom';
 import { SkipLink } from '../components/accessibility/SkipLink';
+import { PwaStatus } from '../pwa/PwaStatus';
 
 interface PageLayoutProps {
   title: string;
@@ -27,6 +28,7 @@ export function PageLayout({ title, children }: PageLayoutProps) {
               <NavLink to="/verification">Verificación</NavLink>
             </nav>
           </header>
+          <PwaStatus />
           <main id="main-content" tabIndex={-1} aria-labelledby="page-title">
             <h1 id="page-title" tabIndex={-1}>
               {title}

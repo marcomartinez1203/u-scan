@@ -1,5 +1,8 @@
 # Base del frontend — fase 3
 
+Este documento describe la fase 3. La infraestructura posterior de instalación,
+Service Worker y funcionamiento offline está en [la guía de la fase 4](pwa.md).
+
 Se conserva el monorepositorio y la arquitectura por funcionalidades. Los módulos
 de negocio dentro de `features/`, el backend, shared y Supabase mantienen el estado
 de la etapa anterior. Esta fase prepara exclusivamente el cliente web.

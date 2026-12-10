@@ -1,0 +1,42 @@
+import express from 'express';
+import cors from 'cors';
+import helmet from 'helmet';
+import type { Environment } from './config/environment.js';
+import { ApiError } from './errors/api-error.js';
+import { errorHandler } from './middlewares/error-handler.js';
+import { requestLog } from './middlewares/request-log.js';
+import { healthRoutes } from './modules/health/health.routes.js';
+import { stationRoutes } from './modules/screening/stations.routes.js';
+import type { readProject } from './database/supabase.js';
+
+export function createApp(config: Environment, project?: ReturnType<typeof readProject>) {
+  const app = express();
+  app.disable('x-powered-by');
+  app.disable('etag');
+  app.use(requestLog, helmet());
+  app.use(
+    cors({
+      origin(origin, callback) {
+        if (origin === undefined || config.CORS_ORIGINS.includes(origin))
+          return callback(null, true);
+        callback(new ApiError(403, 'ORIGIN_DENIED', 'Origen no autorizado.'));
+      },
+      methods: ['GET', 'HEAD'],
+      allowedHeaders: ['Accept', 'Content-Type', 'Authorization'],
+      exposedHeaders: ['X-Request-Id'],
+    }),
+  );
+  app.use((req, _res, next) => {
+    const hasBody =
+      req.headers['transfer-encoding'] !== undefined || Number(req.headers['content-length']) > 0;
+    if (hasBody && !req.is('application/json'))
+      return next(new ApiError(415, 'UNSUPPORTED_MEDIA_TYPE', 'Usa application/json.'));
+    next();
+  });
+  app.use(express.json({ limit: '16kb', inflate: false }));
+  app.use('/api/v1/health', healthRoutes);
+  app.use('/api/v1/stations', stationRoutes(project));
+  app.use((_req, _res, next) => next(new ApiError(404, 'NOT_FOUND', 'Ruta no encontrada.')));
+  app.use(errorHandler);
+  return app;
+}

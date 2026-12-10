@@ -185,6 +185,23 @@ p {
   transform: none;
 }
 
+.pwa-status:not(:has(p, button, a)) {
+  display: none;
+}
+
+.pwa-status {
+  padding-block: var(--app-space-2);
+  border-block-end: 1px solid var(--app-border);
+  overflow-wrap: anywhere;
+}
+
+.pwa-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--app-space-2);
+}
+
 @media (min-width: 48rem) {
   .app-header {
     flex-direction: row;

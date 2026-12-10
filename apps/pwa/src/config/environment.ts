@@ -1,14 +1,39 @@
 export interface PublicEnvironment {
+  readonly supabase?: { readonly url: string; readonly key: string };
   readonly apiBaseUrl: string;
   readonly httpTimeoutMs: number;
 }
 
 interface EnvironmentInput {
+  readonly VITE_SUPABASE_URL?: string;
+  readonly VITE_SUPABASE_PUBLISHABLE_KEY?: string;
   readonly VITE_API_BASE_URL?: string;
   readonly VITE_HTTP_TIMEOUT_MS?: string;
 }
 
 export function readEnvironment(input: EnvironmentInput): PublicEnvironment {
+  const allowed = [
+    'VITE_API_BASE_URL',
+    'VITE_HTTP_TIMEOUT_MS',
+    'VITE_SUPABASE_URL',
+    'VITE_SUPABASE_PUBLISHABLE_KEY',
+  ];
+  if (Object.keys(input).some((name) => name.startsWith('VITE_') && !allowed.includes(name))) {
+    throw new Error('Variable VITE_* no autorizada en el entorno público.');
+  }
+  const projectUrl = input.VITE_SUPABASE_URL?.trim().replace(/\/$/, '');
+  const key = input.VITE_SUPABASE_PUBLISHABLE_KEY?.trim();
+  if (projectUrl || key) {
+    if (
+      !projectUrl ||
+      !URL.canParse(projectUrl) ||
+      !projectUrl.startsWith('https://') ||
+      new URL(projectUrl).origin !== projectUrl ||
+      !/^sb_publishable_[A-Za-z0-9_-]+$/.test(key ?? '')
+    ) {
+      throw new Error('Revisa la URL HTTPS y la clave publicable de Supabase en la PWA.');
+    }
+  }
   const apiBaseUrl = input.VITE_API_BASE_URL?.trim() || '/api';
   const relative = apiBaseUrl.startsWith('/') && !apiBaseUrl.startsWith('//');
   let url: URL;
@@ -37,5 +62,9 @@ export function readEnvironment(input: EnvironmentInput): PublicEnvironment {
     throw new Error('VITE_HTTP_TIMEOUT_MS debe ser un entero entre 1 y 120000.');
   }
 
-  return Object.freeze({ apiBaseUrl: apiBaseUrl.replace(/\/+$/, '') || '/', httpTimeoutMs });
+  return Object.freeze({
+    apiBaseUrl: apiBaseUrl.replace(/\/+$/, '') || '/',
+    httpTimeoutMs,
+    ...(projectUrl && key ? { supabase: { url: projectUrl, key } } : {}),
+  });
 }
