@@ -55,8 +55,27 @@ test('acepta el preflight del frontend', async () => {
 test('el catálogo propaga el token de cada solicitud al RPC de Supabase', async () => {
   const seen = [];
   const rpc = createServer((req, res) => {
-    seen.push([req.url, req.headers.authorization]);
-    res.writeHead(200, { 'Content-Type': 'application/json' });
+    const token = req.headers.authorization;
+    const valid = ['Bearer context-a', 'Bearer context-b', 'Bearer adviser'].includes(token);
+    res.writeHead(valid ? 200 : 401, { 'Content-Type': 'application/json' });
+    if (!valid) return res.end(JSON.stringify({ code: 'bad_jwt', message: 'Invalid JWT' }));
+    if (req.url === '/auth/v1/user')
+      return res.end(
+        JSON.stringify({
+          id: 'isolated-context',
+          email_confirmed_at: '2026-01-01',
+          user_metadata: { role: 'coordinator' },
+        }),
+      );
+    if (req.url === '/rest/v1/rpc/uscan_my_access')
+      return res.end(
+        JSON.stringify({
+          student: token !== 'Bearer adviser',
+          advisor: token === 'Bearer adviser',
+          coordinator: false,
+        }),
+      );
+    seen.push([req.url, token]);
     res.end('[]');
   }).listen(0, '127.0.0.1');
   await once(rpc, 'listening');
@@ -81,6 +100,18 @@ test('el catálogo propaga el token de cada solicitud al RPC de Supabase', async
       ['/rest/v1/rpc/uscan_station_catalog', 'Bearer context-a'],
       ['/rest/v1/rpc/uscan_station_catalog', 'Bearer context-b'],
     ]);
+    const request = (path, token) =>
+      globalThis.fetch('http://127.0.0.1:' + api.address().port + '/api/v1/' + path, {
+        headers: { Authorization: 'Bearer ' + token },
+      });
+    assert.equal((await request('stations', 'adviser')).status, 403);
+    assert.equal((await request('auth/access', 'invalid')).status, 401);
+    assert.equal((await request('auth/access?user_id=someone', 'context-a')).status, 400);
+    assert.deepEqual((await (await request('auth/access', 'adviser')).json()).data, {
+      student: false,
+      advisor: true,
+      coordinator: false,
+    });
   } finally {
     await Promise.all([api, rpc].map((server) => new Promise((resolve) => server.close(resolve))));
   }

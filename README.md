@@ -6,6 +6,11 @@ Universidad Popular del Cesar – Seccional Aguachica.
 
 ## Estado actual
 
+La subfase 9.2 incorpora el perfil estudiantil en **Mi cuenta → Mi perfil estudiantil**.
+Cada cuenta confirmada puede declarar su programa y periodo de ingreso cuando la
+Universidad publique los catálogos. La declaración permanece pendiente hasta que exista
+una vinculación institucional. [Perfil, endpoints y pruebas](docs/architecture/student-profile.md)
+
 La fase 7 implementó el modelo relacional en Supabase. Las 15 tablas del esquema privado `uscan` tienen RLS. Express ofrece el catálogo de las cuatro dimensiones en `GET /api/v1/stations` con una sesión autorizada. Para revisar el despliegue ejecuta `npm run check:schema --workspace=@u-scan/api`. [Modelo y diccionario](docs/database/relational-model.md) · [Implementación y pruebas](docs/database/phase-7.md)
 
 En la fase 5 la API Express expone `GET /api/v1/health`. Vite Plugin PWA genera
@@ -13,9 +18,12 @@ el manifest y el Service Worker de producción.
 U-Scan usa modo standalone, iconos provisionales, caché limitada a recursos estáticos,
 detección de conexión, una pantalla offline y actualizaciones con confirmación.
 
-El frontend muestra una pantalla provisional en `/`, una verificación de navegación
-en `/verification` y una página para direcciones desconocidas. La prueba de interacción
-solo modifica estado local de React; no guarda datos ni consulta el backend.
+La bienvenida y los controles de accesibilidad son públicos. Supabase Auth gestiona
+el ingreso, el registro por correo y la recuperación de contraseña. En `/cuenta`
+cada persona puede consultar su vinculación y cerrar sesión. El acceso a
+`/recorrido` requiere un perfil estudiantil vinculado por la Universidad.
+La configuración de los enlaces de correo, los permisos y las pruebas se detallan
+en la [guía de autenticación y autorización](docs/architecture/authentication.md).
 Para probar la comunicación en desarrollo, ejecuta `npm run dev:api` y
 `npm run dev:pwa` en terminales distintas. Abre
 `http://127.0.0.1:5173/api/v1/health` para ver el JSON servido por Express a través de Vite.
@@ -103,7 +111,7 @@ Ejecutar desde la raíz:
 
 | Comando                                   | Resultado                                                              |
 | ----------------------------------------- | ---------------------------------------------------------------------- |
-| `npm run dev` o `npm run dev:pwa`         | Inicia el frontend provisional en `http://127.0.0.1:5173`.             |
+| `npm run dev` o `npm run dev:pwa`         | Inicia la PWA en `http://127.0.0.1:5173`.                              |
 | `npm run dev:api`                         | Inicia Express con recarga al editar los fuentes.                      |
 | `npm run dev:shared`                      | Compila el paquete compartido y observa sus cambios.                   |
 | `npm run build`                           | Compila primero shared, luego API y finalmente PWA.                    |

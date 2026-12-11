@@ -4,6 +4,8 @@
 
 ## Fundamento académico y alcance
 
+La subfase 9.2 añadió `uscan.student_declarations` para registrar programa y periodo autodeclarados antes de la vinculación. El esquema pasó a 16 tablas. La identidad de Auth mantiene una relación de cero o una declaración por cuenta y cada declaración referencia un programa y un periodo. [Diccionario y permisos de la extensión](../architecture/student-profile.md)
+
 | Fuente del proyecto                   | Consecuencia para el modelo                                                                                                                                                                                                                                                                                         |
 | ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Formato II, §§ 1.2, 1.4 y 3.1.1–3.1.2 | La población es de primer ingreso de los programas de pregrado de Aguachica. La participación en el piloto es voluntaria y transversal. Programa y periodo identifican la cohorte de ingreso. La inducción anual es el contexto operativo. El calendario de desarrollo 2026–2027 no restringe los periodos futuros. |

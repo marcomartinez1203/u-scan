@@ -1,0 +1,35 @@
+.student-profile {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.student-profile form,
+.student-profile label {
+  display: grid;
+  min-width: 0;
+  gap: var(--s2);
+}
+.student-profile form {
+  gap: var(--s4);
+}
+.student-profile label,
+.student-profile dt {
+  font-weight: 750;
+}
+.student-profile select {
+  width: 100%;
+  min-width: 0;
+  min-height: var(--target);
+  padding: var(--s2);
+  border: 1px solid var(--muted);
+  border-radius: var(--r-control);
+  background: var(--canvas);
+  color: var(--ink);
+  font: inherit;
+}
+.student-profile dl,
+.student-profile dd {
+  margin: 0;
+}
+.student-profile dd + dt {
+  margin-top: var(--s4);
+}

@@ -7,6 +7,8 @@ import { errorHandler } from './middlewares/error-handler.js';
 import { requestLog } from './middlewares/request-log.js';
 import { healthRoutes } from './modules/health/health.routes.js';
 import { stationRoutes } from './modules/screening/stations.routes.js';
+import { authRoutes } from './modules/auth/auth.routes.js';
+import { profileRoutes } from './modules/student-profile/profile.routes.js';
 import type { readProject } from './database/supabase.js';
 
 export function createApp(config: Environment, project?: ReturnType<typeof readProject>) {
@@ -21,7 +23,7 @@ export function createApp(config: Environment, project?: ReturnType<typeof readP
           return callback(null, true);
         callback(new ApiError(403, 'ORIGIN_DENIED', 'Origen no autorizado.'));
       },
-      methods: ['GET', 'HEAD'],
+      methods: ['GET', 'HEAD', 'POST', 'PUT'],
       allowedHeaders: ['Accept', 'Content-Type', 'Authorization'],
       exposedHeaders: ['X-Request-Id'],
     }),
@@ -35,6 +37,8 @@ export function createApp(config: Environment, project?: ReturnType<typeof readP
   });
   app.use(express.json({ limit: '16kb', inflate: false }));
   app.use('/api/v1/health', healthRoutes);
+  app.use('/api/v1/auth', authRoutes(project));
+  app.use('/api/v1/student-profile', profileRoutes(project));
   app.use('/api/v1/stations', stationRoutes(project));
   app.use((_req, _res, next) => next(new ApiError(404, 'NOT_FOUND', 'Ruta no encontrada.')));
   app.use(errorHandler);

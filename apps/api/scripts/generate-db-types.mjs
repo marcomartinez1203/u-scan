@@ -38,8 +38,8 @@ await withDatabase(async (db) => {
   }));
   const tables = [...new Set(cols.map((c) => c.tab))];
   if (
-    tables.length !== 15 ||
-    keys.length !== 19 ||
+    tables.length !== 16 ||
+    keys.length !== 22 ||
     !functions.some((f) => f.name === 'uscan_station_catalog')
   )
     throw new Error('Esquema inesperado');

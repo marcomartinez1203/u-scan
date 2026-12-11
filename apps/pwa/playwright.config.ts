@@ -22,6 +22,11 @@ export default defineConfig({
     },
   ],
   webServer: {
+    env: {
+      VITE_SUPABASE_URL: 'https://uscan-test.example.invalid',
+      VITE_SUPABASE_PUBLISHABLE_KEY: 'sb_publishable_test_only',
+      VITE_API_BASE_URL: '/api',
+    },
     command: 'npm run dev',
     url: 'http://127.0.0.1:5173',
     reuseExistingServer: false,

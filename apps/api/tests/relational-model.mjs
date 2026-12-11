@@ -34,11 +34,28 @@ try {
     CREATE SCHEMA auth; CREATE TABLE auth.users(id uuid PRIMARY KEY);
     CREATE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE AS
       $$SELECT nullif(current_setting('request.jwt.claim.sub', true),'')::uuid$$;
+    CREATE FUNCTION auth.jwt() RETURNS jsonb LANGUAGE sql STABLE AS
+      $$SELECT '{"email":"test@example.invalid","is_anonymous":false}'::jsonb$$;
     GRANT USAGE ON SCHEMA auth TO authenticated;
     BEGIN`);
   await db.exec(
     await readFile(
       new URL('../../../supabase/migrations/20261209000000_relational_model.sql', import.meta.url),
+      'utf8',
+    ),
+  );
+  await db.exec(
+    await readFile(
+      new URL('../../../supabase/migrations/20261210000100_account_access.sql', import.meta.url),
+      'utf8',
+    ),
+  );
+  await db.exec(
+    await readFile(
+      new URL(
+        '../../../supabase/migrations/20261211000100_student_identification.sql',
+        import.meta.url,
+      ),
       'utf8',
     ),
   );
@@ -81,6 +98,61 @@ try {
       period,
     ]);
   await rows("INSERT INTO staff_roles VALUES($1,'advisor'),($2,'coordinator')", [advisor, coord]);
+  await db.exec('SET LOCAL ROLE anon');
+  await denied('SELECT * FROM public.uscan_my_access()', [], '42501');
+  for (const [subject, expected] of [
+    [a, [true, false, false]],
+    [advisor, [false, true, false]],
+    [coord, [false, false, true]],
+    [randomUUID(), [false, false, false]],
+  ]) {
+    await actor(subject);
+    const [access] = await rows('SELECT * FROM public.uscan_my_access()');
+    assert.deepEqual([access.student, access.advisor, access.coordinator], expected);
+    checks++;
+  }
+  await db.exec('RESET ROLE');
+  const anotherPeriod = await value(
+    "INSERT INTO academic_periods(code,starts_on,ends_on) VALUES('P2',current_date,current_date) RETURNING id",
+  );
+  const claimant = randomUUID();
+  await actor(claimant);
+  await equal('SELECT count(*)::int FROM public.uscan_student_identification()', [], 0);
+  const save = 'SELECT public.uscan_save_declaration($1,$2,$3)';
+  await denied(save, [program, period, false], 'P0002');
+  await denied(save, [randomUUID(), period, true], '23503');
+  await rows(save, [program, period, true]);
+  await denied(save, [program, period, true], '23505');
+  await equal('SELECT linked FROM public.uscan_student_identification()', [], false);
+  await rows(save, [program, anotherPeriod, false]);
+  await equal(
+    'SELECT entry_period_id FROM public.uscan_student_identification()',
+    [],
+    anotherPeriod,
+  );
+  await equal('SELECT student FROM public.uscan_my_access()', [], false);
+  await actor(randomUUID());
+  await equal('SELECT count(*)::int FROM uscan.student_declarations', [], 0);
+  await denied(save, [program, period, false], 'P0002');
+  await denied(
+    'INSERT INTO uscan.student_declarations(user_id,program_id,entry_period_id) VALUES ($1,$2,$3)',
+    [claimant, program, period],
+    '42501',
+  );
+  await actor(a);
+  await equal('SELECT linked FROM public.uscan_student_identification()', [], true);
+  await denied(save, [program, period, true], '42501');
+  await db.exec('RESET ROLE');
+  await rows('INSERT INTO students(user_id,program_id,entry_period_id) VALUES($1,$2,$3)', [
+    claimant,
+    program,
+    period,
+  ]);
+  await actor(claimant);
+  await equal('SELECT count(*)::int FROM public.uscan_student_identification()', [], 1);
+  await equal('SELECT entry_period_id FROM public.uscan_student_identification()', [], period);
+  await denied(save, [program, anotherPeriod, false], '42501');
+  await db.exec('RESET ROLE');
   const version = async (purpose) =>
     value(
       "INSERT INTO consent_versions(purpose,version,body,effective_at) VALUES($1,1,'Prueba local',now()-interval '1 day') RETURNING id",
@@ -190,7 +262,7 @@ try {
   await equal(
     "SELECT count(*)::int FROM pg_tables WHERE schemaname='uscan' AND rowsecurity",
     [],
-    15,
+    16,
   );
   await db.exec('ROLLBACK');
   console.info(`${checks} comprobaciones PostgreSQL correctas; 0 cuentas Auth creadas.`);

@@ -366,6 +366,34 @@ export type Database = {
         Update: { id?: string; code?: string; name?: string };
         Relationships: [];
       };
+      student_declarations: {
+        Row: { user_id: string; program_id: string; entry_period_id: string };
+        Insert: { user_id?: string; program_id: string; entry_period_id: string };
+        Update: { user_id?: string; program_id?: string; entry_period_id?: string };
+        Relationships: [
+          {
+            foreignKeyName: 'student_declarations_entry_period_id_fkey';
+            columns: ['entry_period_id'];
+            isOneToOne: false;
+            referencedRelation: 'academic_periods';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'student_declarations_program_id_fkey';
+            columns: ['program_id'];
+            isOneToOne: false;
+            referencedRelation: 'programs';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'student_declarations_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: true;
+            referencedRelation: 'users';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       students: {
         Row: { id: string; user_id: string; program_id: string; entry_period_id: string };
         Insert: { id?: string; user_id: string; program_id: string; entry_period_id: string };
@@ -445,6 +473,7 @@ export type Database = {
       };
       uscan_decide: { Args: { p_version: string; p_decision: string }; Returns: string };
       uscan_end: { Args: { p_session: string; p_state: string }; Returns: undefined };
+      uscan_entry_periods: { Args: Record<never, never>; Returns: { id: string; code: string }[] };
       uscan_findings: {
         Args: Record<never, never>;
         Returns: {
@@ -455,9 +484,17 @@ export type Database = {
           generated_at: string;
         }[];
       };
+      uscan_my_access: {
+        Args: Record<never, never>;
+        Returns: { student: boolean; advisor: boolean; coordinator: boolean }[];
+      };
       uscan_profile: {
         Args: Record<never, never>;
         Returns: { id: string; user_id: string; program_id: string; entry_period_id: string }[];
+      };
+      uscan_programs: {
+        Args: Record<never, never>;
+        Returns: { id: string; code: string; name: string }[];
       };
       uscan_refer: {
         Args: { p_consent: string; p_support: string; p_finding?: string | null };
@@ -497,6 +534,10 @@ export type Database = {
           completed_at: string | null;
         }[];
       };
+      uscan_save_declaration: {
+        Args: { p_program: string; p_period: string; p_create: boolean };
+        Returns: undefined;
+      };
       uscan_sessions: {
         Args: Record<never, never>;
         Returns: {
@@ -515,6 +556,16 @@ export type Database = {
       uscan_station_catalog: {
         Args: Record<never, never>;
         Returns: { id: string; code: string; name: string }[];
+      };
+      uscan_student_identification: {
+        Args: Record<never, never>;
+        Returns: {
+          linked: boolean;
+          program_id: string;
+          program_name: string;
+          entry_period_id: string;
+          period_code: string;
+        }[];
       };
       uscan_supports: {
         Args: Record<never, never>;

@@ -1,41 +1,85 @@
 import { IonContent, IonPage } from '@ionic/react';
-import { useEffect, type ReactNode } from 'react';
-import { NavLink } from 'react-router-dom';
+import { useEffect, useState, type ReactNode } from 'react';
+import { Link } from 'react-router-dom';
+import { MainNavigation } from '../components/common/MainNavigation';
 import { SkipLink } from '../components/accessibility/SkipLink';
+import { usePreferences } from '../components/accessibility/preferences';
+import { Dialog } from '../components/ui/Dialog';
+import { Icon } from '../components/ui/Icon';
 import { PwaStatus } from '../pwa/PwaStatus';
 
-interface PageLayoutProps {
+export function PageLayout({
+  title,
+  children,
+  customHeading = false,
+}: {
   title: string;
   children: ReactNode;
-}
-
-export function PageLayout({ title, children }: PageLayoutProps) {
+  customHeading?: boolean;
+}) {
+  const [settings, setSettings] = useState(false);
+  const { linear, setLinear } = usePreferences();
   useEffect(() => {
-    document.title = `${title} | U-Scan`;
+    document.title = title + ' | U-Scan';
   }, [title]);
-
   return (
     <IonPage>
       <IonContent role="presentation">
         <div className="app-shell">
           <SkipLink targetId="main-content" />
           <header className="app-header">
-            <p className="app-name">U-Scan</p>
-            <nav aria-label="Navegación principal">
-              <NavLink to="/" end>
-                Inicio
-              </NavLink>
-              <NavLink to="/verification">Verificación</NavLink>
-            </nav>
+            <div className="header-inner">
+              <Link className="brand" to="/" aria-label="U-Scan, bienvenida">
+                <span className="brand-mark">
+                  <Icon name="compass" />
+                </span>
+                U-Scan
+              </Link>
+              <MainNavigation />
+              <button
+                className="access-button"
+                aria-label="Accesibilidad"
+                onClick={() => setSettings(true)}
+              >
+                <Icon name="access" />
+                <span>Accesibilidad</span>
+              </button>
+            </div>
           </header>
-          <PwaStatus />
-          <main id="main-content" tabIndex={-1} aria-labelledby="page-title">
-            <h1 id="page-title" tabIndex={-1}>
-              {title}
-            </h1>
+          <main
+            id="main-content"
+            className={customHeading ? '' : 'auxiliary'}
+            tabIndex={-1}
+            aria-labelledby="page-title"
+          >
+            <PwaStatus />
+            {!customHeading && (
+              <h1 id="page-title" tabIndex={-1}>
+                {title}
+              </h1>
+            )}
             {children}
           </main>
-          <footer className="app-footer">Versión provisional de desarrollo.</footer>
+          <footer className="app-footer">
+            <Icon name="school" />
+            <span>
+              Universidad Popular del Cesar <span className="footer-dot">·</span> Seccional
+              Aguachica
+            </span>
+          </footer>
+          {settings && (
+            <Dialog title="Accesibilidad" onClose={() => setSettings(false)}>
+              <label className="preference">
+                <input
+                  type="checkbox"
+                  checked={linear}
+                  onChange={(e) => setLinear(e.target.checked)}
+                />
+                Mostrar el recorrido en lista
+              </label>
+              <p>La lista conserva las cuatro estaciones y todas las opciones del mapa.</p>
+            </Dialog>
+          )}
         </div>
       </IonContent>
     </IonPage>

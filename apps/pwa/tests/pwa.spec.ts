@@ -5,7 +5,7 @@ import { expect, test, type Page } from '@playwright/test';
 
 async function ready(page: Page) {
   await page.goto('/');
-  await expect(page.getByRole('heading', { name: 'Entorno de prueba' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Explora a tu ritmo.' })).toBeVisible();
   await page.evaluate(async () => {
     await navigator.serviceWorker.ready;
     if (!navigator.serviceWorker.controller) {
@@ -75,11 +75,25 @@ test('manifest, iconos y criterios de instalación de Chromium', async ({
 
 test('precarga solo recursos estáticos y no guarda solicitudes API ni rutas privadas', async ({
   page,
+  context,
 }) => {
   await ready(page);
+  await context.route('**/api/v1/student-profile/me', (route) =>
+    route.fulfill({
+      headers: { 'Cache-Control': 'no-store' },
+      json: { data: { binding: 'pending', academic: null } },
+    }),
+  );
+  const profile = await page.evaluate(async () =>
+    (await fetch('/api/v1/student-profile/me')).json(),
+  );
+  expect(profile.data.binding).toBe('pending');
   await page.evaluate(async () => {
     // Sondas contra el servidor estático local, sin datos de estudiantes ni backend.
     await fetch('/api/pwa-cache-probe?probe=1', { cache: 'no-store' });
+    await fetch('/api/v1/auth/access', { cache: 'no-store' });
+    await fetch('/perfil', { cache: 'no-store' });
+    await fetch('/auth/confirmar?code=local-test', { cache: 'no-store' });
     await fetch('/results/pwa-cache-probe', { cache: 'no-store' });
     await fetch('/auth/pwa-cache-probe', { method: 'POST', body: 'probe' });
   });
@@ -149,7 +163,7 @@ test('arranca offline, cambia de ruta y recupera la conexión sin errores', asyn
   await context.setOffline(false);
   await expect(page.getByRole('heading', { name: 'Contenido sin conexión' })).toBeVisible();
   await page.getByRole('link', { name: 'Volver al inicio', exact: true }).click();
-  await expect(page.getByRole('heading', { name: 'Entorno de prueba' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Explora a tu ritmo.' })).toBeVisible();
   expect(errors).toEqual([]);
 });
 
@@ -183,7 +197,7 @@ test('una versión nueva espera autorización y se activa al aceptar la actualiz
     await page.evaluate(() => window.dispatchEvent(new Event('focus')));
     await page.getByRole('button', { name: 'Actualizar ahora' }).click();
     await expect(page.locator('html')).not.toHaveAttribute('data-before-pwa-update', 'true');
-    await expect(page.getByRole('heading', { name: 'Entorno de prueba' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Explora a tu ritmo.' })).toBeVisible();
     expect(
       await page.evaluate(async () => Boolean((await navigator.serviceWorker.ready).waiting)),
     ).toBe(false);

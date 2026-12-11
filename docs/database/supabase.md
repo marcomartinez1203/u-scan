@@ -1,6 +1,6 @@
 # Integración de Supabase
 
-La API inicializa el SDK en `app.locals.supabase` cuando recibe la URL y la clave publicable. Este cliente usa permisos anónimos y sirve a operaciones públicas del servidor. Cuando se implemente Auth, cada solicitud autenticada necesitará su propio contexto de usuario. La PWA dispone de `getPublicSupabase()` para los futuros módulos de Auth. Su cliente se crea al primer uso y mantiene la sesión en memoria. Ambos clientes tienen desactivadas la detección de sesión en URL, la renovación automática y la persistencia.
+La API verifica los tokens con Supabase Auth y utiliza un cliente por solicitud para consultar PostgreSQL con la identidad del usuario. La PWA crea el cliente al primer uso, conserva la sesión mediante el SDK y renueva el token automáticamente. El intercambio del código de correo ocurre en la ruta de confirmación. [Autenticación y permisos](../architecture/authentication.md)
 
 | Archivo local         | Variables                                            | Origen                                                                      |
 | --------------------- | ---------------------------------------------------- | --------------------------------------------------------------------------- |

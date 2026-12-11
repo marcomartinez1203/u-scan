@@ -1,0 +1,89 @@
+.auth-panel {
+  display: grid;
+  gap: var(--s5);
+  width: min(100%, 32rem);
+  padding: clamp(1.2rem, 4vw, 2.4rem);
+  margin-inline: auto;
+  background: var(--surface);
+  border: 1px solid var(--edge);
+  border-radius: var(--r-panel);
+  box-shadow: var(--shadow);
+}
+.auth-form .auth-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--s3);
+}
+.auth-heading h1 {
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  margin-bottom: var(--s3);
+}
+.auth-heading p,
+.auth-form small {
+  color: var(--muted);
+}
+.auth-heading .tuki-mascot {
+  width: 3.6rem;
+  flex: none;
+}
+.auth-form form,
+.auth-form label {
+  display: grid;
+  gap: var(--s2);
+}
+.auth-form form {
+  gap: var(--s4);
+}
+.auth-form label {
+  font-weight: 750;
+}
+.auth-form input {
+  width: 100%;
+  min-width: 0;
+  min-height: var(--target);
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--muted);
+  border-radius: var(--r-control);
+  background: var(--canvas);
+  color: var(--ink);
+}
+.auth-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--s3);
+}
+.auth-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target);
+}
+.auth-error,
+.auth-notice {
+  padding: var(--s3);
+  border-inline-start: 3px solid var(--brand);
+  background: var(--hero);
+  color: var(--ink);
+}
+.auth-panel .guide-note {
+  margin: 0;
+}
+.auth-panel .button:disabled {
+  opacity: 0.7;
+  cursor: default;
+}
+@media (max-width: 24rem) {
+  .auth-heading .tuki-mascot {
+    width: 2.5rem;
+  }
+  .auth-heading {
+    flex-wrap: wrap;
+  }
+  .main-nav {
+    gap: 0;
+  }
+  .main-nav a {
+    padding-inline: 0.25rem;
+  }
+}

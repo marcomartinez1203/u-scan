@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96" role="img" aria-labelledby="tuki-title tuki-desc">
+  <title id="tuki-title">Tuki</title>
+  <desc id="tuki-desc">Tortuga verde sonriente, con caparazón verde oscuro, mochila naranja, pañuelo azul y una mano levantada.</desc>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <!-- Caparazón -->
+    <g id="shell">
+      <path d="M24 62C24 47 34 39 48 39S72.5 49 74 64C76 76 66 85 50 85S23 77 24 62Z" fill="#245D43" stroke="#173F32" stroke-width="3"/>
+      <path d="M58 44C66 49 70 57 69 70M60 55L68 59M59 66L68 70" fill="none" stroke="#397A52" stroke-width="3"/>
+    </g>
+    <!-- Mochila -->
+    <g id="backpack">
+      <path d="M26 47C20 47 17 51 17 58V66C17 72 21 74 29 74H34V49Z" fill="#EF8D32" stroke="#173F32" stroke-width="2.8"/>
+      <path d="M22 51C19 51 18 55 18 59V63H29V53Z" fill="#FFB34B" stroke="#173F32" stroke-width="2.3"/>
+      <rect x="23" y="57.5" width="3" height="4.5" rx="1.3" fill="#FFD078"/>
+    </g>
+    <!-- Pies -->
+    <g id="feet" fill="#A5D953" stroke="#173F32" stroke-width="3">
+      <path d="M32 74C27 77 25.5 83 28 87C30 90 41 91 43 86L43 77Z"/>
+      <path d="M55 77V85C56 90 66 90 69 87C72 83 67 76 63 74Z"/>
+      <path d="M33 85L33 88M39 85L39 88M59 85L59 88M65 85L65 88" fill="none" stroke-width="1.8"/>
+    </g>
+    <!-- Brazo levantado -->
+    <g id="waving-arm">
+      <path d="M63 51C69 48 74 43 74 38C74 34 72 32 74 29C76 25.5 81 27 84 30.5C88 35 88 42 83.5 49C80 55 74 61 66 65Z" fill="#ACDD59" stroke="#173F32" stroke-width="3"/>
+      <path d="M66 54C73 53 79 49 80 48C78 54 73 59 67 62Z" fill="#86BE43"/>
+      <path d="M74 39C76 40 78 40 78.5 44" fill="none" stroke="#173F32" stroke-width="1.8"/>
+    </g>
+    <!-- Cuerpo y plastrón -->
+    <g id="body">
+      <path d="M47 44C36 44 29 52 29 65C29 77 36 84 48 84C60 84 67 77 67 64C67 52 60 44 47 44Z" fill="#A3D457" stroke="#173F32" stroke-width="3"/>
+      <path d="M48 51C39 51 34 58 34 68C34 76 40 80 48 80C56 80 62 76 62 68C62 58 57 51 48 51Z" fill="#FFF0C5" stroke="#173F32" stroke-width="2.5"/>
+      <path d="M36 69Q48 75 60 69L58 76Q48 81 38 76Z" fill="#E8D7A4"/>
+      <path d="M36 66Q48 70 60 66M48 69V74" fill="none" stroke="#C7B883" stroke-width="1.5"/>
+      <path d="M32 46C29 48 27 54 27 61L32 64C33 56 35 52 38 49Z" fill="#F39A3C" stroke="#173F32" stroke-width="2.2"/>
+    </g>
+    <!-- Brazo en reposo -->
+    <g id="resting-arm">
+      <path d="M31 56C27 55 24 60 24 66C24 73 27 77.5 31 77.5C35 77.5 36 73 34 69C33 66 35 60 31 56Z" fill="#ACDD59" stroke="#173F32" stroke-width="3"/>
+      <path d="M28 71L29 74" fill="none" stroke="#173F32" stroke-width="1.7"/>
+    </g>
+    <!-- Pañuelo -->
+    <g id="neckerchief">
+      <path d="M55 48L66 50L62 54L67 57L56 56Z" fill="#388ED7" stroke="#173F32" stroke-width="2.2"/>
+      <path d="M34 44Q48 48 62 44L60 51Q54 56 48 63Q41 57 35 51Z" fill="#388ED7" stroke="#173F32" stroke-width="2.5"/>
+      <path d="M39 48Q48 50 55 48L48 57Z" fill="#73BEF1"/>
+      <path d="M54 46Q59 44 61 48L59 53L54 52Z" fill="#67B9EF" stroke="#173F32" stroke-width="2"/>
+    </g>
+    <!-- Cabeza -->
+    <g id="head">
+      <path d="M48 9C33 9 24 18 24 31C24 43 33 50 48 50C63 50 71 43 71 31C71 18 62 9 48 9Z" fill="#B2E365" stroke="#173F32" stroke-width="3"/>
+      <path d="M27 35Q48 44 68 35C66 43 58 47 48 47C38 47 30 43 27 35Z" fill="#91CA50"/>
+      <path d="M32 18C35 14 43 11 49 13C53 14 51 17 47 17C42 17 38 18 35 20C32 21 30 20 32 18Z" fill="#CBED88"/>
+      <g id="eyes">
+        <ellipse cx="37" cy="28" rx="7.1" ry="9" fill="#F4F9DC"/>
+        <ellipse cx="58" cy="28" rx="7.1" ry="9" fill="#F4F9DC"/>
+        <ellipse cx="38" cy="28.5" rx="5" ry="7" fill="#173F32"/>
+        <ellipse cx="57" cy="28.5" rx="5" ry="7" fill="#173F32"/>
+        <ellipse cx="39.5" cy="26" rx="1.9" ry="2.1" fill="#FFFFFF"/>
+        <ellipse cx="58.5" cy="26" rx="1.9" ry="2.1" fill="#FFFFFF"/>
+        <circle cx="36.7" cy="31.5" r="1" fill="#A7D7AB"/>
+        <circle cx="55.7" cy="31.5" r="1" fill="#A7D7AB"/>
+      </g>
+      <ellipse cx="31" cy="37" rx="4" ry="2.3" fill="#9BCD51"/>
+      <ellipse cx="64" cy="37" rx="4" ry="2.3" fill="#9BCD51"/>
+      <path d="M36 38Q48 49 60 38" fill="none" stroke="#173F32" stroke-width="2.3"/>
+      <path d="M44 37Q48 33 53 37" fill="none" stroke="#173F32" stroke-width="1.8"/>
+    </g>
+  </g>
+</svg>
