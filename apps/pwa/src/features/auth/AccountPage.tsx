@@ -36,6 +36,11 @@ export function RequireAccount({
           : access.status === 'error'
             ? 'No se pudieron verificar tus permisos.'
             : 'Verificando tu sesión…'}
+        {(access.status === 'offline' || access.status === 'error') && (
+          <Link className="text-button" to="/orientacion" state={{ fromApp: true }}>
+            Opciones de apoyo
+          </Link>
+        )}
         {access.status === 'error' && (
           <>
             <Button onClick={retry}>Reintentar</Button>

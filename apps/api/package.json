@@ -12,7 +12,7 @@
     "dev": "node --env-file-if-exists=.env --watch --import tsx src/server.ts",
     "build": "tsc -p tsconfig.json",
     "start": "node --env-file-if-exists=.env dist/server.js",
-    "test": "npm run build && node --test tests/api.test.mjs tests/student-profile.mjs tests/consents.mjs tests/journey.mjs tests/indicators.mjs",
+    "test": "npm run build && node --test tests/api.test.mjs tests/student-profile.mjs tests/consents.mjs tests/journey.mjs tests/indicators.mjs tests/results.mjs",
     "typecheck": "tsc --noEmit -p tsconfig.json"
   },
   "dependencies": {

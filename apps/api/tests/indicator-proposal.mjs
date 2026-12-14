@@ -133,6 +133,8 @@ export async function testIndicatorProposal(
   const row = rows.find((r) => r.code === 'T01');
   const { testEngine } = await import('./indicator-integration.mjs');
   await testEngine(sql, port, subject, stranger, session, consent, rows);
+  const { verifyParticipation } = await import('./participation.mjs');
+  await verifyParticipation(sql, subject, stranger, session, consent);
   const { sha256 } = await backend(subject, (tx) => source(tx, row));
   const items = Array.from({ length: 3 }, () => ({
     coverage: 'answered',

@@ -4,6 +4,7 @@ import { NavigationCheckPage } from '../app/NavigationCheckPage';
 import { NotFoundPage } from '../app/NotFoundPage';
 import { WelcomePage } from '../features/onboarding/WelcomePage';
 import { JourneyPage } from '../features/screening/JourneyPage';
+import { ResultsScope } from '../features/results/ResultsScope';
 
 import { OfflinePage } from '../pwa/OfflinePage';
 import { useOnlineStatus } from '../pwa/useOnlineStatus';
@@ -13,6 +14,8 @@ import { AccountPage, RequireAccount } from '../features/auth/AccountPage';
 import { StudentProfilePage } from '../features/student-profile/StudentProfilePage';
 import { ConsentsPage } from '../features/consents/ConsentsPage';
 
+const ResultsPage = lazy(() => import('../features/results/ResultsPage'));
+const SupportOrientation = lazy(() => import('../features/results/SupportOrientation'));
 const VisualPage = lazy(async () => {
   const { VisualPage } = await import('../features/screening/visual/VisualPage');
   return { default: VisualPage };
@@ -65,14 +68,37 @@ export function AppRoutes() {
           </RequireAccount>
         }
       />
-      <Route
-        path="/recorrido"
-        element={
-          <RequireAccount student>
-            <JourneyPage />
-          </RequireAccount>
-        }
-      />
+      <Route element={<ResultsScope />}>
+        <Route
+          path="/orientacion"
+          element={
+            <Suspense fallback={<p role="status">Cargando orientación…</p>}>
+              <SupportOrientation />
+            </Suspense>
+          }
+        />
+        {(['finalizacion', 'resultados', 'resultados/:estacion'] as const).map((path) => (
+          <Route
+            key={path}
+            path={'/recorrido/' + path}
+            element={
+              <RequireAccount student>
+                <Suspense fallback={<p role="status">Cargando participación…</p>}>
+                  <ResultsPage finish={path === 'finalizacion'} />
+                </Suspense>
+              </RequireAccount>
+            }
+          />
+        ))}
+        <Route
+          path="/recorrido"
+          element={
+            <RequireAccount student>
+              <JourneyPage />
+            </RequireAccount>
+          }
+        />
+      </Route>
       <Route
         path="/recorrido/visual"
         element={

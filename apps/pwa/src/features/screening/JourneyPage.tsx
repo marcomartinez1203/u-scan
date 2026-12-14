@@ -12,6 +12,7 @@ import { stations } from './stations';
 import { StationNode } from './StationNode';
 import { useJourney } from './useJourney';
 import { JourneyHistory } from './JourneyHistory';
+import { useSelection } from '../results/useSelection';
 import './journey.css';
 
 function guidance({ authorized, session, completed, total }: Journey) {
@@ -34,11 +35,12 @@ export function JourneyPage() {
   return session && <JourneyView key={session.user.id} token={session.access_token} />;
 }
 function JourneyView({ token }: { token: string }) {
+  const { openParticipation } = useSelection();
   const { data, error, busy, refresh, mutate } = useJourney(token);
   const [params, setParams] = useSearchParams(),
     [stopId, setStopId] = useState<string | null>(null);
   const board = useRef<HTMLUListElement>(null);
-  const [history, setHistory] = useState(false);
+  const [history, setHistory] = useState(params.has('historial'));
   const { linear, setLinear } = usePreferences();
   const station = data?.stations.find((s) => s.code === params.get('estacion'));
   const description = stations.find((s) => s.id === station?.code)?.description;
@@ -113,6 +115,9 @@ function JourneyView({ token }: { token: string }) {
               </p>
             )}
             <div className="journey-actions">
+              {current?.state === 'completed' && data.authorized && (
+                <Button onClick={() => openParticipation(current.id)}>Ver mi participación</Button>
+              )}
               {data.authorized ? (
                 <Button disabled={busy} onClick={() => void resume()}>
                   {open
@@ -137,7 +142,14 @@ function JourneyView({ token }: { token: string }) {
                   {data.completed === data.total && (
                     <Button
                       disabled={busy}
-                      onClick={() => void mutate('/' + current.id + '/finish', 'POST')}
+                      onClick={async () => {
+                        const updated = await mutate('/' + current.id + '/finish', 'POST');
+                        if (
+                          updated?.session?.id === current.id &&
+                          updated.session.state === 'completed'
+                        )
+                          openParticipation(current.id, true);
+                      }}
                     >
                       Finalizar recorrido
                     </Button>
@@ -242,6 +254,9 @@ function JourneyView({ token }: { token: string }) {
           )}
         </>
       )}
+      <Link className="text-button" to="/orientacion" state={{ fromApp: true }}>
+        Conocer opciones de apoyo
+      </Link>
     </PageLayout>
   );
 }

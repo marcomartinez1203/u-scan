@@ -658,6 +658,19 @@ export type Database = {
         Args: Record<never, never>;
         Returns: { student: boolean; advisor: boolean; coordinator: boolean }[];
       };
+      uscan_participation_v1: {
+        Args: { p_session: string };
+        Returns: {
+          station_code: string;
+          activity_code: string | null;
+          activity_version: number | null;
+          participation_state: string;
+          total: number | null;
+          answered: number | null;
+          skipped_items: number | null;
+          skipped_remainder: number | null;
+        }[];
+      };
       uscan_profile: {
         Args: Record<never, never>;
         Returns: { id: string; user_id: string; program_id: string; entry_period_id: string }[];

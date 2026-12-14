@@ -29,6 +29,11 @@ await withDatabase(async (db) => {
       WHERE pronamespace='public'::regnamespace AND left(proname,6)='uscan_' AND
         (has_function_privilege('anon',p.oid,'execute') OR NOT has_function_privilege('authenticated',p.oid,'execute'))`;
     assert.equal(unsafe.total, 0);
+    const [participation] = await tx`SELECT NOT prosecdef AND proisstrict AND provolatile='s'
+      AND 'row_security=on'=ANY(proconfig) AND 'search_path=pg_catalog, pg_temp'=ANY(proconfig)
+      AND NOT has_function_privilege('service_role',oid,'EXECUTE') AS safe
+      FROM pg_proc WHERE oid='public.uscan_participation_v1(uuid)'::regprocedure`;
+    assert.equal(participation?.safe, true);
     const [journeys] = await tx`SELECT (SELECT count(*)::int FROM uscan.students) AS students,
       NOT EXISTS (SELECT c.student_id FROM uscan.screenings s JOIN uscan.consents c ON c.id=s.consent_id
         WHERE s.state='open' GROUP BY c.student_id HAVING count(*)>1) AS unique_open`;
@@ -77,6 +82,7 @@ await withDatabase(async (db) => {
 const config = readProject(process.env);
 const client = serverClient(config);
 for (const fn of [
+  'uscan_participation_v1',
   'uscan_visual_v1',
   'uscan_auditory_v1',
   'uscan_cognitive_v1',
@@ -84,7 +90,7 @@ for (const fn of [
 ]) {
   const { error: denied } = await client.rpc(fn, {
     p_session: '00000000-0000-4000-8000-000000000000',
-    p_command: null,
+    ...(fn === 'uscan_participation_v1' ? {} : { p_command: null }),
   });
   assert.equal(denied?.code, '42501');
 }

@@ -15,6 +15,9 @@ export function OfflinePage() {
         resultados en esta caché.
       </p>
       <div className="pwa-actions">
+        <Link className="text-button" to="/orientacion" state={{ fromApp: true }}>
+          Opciones de apoyo
+        </Link>
         <Link className="action-link" to="/verification">
           Abrir pantalla disponible
         </Link>

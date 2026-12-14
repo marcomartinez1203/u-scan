@@ -100,7 +100,9 @@ await withDatabase(async (db) => {
               a.name +
               ':' +
               tsType(a.type) +
-              (cols.some((c) => (!origin || c.tab === origin) && c.col === a.name && c.nullable)
+              ((fn.name === 'uscan_participation_v1' &&
+                !['station_code', 'participation_state'].includes(a.name)) ||
+              cols.some((c) => (!origin || c.tab === origin) && c.col === a.name && c.nullable)
                 ? ' | null'
                 : ''),
           )

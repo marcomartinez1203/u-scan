@@ -3,9 +3,11 @@ import type { Journey, JourneySession } from '@u-scan/shared';
 import { Button } from '../../components/ui/Button';
 import { api } from '../../services/api';
 import { readJourney, validSession } from './useJourney';
+import { useSelection } from '../results/useSelection';
 
 const names = { open: 'En curso', stopped: 'Cerrada sin terminar', completed: 'Finalizada' };
 export function JourneyHistory({ token }: { token: string }) {
+  const { openParticipation } = useSelection();
   const [rows, setRows] = useState<JourneySession[]>([]),
     [offset, setOffset] = useState(0),
     [next, setNext] = useState<number | null>(null);
@@ -86,6 +88,11 @@ export function JourneyHistory({ token }: { token: string }) {
               </li>
             ))}
           </ul>
+          {detail.session?.id === selected && detail.session.state === 'completed' && (
+            <Button onClick={() => openParticipation(selected)}>
+              Ver mi participación de esta sesión
+            </Button>
+          )}
           <Button
             onClick={() => {
               setSelected('');

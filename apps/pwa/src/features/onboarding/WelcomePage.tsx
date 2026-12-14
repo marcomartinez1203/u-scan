@@ -32,6 +32,9 @@ export function WelcomePage() {
             <button className="text-button" onClick={() => setHow(true)}>
               Cómo funciona
             </button>
+            <Link className="text-button" to="/orientacion" state={{ fromApp: true }}>
+              Opciones de apoyo
+            </Link>
           </div>
         </div>
         <TrailLandscape />

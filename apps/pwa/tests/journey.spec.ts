@@ -157,7 +157,25 @@ for (const action of ['stop', 'finish'] as const) {
       completed = 4;
       await page.reload();
       await expect(page.getByRole('progressbar')).toHaveAttribute('value', '4');
+      await page.route('**/api/v1/results/sessions/' + id, (route) =>
+        route.fulfill({
+          json: {
+            data: {
+              closedAt: '2026-01-01T13:30:00Z',
+              publication: 'not_enabled',
+              stations: stations.map((s) => ({
+                station: s.id,
+                completeRecord: false,
+                activities: [],
+              })),
+            },
+          },
+        }),
+      );
       await page.getByRole('button', { name: 'Finalizar recorrido' }).click();
+      await expect(page.getByRole('heading', { name: 'Recorrido finalizado' })).toBeVisible();
+      await expect(page.getByText('Cerrada', { exact: true })).toHaveCount(4);
+      await page.getByRole('link', { name: 'Volver a Mi recorrido' }).click();
       await expect(page.getByText('Sesión finalizada.')).toBeVisible();
     }
     await expect(page.getByRole('button', { name: 'Iniciar otra sesión' })).toBeVisible();

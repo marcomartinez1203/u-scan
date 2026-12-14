@@ -23,6 +23,8 @@ Cada cuenta confirmada puede declarar su programa y periodo de ingreso cuando la
 Universidad publique los catálogos. La declaración permanece pendiente hasta que exista
 una vinculación institucional. [Perfil, endpoints y pruebas](docs/architecture/student-profile.md)
 
+Al finalizar un recorrido puedes consultar **Mi participación** y volver a abrirlo desde **Mi recorrido → Consultar sesiones anteriores**. El detalle distingue ejercicios respondidos, omisiones explícitas e información incompleta. **Opciones de apoyo** está disponible desde Bienvenida sin iniciar sesión. [Participación, privacidad y pruebas de la subfase 9.10](docs/architecture/results.md)
+
 El [motor experimental de indicadores](docs/architecture/indicators.md) procesa los 48 ejercicios en 16 fichas descriptivas. La [migración de cálculos](supabase/migrations/20261212000800_indicator_calculations.sql) está aplicada en Supabase. El procesamiento requiere un entorno privado de validación y permanece deshabilitado por defecto. La comparación de respuestas está pendiente de aprobación metodológica.
 
 El esquema privado `uscan` cuenta con 19 tablas con RLS y 28 claves foráneas. Ejecuta `npm run check:schema --workspace=@u-scan/api` para verificarlo. [Modelo inicial](docs/database/relational-model.md) · [Ejecución de actividades](docs/database/activity-runs.md)

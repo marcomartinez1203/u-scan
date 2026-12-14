@@ -1,4 +1,5 @@
 export * from './campus.js';
+export * from './participation.js';
 export interface AcademicSelection {
   programId: string;
   entryPeriodId: string;

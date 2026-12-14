@@ -8,6 +8,7 @@ import { requestLog } from './middlewares/request-log.js';
 import { healthRoutes } from './modules/health/health.routes.js';
 import { stationRoutes } from './modules/screening/stations.routes.js';
 import { journeyRoutes } from './modules/screening/journey.routes.js';
+import { resultsRoutes } from './modules/results/results.routes.js';
 import { authRoutes } from './modules/auth/auth.routes.js';
 import { profileRoutes } from './modules/student-profile/profile.routes.js';
 import { consentRoutes } from './modules/consents/consent.routes.js';
@@ -44,6 +45,7 @@ export function createApp(config: Environment, project?: ReturnType<typeof readP
   app.use('/api/v1/consents', consentRoutes(project));
   app.use('/api/v1/stations', stationRoutes(project));
   app.use('/api/v1/journey', journeyRoutes(project));
+  app.use('/api/v1/results', resultsRoutes(project));
   app.use((_req, _res, next) => next(new ApiError(404, 'NOT_FOUND', 'Ruta no encontrada.')));
   app.use(errorHandler);
   return app;

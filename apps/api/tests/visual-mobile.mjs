@@ -63,7 +63,13 @@ export async function mobileFlow(
           case 'uscan_start':
             return (await tx`SELECT public.uscan_start(${body.p_consent}) id`)[0].id;
           case 'uscan_sessions':
+            if (filter('id') && !filter('consent_id'))
+              return tx`select * from public.uscan_sessions() where id=${filter('id')}`;
+            if (filter('id'))
+              return tx`select * from public.uscan_sessions() where id=${filter('id')} and consent_id=${filter('consent_id')}`;
             return tx`SELECT * FROM public.uscan_sessions() ORDER BY started_at DESC LIMIT 1`;
+          case 'uscan_participation_v1':
+            return tx`select * from public.uscan_participation_v1(${body.p_session})`;
           case 'uscan_station':
             return (
               await tx`SELECT public.uscan_station(${body.p_session},${body.p_station},${body.p_finish}) id`
@@ -392,10 +398,34 @@ export async function mobileFlow(
       await expect(page.getByText(/Participación completa/)).toBeVisible();
       await page.getByText('Volver a Mi recorrido').tap();
       await expect(page.getByText('4 de 4 estaciones completadas')).toBeVisible();
-      await button('Finalizar recorrido').tap();
-      await expect(page.getByText(/Has finalizado el recorrido/)).toBeVisible();
-      await page.reload();
-      await expect(page.getByText(/Has finalizado el recorrido/)).toBeVisible();
+      if (indicatorPort) {
+        await button('Finalizar recorrido').tap();
+        await expect(page.getByRole('heading', { name: 'Recorrido finalizado' })).toBeVisible();
+        await page.getByRole('link', { name: 'Ver mi participación' }).tap();
+        await expect(page.getByText('12 de 12 ejercicios respondidos')).toHaveCount(4);
+        for (const name of ['Visual', 'Auditiva', 'Cognitiva', 'Tecnológica']) {
+          await page.getByRole('link', { name: new RegExp('^' + name) }).tap();
+          await expect(page.getByText('Respondiste 3 de 3 ejercicios.')).toHaveCount(4);
+          await page.getByRole('link', { name: 'Volver a mi participación' }).tap();
+        }
+        await page.reload();
+        await expect(page.getByRole('link', { name: 'Elegir un recorrido' })).toBeVisible();
+        await page.getByRole('link', { name: 'Elegir un recorrido' }).tap();
+        await page.getByRole('button', { name: / · Finalizada/ }).tap();
+        await button('Ver mi participación de esta sesión').tap();
+        await expect(page.getByText('12 de 12 ejercicios respondidos')).toHaveCount(4);
+        await context.setOffline(true);
+        await expect(page.getByText('12 de 12 ejercicios respondidos')).toHaveCount(0);
+        await page.getByRole('link', { name: 'Opciones de apoyo', exact: true }).tap();
+        await expect(page.getByRole('heading', { name: 'Bienestar Universitario' })).toBeVisible();
+        await context.setOffline(false);
+        console.info('PWA sin red: participación oculta y orientación pública accesible.');
+      } else {
+        await button('Finalizar recorrido').tap();
+        await page.waitForURL('**/recorrido/finalizacion');
+        await page.goto('/recorrido');
+        await expect(page.getByText(/Has finalizado el recorrido/)).toBeVisible();
+      }
     }
     const clean = await page.evaluate(async () => {
       const cached = await Promise.all(

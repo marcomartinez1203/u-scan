@@ -60,6 +60,7 @@ main,
     max(var(--gutter), env(safe-area-inset-right));
 }
 .app-header {
+  container: uscan-header / inline-size;
   background: var(--surface);
   border-bottom: 1px solid var(--edge);
   padding-top: env(safe-area-inset-top);
@@ -744,9 +745,61 @@ h2 {
   }
   .main-nav a {
     flex-direction: column;
+    padding-inline: 0.1rem;
+    font-size: 0.9rem;
+  }
+  .main-nav {
+    padding-inline: max(0.4rem, env(safe-area-inset-left)) max(0.4rem, env(safe-area-inset-right));
+    gap: 0.2rem;
   }
   .mapped li:nth-child(even) {
     margin-left: 8%;
+  }
+}
+@media (min-width: 48rem) and (max-width: 58rem) {
+  .main-nav {
+    margin-inline-start: 0;
+  }
+  .main-nav a {
+    padding-inline: 0.5rem;
+  }
+  .access-button span {
+    display: none;
+  }
+}
+/* La consulta responde también al aumento del tamaño de fuente del sistema. */
+@container uscan-header (width < 19rem) {
+  .header-inner {
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    padding: 0.5rem;
+    padding-inline: max(0.5rem, env(safe-area-inset-left)) max(0.5rem, env(safe-area-inset-right));
+  }
+  .brand {
+    font-size: 1.35rem;
+    white-space: nowrap;
+  }
+  .brand-mark,
+  .access-button span {
+    display: none;
+  }
+  .access-button {
+    padding: 0.25rem;
+  }
+  .main-nav {
+    order: 1;
+    width: 100%;
+    position: static;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    padding: 0;
+    margin: 0;
+  }
+  .main-nav a {
+    flex-direction: row;
+    min-height: max(44px, 2rem);
+    padding: 0.2rem;
   }
 }
 @media (prefers-reduced-motion: reduce) {
