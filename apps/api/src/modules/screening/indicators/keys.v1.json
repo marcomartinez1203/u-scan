@@ -1,0 +1,112 @@
+{
+  "revision": 1,
+  "methodology": "0.1",
+  "status": "experimental",
+  "keyReview": "technical",
+  "comparisonAuthorized": false,
+  "definitions": [
+    {
+      "code": "V01",
+      "specRef": "visual/v1/symbols",
+      "answers": [["option_3"], ["option_1"], ["option_2"]]
+    },
+    {
+      "code": "V02",
+      "specRef": "visual/v1/reading",
+      "answers": [["option_2"], ["option_3"], ["option_1"]]
+    },
+    {
+      "code": "V03",
+      "specRef": "visual/v1/contrast",
+      "answers": [["option_1"], ["option_3"], ["option_2"]]
+    },
+    {
+      "code": "V04",
+      "specRef": "visual/v1/difference",
+      "answers": [["option_3"], ["option_1"], ["option_4"]]
+    },
+    {
+      "code": "A01",
+      "specRef": "auditory/v1/everyday",
+      "answers": [["option_2"], ["option_3"], ["option_1"]]
+    },
+    {
+      "code": "A02",
+      "specRef": "auditory/v1/pairs",
+      "answers": [["option_1"], ["option_2"], ["option_1"]]
+    },
+    {
+      "code": "A03",
+      "specRef": "auditory/v1/messages",
+      "answers": [["option_3"], ["option_1"], ["option_2"]]
+    },
+    {
+      "code": "A04",
+      "specRef": "auditory/v1/sequence",
+      "answers": [["option_2"], ["option_2"], ["option_3"]]
+    },
+    {
+      "code": "C01",
+      "specRef": "cognitive/v1/instructions",
+      "answers": [["2"], ["3.1"], ["4.2.3"]]
+    },
+    {
+      "code": "C02",
+      "specRef": "cognitive/v1/memory",
+      "answers": [["2.1"], ["3.1.2"], ["2.4.1.3"]]
+    },
+    {
+      "code": "C03",
+      "specRef": "cognitive/v1/target",
+      "answers": [["2"], ["5"], ["4"]]
+    },
+    {
+      "code": "C04",
+      "specRef": "cognitive/v1/steps",
+      "answers": [["2.3.1"], ["3.4.1.2", "3.1.4.2"], ["4.2.1.3"]]
+    },
+    {
+      "code": "T01",
+      "specRef": "technological/v1/navigation",
+      "answers": [["schedule"], ["resources"], ["welfare"]]
+    },
+    {
+      "code": "T02",
+      "specRef": "technological/v1/request",
+      "answers": [["match"], ["maps_pm"], ["match"]]
+    },
+    {
+      "code": "T03",
+      "specRef": "technological/v1/submission",
+      "answers": [["guide"], ["plan"], ["report"]]
+    },
+    {
+      "code": "T04",
+      "specRef": "technological/v1/settings",
+      "answers": [["agenda"], ["day"], ["workshop_pm"]]
+    }
+  ],
+  "sourceSha256": {
+    "apps/pwa/src/features/screening/visual/exercises.ts": "f15065aa2729d2b390f7c91f31ead7b1b3737dc2977a0635a24bef208781a9a9",
+    "apps/pwa/src/features/screening/visual/Figure.tsx": "bc3185e2ee047541a94a2547753c08cfa6d0a13aae6478092fa19b7cc11873d7",
+    "apps/pwa/src/features/screening/auditory/exercises.ts": "c4042259093f7b373a44beba7e0b25f646e5172800e3c747e8a2b7372ce6a11f",
+    "apps/pwa/src/features/screening/cognitive/exercises.ts": "61c6566b3617667c79d17bb0eb772c737ba0c5638ecfc2830bc144dcfd06b110",
+    "apps/pwa/src/features/screening/technological/CampusExercise.tsx": "2448778ff0f305f0b2cddb1aa56eb9dec06613b57ae90cb4c6050d336d73a2bb",
+    "packages/shared/src/campus.ts": "be66351badc6066759be2bf50f876c75f8781df48326bf2a374b5e696db4e943",
+    "apps/pwa/scripts/generate-auditory.mjs": "e4cdd3fdcfac387f8b2e6cb8f8f9cedbe479db9e6b558eee20f74cdbdbc24ed7",
+    "supabase/migrations/20261212000600_cognitive_v1.sql": "9b2be53cd40cd2e05db7b1f7141007341f22d6c1096f95f6a54c972b0b6d2403",
+    "supabase/migrations/20261212000700_technological_v1.sql": "e8bb34580c538c810105faff875b750a1fc73dfa3733788e8f0074da2eed2e14",
+    "apps/pwa/src/features/screening/auditory/audio/v1-1.wav": "869c75326f9abf799407de6039927ef87b64927d8f34a61b6b623466745cb4da",
+    "apps/pwa/src/features/screening/auditory/audio/v1-2.wav": "c9f2c03323b559b1b3b7e7ccf20514d556c9ac5b0b90b75d633678db5a2d3248",
+    "apps/pwa/src/features/screening/auditory/audio/v1-3.wav": "e366337d30c919deee068ccde5719d1f9e3ff894bd146100d7c8598145aea13e",
+    "apps/pwa/src/features/screening/auditory/audio/v1-4.wav": "b10eda87e74275c18dc0ca709ec28807a7939f9bbba277a832d00a71ec38ad58",
+    "apps/pwa/src/features/screening/auditory/audio/v1-5.wav": "327a70dd086a4b8257219b8e5ba36bde75b2039b57bd864e169e6cc0278b0a8c",
+    "apps/pwa/src/features/screening/auditory/audio/v1-6.wav": "6d794dc1e67fc70e7af69618fab3a5dcbede0f18a78d66c32c9d3aa5826938da",
+    "apps/pwa/src/features/screening/auditory/audio/v1-7.wav": "6c2fc9bb36b1f91ee5f8bada5f10d7e6d62efb7d9fa82245c01d4d7b75af3868",
+    "apps/pwa/src/features/screening/auditory/audio/v1-8.wav": "3f1df01ef6d2a14480fa03a6e659a863c59cc2fa1d0264fa0ca2f7d5e7cc2f1a",
+    "apps/pwa/src/features/screening/auditory/audio/v1-9.wav": "392b04075459101ee5138da3a5476bbff2a6947aae0197a09651f13f12ad9514",
+    "apps/pwa/src/features/screening/auditory/audio/v1-10.wav": "d22104bf27489a989b6a4b60e811e1386c4f11e67b7d7c999df91e992d848bdd",
+    "apps/pwa/src/features/screening/auditory/audio/v1-11.wav": "8aa496831c9da4b6ad871194a2ddd31ae711fa953f306d424b90735058d8465f",
+    "apps/pwa/src/features/screening/auditory/audio/v1-12.wav": "5a2ef6c162076e746c9ab83fbfff716a7f3376aa65c5a438158fb636f5bc6d10"
+  }
+}

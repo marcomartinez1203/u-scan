@@ -10,6 +10,13 @@ const permissions = z.object({
 });
 export async function accountAccess(req: Request, project?: ReturnType<typeof readProject>) {
   const token = /^Bearer ([^\s]+)$/i.exec(req.get('Authorization') ?? '')?.[1];
+  return verifiedAccount(token, project);
+}
+
+export async function verifiedAccount(
+  token: string | undefined,
+  project?: ReturnType<typeof readProject>,
+) {
   const unauthorized = () =>
     new ApiError(401, 'ACCESS_DENIED', 'La sesión no es válida. Inicia sesión de nuevo.');
   if (!token) throw unauthorized();
@@ -27,5 +34,5 @@ export async function accountAccess(req: Request, project?: ReturnType<typeof re
   const access = permissions.safeParse(data);
   if (error || !access.success)
     throw new ApiError(503, 'ACCESS_UNAVAILABLE', 'No se pudieron verificar los permisos.');
-  return { client, access: access.data };
+  return { client, access: access.data, userId: user.id };
 }

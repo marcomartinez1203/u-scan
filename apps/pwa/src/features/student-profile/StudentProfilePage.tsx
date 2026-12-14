@@ -205,6 +205,11 @@ function Profile({
             )}
           </>
         )}
+        {!edit && (
+          <Link className="action-link" to="/autorizaciones">
+            Mis autorizaciones
+          </Link>
+        )}
         <Link to={edit ? '/perfil' : '/cuenta'}>
           {edit ? 'Volver a mi perfil' : 'Volver a mi cuenta'}
         </Link>

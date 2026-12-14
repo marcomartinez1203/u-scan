@@ -1,0 +1,64 @@
+.journey-progress {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s3);
+  margin-block: var(--s5);
+  padding: var(--s4);
+  border-radius: var(--r-card);
+  border: 1px solid var(--edge);
+  background: var(--surface);
+}
+.journey-progress label {
+  font-weight: 750;
+}
+.journey-progress progress {
+  width: 100%;
+  accent-color: var(--brand);
+}
+@media (forced-colors: none) {
+  .journey-progress progress {
+    appearance: none;
+    border: none;
+    border-radius: var(--r-control);
+    background: var(--edge);
+    overflow: hidden;
+    height: 0.75rem;
+  }
+  .journey-progress progress::-webkit-progress-bar {
+    background: var(--edge);
+  }
+  .journey-progress progress::-webkit-progress-value {
+    background: var(--brand);
+  }
+  .journey-progress progress::-moz-progress-bar {
+    background: var(--brand);
+  }
+}
+.station-node[data-state='in_progress'] {
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 16%, transparent);
+}
+.station-node[data-state='completed'] .node-state {
+  color: var(--deep);
+  font-weight: 800;
+}
+.journey-progress p {
+  margin: 0;
+}
+.journey-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--s4);
+}
+.journey-actions a {
+  display: inline-flex;
+  min-height: var(--target);
+  align-items: center;
+}
+.journey-actions .journey-secondary {
+  background: var(--surface);
+  color: var(--deep);
+  border-color: var(--edge);
+  box-shadow: none;
+}

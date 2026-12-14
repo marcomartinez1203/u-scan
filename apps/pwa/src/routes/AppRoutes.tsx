@@ -1,15 +1,28 @@
+import { lazy, Suspense } from 'react';
 import { Route, Routes } from 'react-router-dom';
 import { NavigationCheckPage } from '../app/NavigationCheckPage';
 import { NotFoundPage } from '../app/NotFoundPage';
 import { WelcomePage } from '../features/onboarding/WelcomePage';
 import { JourneyPage } from '../features/screening/JourneyPage';
+
 import { OfflinePage } from '../pwa/OfflinePage';
 import { useOnlineStatus } from '../pwa/useOnlineStatus';
 import { AuthForm } from '../features/auth/AuthForm';
 import { AuthCallback } from '../features/auth/AuthCallback';
 import { AccountPage, RequireAccount } from '../features/auth/AccountPage';
 import { StudentProfilePage } from '../features/student-profile/StudentProfilePage';
+import { ConsentsPage } from '../features/consents/ConsentsPage';
 
+const VisualPage = lazy(async () => {
+  const { VisualPage } = await import('../features/screening/visual/VisualPage');
+  return { default: VisualPage };
+});
+
+const AuditoryPage = lazy(() => import('../features/screening/auditory/AuditoryPage'));
+const TechnologicalPage = lazy(
+  () => import('../features/screening/technological/TechnologicalPage'),
+);
+const CognitivePage = lazy(() => import('../features/screening/cognitive/CognitivePage'));
 export function AppRoutes() {
   const online = useOnlineStatus();
   return (
@@ -19,6 +32,14 @@ export function AppRoutes() {
       <Route path="/auth/registro" element={<AuthForm key="register" mode="register" />} />
       <Route path="/auth/recuperar" element={<AuthForm key="forgot" mode="forgot" />} />
       <Route path="/auth/confirmar" element={<AuthCallback />} />
+      <Route
+        path="/autorizaciones"
+        element={
+          <RequireAccount>
+            <ConsentsPage />
+          </RequireAccount>
+        }
+      />
       <Route
         path="/perfil"
         element={
@@ -49,6 +70,46 @@ export function AppRoutes() {
         element={
           <RequireAccount student>
             <JourneyPage />
+          </RequireAccount>
+        }
+      />
+      <Route
+        path="/recorrido/visual"
+        element={
+          <RequireAccount student>
+            <Suspense fallback={<p role="status">Cargando la estación visual…</p>}>
+              <VisualPage />
+            </Suspense>
+          </RequireAccount>
+        }
+      />
+      <Route
+        path="/recorrido/auditiva"
+        element={
+          <RequireAccount student>
+            <Suspense fallback={<p role="status">Cargando la estación auditiva…</p>}>
+              <AuditoryPage />
+            </Suspense>
+          </RequireAccount>
+        }
+      />
+      <Route
+        path="/recorrido/cognitiva"
+        element={
+          <RequireAccount student>
+            <Suspense fallback={<p role="status">Cargando la estación cognitiva…</p>}>
+              <CognitivePage />
+            </Suspense>
+          </RequireAccount>
+        }
+      />
+      <Route
+        path="/recorrido/tecnologica"
+        element={
+          <RequireAccount student>
+            <Suspense fallback={<p role="status">Cargando la estación tecnológica…</p>}>
+              <TechnologicalPage />
+            </Suspense>
           </RequireAccount>
         }
       />

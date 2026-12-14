@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto';
+import { stations } from '../src/features/screening/stations';
 import type { Page } from '@playwright/test';
 
 export const testEmail = 'participante@example.invalid';
@@ -55,6 +56,27 @@ export async function mockAuth(page: Page, initial?: 'student' | 'expired') {
       },
       { key: storageKey, session: testSession(initial === 'expired') },
     );
+  await page.route('**/api/v1/consents/screening/access', (route) =>
+    route.fulfill({ status: 403, json: {} }),
+  );
+  await page.route('**/api/v1/journey', (route) =>
+    route.fulfill({
+      json: {
+        data: {
+          authorized: false,
+          session: null,
+          completed: 0,
+          total: 4,
+          stations: stations.map((s, i) => ({
+            id: '20000000-0000-4000-8000-00000000000' + i,
+            code: s.id,
+            name: s.name,
+            state: 'pending',
+          })),
+        },
+      },
+    }),
+  );
   await page.route('**/api/v1/auth/access', async (route) => {
     const token = route.request().headers().authorization;
     await route.fulfill({

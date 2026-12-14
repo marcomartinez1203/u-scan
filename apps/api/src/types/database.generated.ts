@@ -9,13 +9,21 @@ export type Database = {
         Relationships: [];
       };
       activities: {
-        Row: { id: string; station_id: string; code: string; version: number; spec_ref: string };
+        Row: {
+          id: string;
+          station_id: string;
+          code: string;
+          version: number;
+          spec_ref: string;
+          stimulus_count: number | null;
+        };
         Insert: {
           id?: string;
           station_id: string;
           code: string;
           version: number;
           spec_ref: string;
+          stimulus_count?: number | null;
         };
         Update: {
           id?: string;
@@ -23,6 +31,7 @@ export type Database = {
           code?: string;
           version?: number;
           spec_ref?: string;
+          stimulus_count?: number | null;
         };
         Relationships: [
           {
@@ -30,6 +39,51 @@ export type Database = {
             columns: ['station_id'];
             isOneToOne: false;
             referencedRelation: 'stations';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      activity_runs: {
+        Row: {
+          id: string;
+          run_id: string;
+          activity_id: string;
+          state: string;
+          created_at: string;
+          started_at: string | null;
+          ended_at: string | null;
+        };
+        Insert: {
+          id?: string;
+          run_id: string;
+          activity_id: string;
+          state?: string;
+          created_at?: string;
+          started_at?: string | null;
+          ended_at?: string | null;
+        };
+        Update: {
+          id?: string;
+          run_id?: string;
+          activity_id?: string;
+          state?: string;
+          created_at?: string;
+          started_at?: string | null;
+          ended_at?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'activity_runs_activity_id_fkey';
+            columns: ['activity_id'];
+            isOneToOne: false;
+            referencedRelation: 'activities';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'activity_runs_run_id_fkey';
+            columns: ['run_id'];
+            isOneToOne: false;
+            referencedRelation: 'station_runs';
             referencedColumns: ['id'];
           },
         ];
@@ -133,6 +187,69 @@ export type Database = {
           },
         ];
       };
+      indicator_calculations: {
+        Row: {
+          id: string;
+          run_id: string;
+          indicator_id: string;
+          engine_version: string;
+          manifest_sha256: string;
+          source_sha256: string;
+          validation_state: string;
+          sufficiency: string;
+          items: unknown;
+          provenance: unknown;
+          processed_at: string;
+          processed_by: string;
+          reason: string;
+        };
+        Insert: {
+          id?: string;
+          run_id: string;
+          indicator_id: string;
+          engine_version: string;
+          manifest_sha256: string;
+          source_sha256: string;
+          validation_state?: string;
+          sufficiency: string;
+          items: unknown;
+          provenance: unknown;
+          processed_at?: string;
+          processed_by?: string;
+          reason: string;
+        };
+        Update: {
+          id?: string;
+          run_id?: string;
+          indicator_id?: string;
+          engine_version?: string;
+          manifest_sha256?: string;
+          source_sha256?: string;
+          validation_state?: string;
+          sufficiency?: string;
+          items?: unknown;
+          provenance?: unknown;
+          processed_at?: string;
+          processed_by?: string;
+          reason?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'indicator_calculations_indicator_id_fkey';
+            columns: ['indicator_id'];
+            isOneToOne: false;
+            referencedRelation: 'indicators';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'indicator_calculations_run_id_fkey';
+            columns: ['run_id'];
+            isOneToOne: false;
+            referencedRelation: 'station_runs';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       indicators: {
         Row: {
           id: string;
@@ -161,6 +278,44 @@ export type Database = {
             columns: ['station_id'];
             isOneToOne: false;
             referencedRelation: 'stations';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      interaction_events: {
+        Row: {
+          id: string;
+          activity_run_id: string;
+          event_no: number;
+          kind: string;
+          stimulus_no: number | null;
+          detail: string | null;
+          recorded_at: string;
+        };
+        Insert: {
+          id: string;
+          activity_run_id: string;
+          event_no: number;
+          kind: string;
+          stimulus_no?: number | null;
+          detail?: string | null;
+          recorded_at?: string;
+        };
+        Update: {
+          id?: string;
+          activity_run_id?: string;
+          event_no?: number;
+          kind?: string;
+          stimulus_no?: number | null;
+          detail?: string | null;
+          recorded_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'interaction_events_activity_run_id_fkey';
+            columns: ['activity_run_id'];
+            isOneToOne: false;
+            referencedRelation: 'activity_runs';
             referencedColumns: ['id'];
           },
         ];
@@ -239,6 +394,8 @@ export type Database = {
           answer_code: string | null;
           duration_ms: number | null;
           recorded_at: string;
+          stimulus_no: number;
+          last_event_no: number;
         };
         Insert: {
           id?: string;
@@ -248,6 +405,8 @@ export type Database = {
           answer_code?: string | null;
           duration_ms?: number | null;
           recorded_at?: string;
+          stimulus_no: number;
+          last_event_no: number;
         };
         Update: {
           id?: string;
@@ -257,8 +416,17 @@ export type Database = {
           answer_code?: string | null;
           duration_ms?: number | null;
           recorded_at?: string;
+          stimulus_no?: number;
+          last_event_no?: number;
         };
         Relationships: [
+          {
+            foreignKeyName: 'response_activity_run';
+            columns: ['run_id', 'activity_id'];
+            isOneToOne: false;
+            referencedRelation: 'activity_runs';
+            referencedColumns: ['run_id', 'activity_id'];
+          },
           {
             foreignKeyName: 'responses_activity_id_fkey';
             columns: ['activity_id'];
@@ -449,6 +617,7 @@ export type Database = {
         };
         Returns: string;
       };
+      uscan_auditory_v1: { Args: { p_session: string; p_command: unknown }; Returns: unknown };
       uscan_case_contact: { Args: { p_case: string }; Returns: string | null };
       uscan_case_queue: {
         Args: Record<never, never>;
@@ -460,6 +629,7 @@ export type Database = {
         }[];
       };
       uscan_close_case: { Args: { p_case: string }; Returns: undefined };
+      uscan_cognitive_v1: { Args: { p_session: string; p_command: unknown }; Returns: unknown };
       uscan_consents: {
         Args: Record<never, never>;
         Returns: {
@@ -571,6 +741,7 @@ export type Database = {
         Args: Record<never, never>;
         Returns: { id: string; code: string; name: string }[];
       };
+      uscan_technological_v1: { Args: { p_session: string; p_command: unknown }; Returns: unknown };
       uscan_versions: {
         Args: Record<never, never>;
         Returns: {
@@ -581,6 +752,7 @@ export type Database = {
           effective_at: string;
         }[];
       };
+      uscan_visual_v1: { Args: { p_session: string; p_command: unknown }; Returns: unknown };
       uscan_withdraw: { Args: { p_consent: string }; Returns: undefined };
     };
     Views: Record<never, never>;

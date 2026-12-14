@@ -59,6 +59,12 @@ try {
       'utf8',
     ),
   );
+  await db.exec(
+    await readFile(
+      new URL('../../../supabase/migrations/20261212000100_journey.sql', import.meta.url),
+      'utf8',
+    ),
+  );
   await db.exec('COMMIT; BEGIN');
   // Se difiere exclusivamente la referencia a Auth dentro de una transacción
   // revertida. Ninguna identidad simulada se inserta en auth.users.
@@ -186,6 +192,7 @@ try {
   const start = 'SELECT public.uscan_start($1)';
   await denied(start, [permission], '23514');
   const session = await value(start, [consent]);
+  await equal(start, [consent], session);
   const run = await value('SELECT public.uscan_station($1,$2,false)', [session, stations[0].id]);
   const attempt = 'SELECT public.uscan_attempt($1,$2,$3,$4,$5,$6)';
   const id = randomUUID(),
@@ -197,7 +204,11 @@ try {
   await denied(attempt, [randomUUID(), run, ac, 2, 'invalid', 1], '23514');
   await denied(attempt, [randomUUID(), run, ac, 2, null, -1], '23514');
   await denied("SELECT public.uscan_end($1,'completed')", [session], '23514');
-  await rows('SELECT public.uscan_station($1,$2,true)', [session, stations[0].id]);
+  await denied('SELECT public.uscan_station($1,$2,true)', [session, stations[0].id], '23514');
+  // Solo en la base efímera, para probar las restricciones de una estación cerrada.
+  await db.exec('RESET ROLE');
+  await rows('UPDATE uscan.station_runs SET completed_at=clock_timestamp() WHERE id=$1', [run]);
+  await actor(a);
   await denied(attempt, [randomUUID(), run, ac, 2, null, 10], '23514');
   await denied('SELECT uscan.emit_finding($1,$2,$3)', [run, indicator, 'x'], '42501');
   await db.exec('RESET ROLE; SET LOCAL ROLE uscan_results');
@@ -220,6 +231,13 @@ try {
   await denied(start, [consent], '42501');
   await denied('SELECT public.uscan_withdraw($1)', [consent], '42501');
   const otherSupport = await decide(vp);
+  const declined = await value("SELECT public.uscan_decide($1,'declined')", [vs]);
+  await denied(start, [declined], '23514');
+  await equal('SELECT decision FROM public.uscan_consents() WHERE id=$1', [declined], 'declined');
+  await equal('SELECT count(*)::int FROM public.uscan_consents() WHERE id=$1', [consent], 0);
+  await db.exec('SAVEPOINT independent_support');
+  await value(refer, [otherSupport, support]);
+  await db.exec('ROLLBACK TO independent_support; RELEASE independent_support');
   await denied('SELECT public.uscan_refer($1,$2,$3)', [otherSupport, support, finding], '23514');
   await equal('SELECT count(*)::int FROM public.uscan_findings()', [], 0);
   await actor(advisor);
@@ -257,6 +275,33 @@ try {
   await actor(advisor);
   await rows('SELECT public.uscan_close_case($1)', [ownCase]);
   await equal('SELECT count(*)::int FROM public.uscan_case_queue()', [], 0);
+  await db.exec('RESET ROLE');
+  const nextVersion = await value(
+    "INSERT INTO consent_versions(purpose,version,body,effective_at) VALUES('screening',2,'Segunda revisión local',now()) RETURNING id",
+  );
+  await actor(a);
+  await denied("SELECT public.uscan_decide($1,'accepted')", [vs], '23514');
+  const oldAcceptance = await value(
+    "SELECT id FROM public.uscan_consents() WHERE version_id=$1 AND decision='accepted' AND withdrawn_at IS NULL",
+    [vs],
+  );
+  await denied(start, [oldAcceptance], '23514');
+  await equal(
+    'SELECT count(*)::int FROM public.uscan_consents() WHERE version_id=$1',
+    [nextVersion],
+    0,
+  );
+  await equal(
+    "SELECT count(*)::int FROM public.uscan_consents() WHERE id=$1 AND decision='accepted' AND withdrawn_at IS NULL",
+    [renewed],
+    1,
+  );
+  const newAcceptance = await decide(nextVersion);
+  await equal(
+    'SELECT decided_at IS NOT NULL FROM public.uscan_consents() WHERE id=$1',
+    [newAcceptance],
+    true,
+  );
   await db.exec('RESET ROLE');
   await equal('SELECT count(*)::int FROM auth.users', [], 0);
   await equal(

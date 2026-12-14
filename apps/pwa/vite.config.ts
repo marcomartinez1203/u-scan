@@ -70,6 +70,22 @@ export default defineConfig(({ mode }) => {
     },
     build: {
       target: 'es2022',
+      rolldownOptions: {
+        output: {
+          codeSplitting: {
+            groups: [
+              { name: 'supabase', test: /[\\/]node_modules[\\/]@supabase[\\/]/ },
+              { name: 'react', test: /[\\/]node_modules[\\/](react|react-dom|scheduler)[\\/]/ },
+            ],
+          },
+        },
+        treeshake: {
+          // Ionic React registra cada control al usar su envoltorio. Conserva el inicio y los estilos globales.
+          moduleSideEffects: [
+            { test: /[\\/]@ionic[\\/]core[\\/]components[\\/]ion-[\w-]+\.js$/, sideEffects: false },
+          ],
+        },
+      },
     },
   };
 });

@@ -7,10 +7,12 @@
     "check:supabase": "node --env-file-if-exists=.env --import tsx src/database/check-connection.ts",
     "check:schema": "npm run build && node --env-file=.env scripts/check-schema.mjs",
     "db:types": "node --env-file=.env scripts/generate-db-types.mjs",
+    "indicators:catalog": "node --env-file=.env scripts/indicator-catalog.mjs",
+    "indicators:validate": "node --env-file-if-exists=.env.validation dist/modules/screening/indicators/validate.js",
     "dev": "node --env-file-if-exists=.env --watch --import tsx src/server.ts",
     "build": "tsc -p tsconfig.json",
     "start": "node --env-file-if-exists=.env dist/server.js",
-    "test": "npm run build && node --test tests/api.test.mjs tests/student-profile.mjs",
+    "test": "npm run build && node --test tests/api.test.mjs tests/student-profile.mjs tests/consents.mjs tests/journey.mjs tests/indicators.mjs",
     "typecheck": "tsc --noEmit -p tsconfig.json"
   },
   "dependencies": {

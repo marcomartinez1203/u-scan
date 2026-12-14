@@ -3,12 +3,14 @@ import { withDatabase } from './schema-db.mjs';
 
 const access = process.argv.includes('--access');
 const identification = process.argv.includes('--identification');
-const version = identification ? '20261211000100' : access ? '20261210000100' : '20261209000000';
-const name = identification
-  ? 'student_identification'
-  : access
-    ? 'account_access'
-    : 'relational_model';
+const journey = process.argv.includes('--journey');
+const [version, name] = journey
+  ? ['20261212000100', 'journey']
+  : identification
+    ? ['20261211000100', 'student_identification']
+    : access
+      ? ['20261210000100', 'account_access']
+      : ['20261209000000', 'relational_model'];
 const migration = await readFile(
   new URL(`../../../supabase/migrations/${version}_${name}.sql`, import.meta.url),
   'utf8',
@@ -45,11 +47,12 @@ await withDatabase(async (db) => {
         }
       }
       if (!apply) return;
-      if ((access || identification) && (!state.app_schema || !state.history))
+      if ((access || identification || journey) && (!state.app_schema || !state.history))
         throw Object.assign(new Error(), { code: 'MISSING_BASE_SCHEMA' });
       if (
         !access &&
         !identification &&
+        !journey &&
         (state.app_schema || state.workflow || state.results_role || state.rpc)
       )
         throw Object.assign(new Error(), { code: 'OBJECT_COLLISION' });

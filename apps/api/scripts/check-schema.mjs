@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { withDatabase } from './schema-db.mjs';
+import { verifyTechnological } from './activity-schema.mjs';
 import { readProject, serverClient } from '../dist/database/supabase.js';
 import { readStationCatalog } from '../dist/modules/screening/stations.repository.js';
 
@@ -10,14 +11,29 @@ await withDatabase(async (db) => {
       count(*) FILTER (WHERE has_table_privilege('anon',oid,'SELECT'))::int AS anonymous,
       count(*) FILTER (WHERE has_table_privilege('authenticated',oid,'INSERT,UPDATE,DELETE'))::int AS writable
       FROM pg_class WHERE relnamespace='uscan'::regnamespace AND relkind='r'`;
-    assert.deepEqual({ ...stats }, { tables: 16, protected: 16, anonymous: 0, writable: 0 });
+    assert.deepEqual({ ...stats }, { tables: 19, protected: 19, anonymous: 0, writable: 0 });
+    await verifyTechnological(tx);
+    const [privateAccess] = await tx`SELECT relforcerowsecurity as forced,
+      has_table_privilege('authenticated',oid,'SELECT,INSERT,UPDATE,DELETE') as exposed,
+      has_function_privilege('authenticated','uscan.persist_indicator_v1(uuid,uuid,text,text,text,jsonb,text)','EXECUTE') as writer,
+      has_function_privilege('uscan_indicator_backend','uscan.emit_finding(uuid,uuid,text)','EXECUTE') as can_emit
+      FROM pg_class WHERE oid='uscan.indicator_calculations'::regclass`;
+    assert.deepEqual(
+      { ...privateAccess },
+      { forced: true, exposed: false, writer: false, can_emit: false },
+    );
     const [keys] = await tx`SELECT count(*)::int AS total FROM pg_constraint
       WHERE connamespace='uscan'::regnamespace AND contype='f' AND convalidated`;
-    assert.equal(keys.total, 22);
+    assert.equal(keys.total, 28);
     const [unsafe] = await tx`SELECT count(*)::int AS total FROM pg_proc p
       WHERE pronamespace='public'::regnamespace AND left(proname,6)='uscan_' AND
         (has_function_privilege('anon',p.oid,'execute') OR NOT has_function_privilege('authenticated',p.oid,'execute'))`;
     assert.equal(unsafe.total, 0);
+    const [journeys] = await tx`SELECT (SELECT count(*)::int FROM uscan.students) AS students,
+      NOT EXISTS (SELECT c.student_id FROM uscan.screenings s JOIN uscan.consents c ON c.id=s.consent_id
+        WHERE s.state='open' GROUP BY c.student_id HAVING count(*)>1) AS unique_open`;
+    assert.equal(journeys.unique_open, true);
+    console.info('Estudiantes vinculados:', journeys.students);
     await tx`SET LOCAL ROLE authenticated`;
     // Identidad SQL transitoria sin cuenta ni vinculaciones institucionales.
     await tx`SELECT set_config('request.jwt.claim.sub',gen_random_uuid()::text,true)`;
@@ -28,6 +44,18 @@ await withDatabase(async (db) => {
     );
     const [personal] = await tx`SELECT count(*)::int AS total FROM public.uscan_profile()`;
     assert.equal(personal.total, 0);
+    const [ownDecisions] = await tx`SELECT count(*)::int AS total FROM public.uscan_consents()`;
+    assert.equal(ownDecisions.total, 0);
+    const [journey] =
+      await tx`SELECT (SELECT count(*)::int FROM public.uscan_sessions()) AS sessions,
+      (SELECT count(*)::int FROM public.uscan_runs()) AS runs`;
+    assert.deepEqual({ ...journey }, { sessions: 0, runs: 0 });
+    const [activities] =
+      await tx`SELECT (SELECT count(*)::int FROM uscan.activity_runs) AS activities,
+      (SELECT count(*)::int FROM uscan.interaction_events) AS events`;
+    assert.deepEqual({ ...activities }, { activities: 0, events: 0 });
+    const [published] = await tx`SELECT count(*)::int AS total FROM public.uscan_versions()`;
+    console.info('Versiones de consentimiento publicadas y efectivas:', published.total);
     const [identification] =
       await tx`SELECT count(*)::int AS total FROM public.uscan_student_identification()`;
     assert.equal(identification.total, 0);
@@ -41,15 +69,34 @@ await withDatabase(async (db) => {
       await tx`SELECT prosecdef FROM pg_proc WHERE oid='public.uscan_my_access()'::regprocedure`;
     assert.equal(rpc.prosecdef, false);
     console.info(
-      'PostgreSQL: 16 tablas con RLS, 22 FK válidas, 4 estaciones y permisos verificados.',
+      'PostgreSQL: 19 tablas con RLS, 28 FK válidas, 4 estaciones y permisos verificados.',
     );
   });
 });
 
 const config = readProject(process.env);
 const client = serverClient(config);
+for (const fn of [
+  'uscan_visual_v1',
+  'uscan_auditory_v1',
+  'uscan_cognitive_v1',
+  'uscan_technological_v1',
+]) {
+  const { error: denied } = await client.rpc(fn, {
+    p_session: '00000000-0000-4000-8000-000000000000',
+    p_command: null,
+  });
+  assert.equal(denied?.code, '42501');
+}
+console.info('Las cuatro estaciones verificadas. Acceso denegado sin sesión.');
 await assert.rejects(readStationCatalog(client), (error) => error.code === 'ACCESS_DENIED');
-for (const rpc of ['uscan_student_identification', 'uscan_programs', 'uscan_entry_periods']) {
+for (const rpc of [
+  'uscan_student_identification',
+  'uscan_programs',
+  'uscan_entry_periods',
+  'uscan_sessions',
+  'uscan_runs',
+]) {
   const { error } = await client.rpc(rpc);
   assert.equal(error?.code, '42501');
 }

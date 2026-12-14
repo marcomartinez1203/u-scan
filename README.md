@@ -6,12 +6,26 @@ Universidad Popular del Cesar – Seccional Aguachica.
 
 ## Estado actual
 
+Desde **Mi recorrido** puedes explorar las cuatro estaciones, iniciar una sesión con consentimiento vigente y recuperarla desde otro dispositivo. [Gestión del recorrido](docs/architecture/journey.md)
+
+La [estación visual](docs/architecture/visual.md) incluye una práctica opcional y cuatro actividades de tres ejercicios. La operación `uscan_visual_v1` está desplegada en Supabase. Permite pausar, reanudar y cerrar con participación completa, parcial u omisión íntegra. Para usarla con estudiantes se requiere vinculación y consentimiento vigente. El ensayo técnico empleó datos temporales.
+
+La [estación auditiva](docs/architecture/auditory.md) incluye comprobación de sonido, práctica opcional y doce ejercicios. La [migración auditiva](supabase/migrations/20261212000500_auditory_v1.sql) está desplegada en Supabase. Visual y Auditiva comparten el control de progreso, la verificación de consentimiento y el registro de respuestas. Para participar se requiere una cuenta vinculada y consentimiento vigente.
+
+La [estación cognitiva](docs/architecture/cognitive.md) incorpora práctica opcional y doce ejercicios de comprensión, memoria, atención y organización. La [migración cognitiva](supabase/migrations/20261212000600_cognitive_v1.sql) está desplegada en Supabase. La práctica es local. El registro del avance requiere vinculación estudiantil y consentimiento vigente.
+
+La [estación tecnológica](docs/architecture/technological.md) ofrece doce ejercicios de navegación, formularios, archivos virtuales y configuración en un campus de práctica. El recorrido completo de las cuatro estaciones se verificó en local. La [migración tecnológica](supabase/migrations/20261212000700_technological_v1.sql) está aplicada y verificada en Supabase.
+
+En **Mi perfil estudiantil → Mis autorizaciones** se consultan por separado el tamizaje y el acompañamiento institucional. La aplicación permite decidir sobre las versiones vigentes y consultar o retirar las autorizaciones propias. Cuando falta un documento publicado, muestra una propuesta de lectura. [Consentimiento informado, endpoints y pruebas](docs/architecture/consents.md)
+
 La subfase 9.2 incorpora el perfil estudiantil en **Mi cuenta → Mi perfil estudiantil**.
 Cada cuenta confirmada puede declarar su programa y periodo de ingreso cuando la
 Universidad publique los catálogos. La declaración permanece pendiente hasta que exista
 una vinculación institucional. [Perfil, endpoints y pruebas](docs/architecture/student-profile.md)
 
-La fase 7 implementó el modelo relacional en Supabase. Las 15 tablas del esquema privado `uscan` tienen RLS. Express ofrece el catálogo de las cuatro dimensiones en `GET /api/v1/stations` con una sesión autorizada. Para revisar el despliegue ejecuta `npm run check:schema --workspace=@u-scan/api`. [Modelo y diccionario](docs/database/relational-model.md) · [Implementación y pruebas](docs/database/phase-7.md)
+El [motor experimental de indicadores](docs/architecture/indicators.md) procesa los 48 ejercicios en 16 fichas descriptivas. La [migración de cálculos](supabase/migrations/20261212000800_indicator_calculations.sql) está aplicada en Supabase. El procesamiento requiere un entorno privado de validación y permanece deshabilitado por defecto. La comparación de respuestas está pendiente de aprobación metodológica.
+
+El esquema privado `uscan` cuenta con 19 tablas con RLS y 28 claves foráneas. Ejecuta `npm run check:schema --workspace=@u-scan/api` para verificarlo. [Modelo inicial](docs/database/relational-model.md) · [Ejecución de actividades](docs/database/activity-runs.md)
 
 En la fase 5 la API Express expone `GET /api/v1/health`. Vite Plugin PWA genera
 el manifest y el Service Worker de producción.

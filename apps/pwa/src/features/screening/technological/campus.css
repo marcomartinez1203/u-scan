@@ -1,0 +1,69 @@
+.campus {
+  display: grid;
+  gap: var(--s3);
+  min-width: 0;
+}
+.campus-board {
+  border: 1px solid var(--edge);
+  border-top: 0.35rem solid var(--brand);
+  border-radius: var(--r-control);
+  padding: clamp(0.8rem, 3vw, 1.5rem);
+  background: var(--canvas);
+  display: grid;
+  gap: var(--s3);
+}
+.campus h3,
+.campus p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.campus button,
+.campus select,
+.campus input:not([type='radio']) {
+  min-height: 44px;
+  padding: 0.55em 0.85em;
+  border: 1px solid var(--edge);
+  border-radius: var(--r-control);
+  background: var(--canvas);
+  color: var(--ink);
+  font: inherit;
+  max-width: 100%;
+}
+.campus button {
+  font-weight: 750;
+  color: var(--deep);
+}
+.campus-actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  gap: var(--s2);
+}
+.campus-actions.linear {
+  grid-template-columns: minmax(0, 1fr);
+}
+.campus fieldset,
+.campus form {
+  min-width: 0;
+  display: grid;
+  gap: 0.65rem;
+}
+.campus label {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+.campus :focus-visible {
+  outline: 3px solid var(--deep);
+  outline-offset: 2px;
+}
+.campus-large {
+  font-size: 1.25rem;
+}
+.campus-contrast .campus-board,
+.campus-contrast .campus-board :is(button, input, select) {
+  background: white;
+  color: black;
+  border-color: black;
+}

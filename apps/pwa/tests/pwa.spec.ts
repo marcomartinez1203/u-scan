@@ -88,11 +88,34 @@ test('precarga solo recursos estáticos y no guarda solicitudes API ni rutas pri
     (await fetch('/api/v1/student-profile/me')).json(),
   );
   expect(profile.data.binding).toBe('pending');
+  await context.route('**/api/v1/journey', (route) =>
+    route.fulfill({ headers: { 'Cache-Control': 'no-store' }, json: { data: { session: null } } }),
+  );
+  const visual = '/api/v1/journey/sessions/10000000-0000-4000-8000-000000000001/visual';
+  await context.route('**' + visual, (route) =>
+    route.fulfill({ headers: { 'Cache-Control': 'no-store' }, json: { data: [] } }),
+  );
+  expect(await page.evaluate(async (url) => (await fetch(url)).ok, visual)).toBe(true);
+  expect(
+    await page.evaluate(async () => (await (await fetch('/api/v1/journey')).json()).data.session),
+  ).toBeNull();
+  await context.route('**/api/v1/consents/history', (route) =>
+    route.fulfill({
+      headers: { 'Cache-Control': 'no-store' },
+      json: { data: { entries: [], next: null } },
+    }),
+  );
+  const history = await page.evaluate(async () => (await fetch('/api/v1/consents/history')).json());
+  expect(history.data.entries).toEqual([]);
+  await context.route('**/api/v1/auth/access', (route) =>
+    route.fulfill({ status: 401, headers: { 'Cache-Control': 'no-store' }, json: {} }),
+  );
   await page.evaluate(async () => {
     // Sondas contra el servidor estático local, sin datos de estudiantes ni backend.
     await fetch('/api/pwa-cache-probe?probe=1', { cache: 'no-store' });
     await fetch('/api/v1/auth/access', { cache: 'no-store' });
     await fetch('/perfil', { cache: 'no-store' });
+    await fetch('/autorizaciones', { cache: 'no-store' });
     await fetch('/auth/confirmar?code=local-test', { cache: 'no-store' });
     await fetch('/results/pwa-cache-probe', { cache: 'no-store' });
     await fetch('/auth/pwa-cache-probe', { method: 'POST', body: 'probe' });

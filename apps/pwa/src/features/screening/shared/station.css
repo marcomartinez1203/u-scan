@@ -1,0 +1,202 @@
+.visual-shell {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 44rem;
+  margin-inline: auto;
+  padding-block: var(--s5);
+  display: grid;
+  gap: var(--s4);
+}
+.visual-shell h1,
+.visual-shell h2,
+.visual-shell h3 {
+  margin: 0;
+  font-family: var(--titles);
+  line-height: 1.2;
+}
+.visual-shell h1 {
+  font-size: clamp(2rem, 6vw, 3rem);
+}
+.visual-card {
+  scroll-margin-block-end: calc(7rem + env(safe-area-inset-bottom));
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s4);
+  padding: clamp(0.8rem, 3vw, 1.6rem);
+  background: var(--surface);
+  border: 1px solid var(--edge);
+  border-radius: var(--r-panel);
+  box-shadow: var(--shadow);
+}
+.visual-card :is(button, h2) {
+  scroll-margin-block: var(--s4) calc(7rem + env(safe-area-inset-bottom));
+}
+.visual-shell {
+  padding-bottom: calc(2rem + env(safe-area-inset-bottom));
+}
+.visual-menu,
+.exercise-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s3);
+}
+.visual-tile,
+.practice-link,
+.exercise-options button,
+.exercise-tools button {
+  border: 1px solid var(--edge);
+  background: var(--canvas);
+  color: var(--ink);
+  min-height: var(--target);
+  font-weight: 750;
+  border-radius: var(--r-control);
+  padding: var(--s3);
+  box-shadow: var(--shadow);
+}
+.visual-tile {
+  display: grid;
+  text-align: left;
+  gap: var(--s2);
+  padding: var(--s4);
+  border-radius: var(--r-card);
+}
+.visual-tile strong {
+  font: 850 1.15rem/1.25 var(--titles);
+}
+.visual-tile span {
+  color: var(--muted);
+}
+.visual-tile:disabled {
+  opacity: 1;
+  background: var(--hero);
+}
+.visual-tile .exercise-figure {
+  padding: 0.45rem;
+  background: var(--mint);
+  width: 3rem;
+  border-radius: 1rem;
+}
+.practice-link,
+.exercise-options button[aria-pressed='true'],
+.exercise-tools button[aria-pressed='true'] {
+  color: var(--deep);
+  background: var(--mint);
+  border-color: var(--brand);
+}
+.exercise-tools button[aria-pressed='true']::before {
+  content: '✓ ';
+}
+.visual-card button:enabled:hover {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+.exercise-figure {
+  width: min(3.4rem, 100%);
+  height: auto;
+  color: var(--deep);
+}
+.exercise-area,
+.exercise-meter {
+  display: grid;
+  gap: var(--s3);
+}
+.exercise-meter {
+  font-weight: 750;
+  color: var(--muted);
+  font-size: 0.95rem;
+  gap: 0.25rem;
+}
+.exercise-meter progress {
+  width: 100%;
+  accent-color: var(--brand);
+}
+.exercise-notice {
+  background: #fff;
+  color: #172e27;
+  padding: var(--s5);
+  border: 1px solid var(--edge);
+  border-top: 5px solid #087b43;
+  border-radius: var(--r-control);
+}
+.exercise-notice span {
+  font-weight: 800;
+}
+.exercise-notice p {
+  margin: var(--s3) 0 0;
+  line-height: 1.55;
+}
+.exercise-model {
+  display: grid;
+  place-items: center;
+  padding: var(--s3);
+  border-radius: var(--r-card);
+  background: var(--hero);
+}
+.exercise-model .exercise-figure,
+.enlarged .exercise-figure {
+  width: min(5.5rem, 100%);
+}
+.exercise-options button {
+  position: relative;
+  display: flex;
+  gap: var(--s3);
+  align-items: center;
+  justify-content: center;
+  padding: var(--s4) var(--s5);
+  min-height: 4rem;
+}
+.exercise-options.stacked {
+  grid-template-columns: minmax(0, 1fr);
+}
+.exercise-options.stacked button {
+  justify-content: flex-start;
+  text-align: left;
+}
+.option-tag {
+  font-size: 0.9rem;
+  color: var(--deep);
+}
+.option-check {
+  position: absolute;
+  right: 0.35rem;
+  top: 0.15rem;
+  font-weight: 900;
+}
+.reinforced .exercise-model,
+.reinforced .exercise-options button {
+  background: white;
+  color: black;
+  border: 2px solid black;
+}
+.reinforced .exercise-figure,
+.reinforced .option-tag {
+  color: black;
+}
+.enlarged .exercise-options button {
+  font-size: 1.3rem;
+}
+.exercise-tools,
+.exercise-controls {
+  display: flex;
+  gap: var(--s3);
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+}
+.exercise-controls button {
+  min-height: var(--target);
+}
+@media (max-width: 30rem) {
+  .visual-menu {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .exercise-options button {
+    padding: 0.65rem;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+  .visual-shell,
+  .visual-card,
+  .exercise-area {
+    min-width: 0;
+  }
+}

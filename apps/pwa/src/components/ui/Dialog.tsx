@@ -3,10 +3,12 @@ import { Icon } from './Icon';
 export function Dialog({
   title,
   onClose,
+  dismissible = true,
   children,
 }: {
   title: string;
   onClose: () => void;
+  dismissible?: boolean;
   children: ReactNode;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
@@ -20,6 +22,7 @@ export function Dialog({
     return () => el?.close();
   }, []);
   function dismiss() {
+    if (!dismissible) return;
     ref.current?.close();
     const target = trigger.current;
     if (target?.isConnected && target !== document.body) target.focus();
@@ -42,7 +45,12 @@ export function Dialog({
       <div className="dialog-inner">
         <div className="dialog-heading">
           <h2 id={id}>{title}</h2>
-          <button className="icon-button" aria-label="Cerrar" onClick={dismiss}>
+          <button
+            className="icon-button"
+            aria-label="Cerrar"
+            disabled={!dismissible}
+            onClick={dismiss}
+          >
             <Icon name="close" />
           </button>
         </div>

@@ -5,11 +5,15 @@ import { withDatabase } from './schema-db.mjs';
 function tsType(type) {
   const mapping = {
     uuid: 'string',
+    name: 'string',
     text: 'string',
     nonempty: 'string',
     date: 'string',
     timestamptz: 'string',
     int4: 'number',
+    int2: 'number',
+    int8: 'number',
+    jsonb: 'unknown',
     bool: 'boolean',
     void: 'undefined',
   };
@@ -22,11 +26,13 @@ await withDatabase(async (db) => {
     cols: await tx`SELECT c.relname AS tab, a.attname AS col,t.typname AS type, NOT a.attnotnull AS nullable,a.atthasdef AS has_default
       FROM pg_class c JOIN pg_attribute a ON a.attrelid=c.oid JOIN pg_type t ON t.oid=a.atttypid
       WHERE c.relnamespace='uscan'::regnamespace AND c.relkind='r' AND a.attnum>0 AND NOT a.attisdropped ORDER BY c.relname,a.attnum`,
-    keys: await tx`SELECT fk.conname AS name, src.relname AS tab, a.attname AS col, dst.relname AS target,b.attname AS ref,
+    keys: await tx`SELECT fk.conname AS name, src.relname AS tab, dst.relname AS target,
+      ARRAY(SELECT attname::text FROM unnest(fk.conkey) WITH ORDINALITY AS part(n,i)
+        JOIN pg_attribute ON attrelid=src.oid AND attnum=n ORDER BY i) AS cols,
+      ARRAY(SELECT attname::text FROM unnest(fk.confkey) WITH ORDINALITY AS part(n,i)
+        JOIN pg_attribute ON attrelid=dst.oid AND attnum=n ORDER BY i) AS refs,
       EXISTS(SELECT 1 FROM pg_constraint uq WHERE uq.conrelid=src.oid AND uq.contype IN ('u','p') AND uq.conkey=fk.conkey) AS single
       FROM pg_constraint fk JOIN pg_class src ON src.oid=fk.conrelid JOIN pg_class dst ON dst.oid=fk.confrelid
-      JOIN pg_attribute a ON a.attrelid=src.oid AND a.attnum=fk.conkey[1]
-      JOIN pg_attribute b ON b.attrelid=dst.oid AND b.attnum=fk.confkey[1]
       WHERE src.relnamespace='uscan'::regnamespace AND fk.contype='f' ORDER BY fk.conname`,
     functions:
       await tx`SELECT p.proname AS name, rt.typname AS returntype, p.pronargdefaults AS defaults,
@@ -38,8 +44,8 @@ await withDatabase(async (db) => {
   }));
   const tables = [...new Set(cols.map((c) => c.tab))];
   if (
-    tables.length !== 16 ||
-    keys.length !== 22 ||
+    tables.length !== 19 ||
+    keys.length !== 28 ||
     !functions.some((f) => f.name === 'uscan_station_catalog')
   )
     throw new Error('Esquema inesperado');
@@ -64,11 +70,16 @@ await withDatabase(async (db) => {
       .filter((k) => k.tab === tab)
       .map(
         (k) =>
-          `{foreignKeyName:"${k.name}";columns:["${k.col}"];isOneToOne:${k.single};referencedRelation:"${k.target}";referencedColumns:["${k.ref}"]}`,
+          `{foreignKeyName:"${k.name}";columns:${JSON.stringify(k.cols)};isOneToOne:${k.single};referencedRelation:"${k.target}";referencedColumns:${JSON.stringify(k.refs)}}`,
       );
     return `${tab}:{Row:{${shape('Row')}}; Insert:{${shape('Insert')}}; Update:{${shape('Update')}};Relationships:[${links.join(',')}]}`;
   });
   const rpcTypes = functions.map((fn) => {
+    const origin = {
+      uscan_sessions: 'screenings',
+      uscan_runs: 'station_runs',
+      uscan_responses: 'responses',
+    }[fn.name];
     const inputs = fn.args.filter((a) => a.mode === 'i'),
       outputs = fn.args.filter((a) => a.mode === 't');
     const args = inputs
@@ -89,7 +100,9 @@ await withDatabase(async (db) => {
               a.name +
               ':' +
               tsType(a.type) +
-              (cols.some((c) => c.col === a.name && c.nullable) ? ' | null' : ''),
+              (cols.some((c) => (!origin || c.tab === origin) && c.col === a.name && c.nullable)
+                ? ' | null'
+                : ''),
           )
           .join(';') +
         '}[]'

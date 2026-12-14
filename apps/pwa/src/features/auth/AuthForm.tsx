@@ -67,7 +67,7 @@ export function AuthForm({ mode }: { mode: Mode }) {
   if ((mode === 'login' || mode === 'register') && access.status === 'ready') {
     const target =
       typeof state?.from === 'string' &&
-      /^(?:\/cuenta|\/perfil|\/identificacion|\/recorrido(?:\?estacion=(?:visual|auditory|cognitive|technological))?)$/.test(
+      /^(?:\/cuenta|\/perfil|\/identificacion|\/autorizaciones|\/recorrido(?:\?estacion=(?:visual|auditory|cognitive|technological))?)$/.test(
         state.from,
       )
         ? state.from

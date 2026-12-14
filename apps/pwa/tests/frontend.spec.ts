@@ -44,7 +44,9 @@ test('bienvenida, teclado, diálogo de instrucciones e historial', async ({ page
   await page.goBack();
   await expect(page.getByRole('heading', { name: heading })).toBeVisible();
   expect(errors).toEqual([]);
-  expect(requests.every((path) => path === '/api/v1/auth/access')).toBe(true);
+  expect(requests.every((path) => ['/api/v1/auth/access', '/api/v1/journey'].includes(path))).toBe(
+    true,
+  );
 });
 test('mapa y lista comparten cuatro nodos libres y accesibles', async ({ page }) => {
   await page.goto('/recorrido');
@@ -55,7 +57,7 @@ test('mapa y lista comparten cuatro nodos libres y accesibles', async ({ page })
     await expect(page.getByRole('dialog')).toHaveAccessibleName('Estación ' + name.toLowerCase());
     await page.keyboard.press('Escape');
     await expect(node).toBeFocused();
-    await expect(node).toHaveAccessibleName(name + ' Descripción vista');
+    await expect(node).toHaveAccessibleName(name + ' Pendiente');
   }
   await page.getByRole('button', { name: 'Accesibilidad' }).click();
   await page.getByRole('checkbox').check();

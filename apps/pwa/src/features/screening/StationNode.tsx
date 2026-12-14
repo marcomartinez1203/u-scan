@@ -9,21 +9,27 @@ export function StationMark({ station }: { station: Station }) {
 }
 export function StationNode({
   station,
-  viewed,
+  state,
+  name,
   onSelect,
 }: {
   station: Station;
-  viewed: boolean;
+  state: 'pending' | 'in_progress' | 'completed';
+  name: string;
   onSelect: () => void;
 }) {
   return (
-    <button className="station-node" onClick={onSelect}>
+    <button className="station-node" data-state={state} onClick={onSelect}>
       <StationMark station={station} />
       <span className="node-label">
-        <strong>{station.name}</strong>
+        <strong>{name}</strong>
         <span className="node-state">
-          {viewed && <Icon name="check" />}
-          {viewed ? 'Descripción vista' : 'Por explorar'}
+          {state === 'completed' && <Icon name="check" />}
+          {state === 'completed'
+            ? 'Completada'
+            : state === 'in_progress'
+              ? 'En progreso'
+              : 'Pendiente'}
         </span>
       </span>
     </button>
