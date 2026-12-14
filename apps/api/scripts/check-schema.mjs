@@ -11,7 +11,10 @@ await withDatabase(async (db) => {
       count(*) FILTER (WHERE has_table_privilege('anon',oid,'SELECT'))::int AS anonymous,
       count(*) FILTER (WHERE has_table_privilege('authenticated',oid,'INSERT,UPDATE,DELETE'))::int AS writable
       FROM pg_class WHERE relnamespace='uscan'::regnamespace AND relkind='r'`;
-    assert.deepEqual({ ...stats }, { tables: 19, protected: 19, anonymous: 0, writable: 0 });
+    const [{ support }] =
+      await tx`SELECT to_regclass('uscan.referral_events') IS NOT NULL AS support`;
+    const tables = support ? 20 : 19;
+    assert.deepEqual({ ...stats }, { tables, protected: tables, anonymous: 0, writable: 0 });
     await verifyTechnological(tx);
     const [privateAccess] = await tx`SELECT relforcerowsecurity as forced,
       has_table_privilege('authenticated',oid,'SELECT,INSERT,UPDATE,DELETE') as exposed,
@@ -24,10 +27,12 @@ await withDatabase(async (db) => {
     );
     const [keys] = await tx`SELECT count(*)::int AS total FROM pg_constraint
       WHERE connamespace='uscan'::regnamespace AND contype='f' AND convalidated`;
-    assert.equal(keys.total, 28);
+    assert.equal(keys.total, support ? 31 : 28);
     const [unsafe] = await tx`SELECT count(*)::int AS total FROM pg_proc p
       WHERE pronamespace='public'::regnamespace AND left(proname,6)='uscan_' AND
-        (has_function_privilege('anon',p.oid,'execute') OR NOT has_function_privilege('authenticated',p.oid,'execute'))`;
+        (has_function_privilege('anon',p.oid,'execute') OR
+        has_function_privilege('authenticated',p.oid,'execute') =
+          (${support} AND p.proname IN ('uscan_refer','uscan_assign','uscan_close_case','uscan_supports','uscan_referrals')))`;
     assert.equal(unsafe.total, 0);
     const [participation] = await tx`SELECT NOT prosecdef AND proisstrict AND provolatile='s'
       AND 'row_security=on'=ANY(proconfig) AND 'search_path=pg_catalog, pg_temp'=ANY(proconfig)
@@ -74,7 +79,7 @@ await withDatabase(async (db) => {
       await tx`SELECT prosecdef FROM pg_proc WHERE oid='public.uscan_my_access()'::regprocedure`;
     assert.equal(rpc.prosecdef, false);
     console.info(
-      'PostgreSQL: 19 tablas con RLS, 28 FK válidas, 4 estaciones y permisos verificados.',
+      `PostgreSQL: ${tables} tablas con RLS, ${keys.total} FK válidas, 4 estaciones y permisos verificados.`,
     );
   });
 });

@@ -326,6 +326,70 @@ export type Database = {
         Update: { id?: string; code?: string; name?: string };
         Relationships: [];
       };
+      referral_events: {
+        Row: {
+          referral_id: string;
+          revision: number;
+          action: string;
+          from_state: string | null;
+          to_state: string;
+          occurred_at: string;
+          actor_id: string | null;
+          actor_role: string;
+          assigned_advisor_id: string | null;
+          operation_id: string | null;
+          request_hash: string | null;
+        };
+        Insert: {
+          referral_id: string;
+          revision: number;
+          action: string;
+          from_state?: string | null;
+          to_state: string;
+          occurred_at?: string;
+          actor_id?: string | null;
+          actor_role: string;
+          assigned_advisor_id?: string | null;
+          operation_id?: string | null;
+          request_hash?: string | null;
+        };
+        Update: {
+          referral_id?: string;
+          revision?: number;
+          action?: string;
+          from_state?: string | null;
+          to_state?: string;
+          occurred_at?: string;
+          actor_id?: string | null;
+          actor_role?: string;
+          assigned_advisor_id?: string | null;
+          operation_id?: string | null;
+          request_hash?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'referral_events_actor_id_fkey';
+            columns: ['actor_id'];
+            isOneToOne: false;
+            referencedRelation: 'users';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'referral_events_assigned_advisor_id_fkey';
+            columns: ['assigned_advisor_id'];
+            isOneToOne: false;
+            referencedRelation: 'users';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'referral_events_referral_id_fkey';
+            columns: ['referral_id'];
+            isOneToOne: false;
+            referencedRelation: 'referrals';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       referrals: {
         Row: {
           id: string;
@@ -591,9 +655,21 @@ export type Database = {
         ];
       };
       support_types: {
-        Row: { id: string; code: string; name: string };
-        Insert: { id?: string; code: string; name: string };
-        Update: { id?: string; code?: string; name?: string };
+        Row: { id: string; code: string; name: string; purpose: string | null; enabled: boolean };
+        Insert: {
+          id?: string;
+          code: string;
+          name: string;
+          purpose?: string | null;
+          enabled?: boolean;
+        };
+        Update: {
+          id?: string;
+          code?: string;
+          name?: string;
+          purpose?: string | null;
+          enabled?: boolean;
+        };
         Relationships: [];
       };
     };
@@ -750,6 +826,23 @@ export type Database = {
           period_code: string;
         }[];
       };
+      uscan_support_action_v1: {
+        Args: {
+          p_action: string;
+          p_operation: string;
+          p_case?: string;
+          p_revision?: number;
+          p_support?: string;
+          p_consent?: string;
+          p_advisor?: string;
+        };
+        Returns: unknown;
+      };
+      uscan_support_read_v1: {
+        Args: { p_scope: string; p_offset?: number; p_case?: string };
+        Returns: unknown;
+      };
+      uscan_support_types_v1: { Args: Record<never, never>; Returns: unknown };
       uscan_supports: {
         Args: Record<never, never>;
         Returns: { id: string; code: string; name: string }[];

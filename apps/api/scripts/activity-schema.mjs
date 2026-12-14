@@ -34,8 +34,10 @@ export async function verifyActivities(tx) {
   const state = await inventory(tx);
   const [{ calculations }] =
     await tx`SELECT to_regclass('uscan.indicator_calculations') IS NOT NULL AS calculations`;
-  assert.equal(state.tables, calculations ? 19 : 18);
-  assert.equal(state.fk, calculations ? 28 : 26);
+  const [{ support }] =
+    await tx`SELECT to_regclass('uscan.referral_events') IS NOT NULL AS support`;
+  assert.equal(state.tables, support ? 20 : calculations ? 19 : 18);
+  assert.equal(state.fk, support ? 31 : calculations ? 28 : 26);
   const rows = await tx`SELECT relname,
     has_table_privilege('authenticated',oid,'SELECT') own_read,
     has_any_column_privilege('authenticated',oid,'INSERT,UPDATE') OR has_table_privilege('authenticated',oid,'DELETE') direct_write,

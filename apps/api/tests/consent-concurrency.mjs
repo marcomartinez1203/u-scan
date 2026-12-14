@@ -325,6 +325,11 @@ try {
   console.info(
     'PostgreSQL 17: revocación concurrente verificada; 0 sesiones abiertas y 0 cuentas Auth.',
   );
+  if (argv.includes('--support')) {
+    assert.ok(argv.includes('--indicator-proposal'));
+    const { testSupport } = await import('./support-integration.mjs');
+    await testSupport(sql, subject, stranger, argv.includes('--generate-types'));
+  }
 } finally {
   await sql.end({ timeout: 2 });
   if (server.exitCode === null)

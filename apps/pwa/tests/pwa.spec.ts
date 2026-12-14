@@ -88,6 +88,14 @@ test('precarga solo recursos estáticos y no guarda solicitudes API ni rutas pri
     (await fetch('/api/v1/student-profile/me')).json(),
   );
   expect(profile.data.binding).toBe('pending');
+  const support = '/api/v1/support/requests?scope=open';
+  await context.route('**/api/v1/support/requests**', (route) =>
+    route.fulfill({
+      headers: { 'Cache-Control': 'no-store' },
+      json: { data: { items: [], next: null, limited: false } },
+    }),
+  );
+  expect(await page.evaluate(async (url) => (await fetch(url)).ok, support)).toBe(true);
   await context.route('**/api/v1/journey', (route) =>
     route.fulfill({ headers: { 'Cache-Control': 'no-store' }, json: { data: { session: null } } }),
   );

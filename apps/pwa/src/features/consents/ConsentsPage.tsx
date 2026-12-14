@@ -57,8 +57,10 @@ function PersonalConsents({ token, student }: { token: string; student: boolean 
     setBusy(true);
     try {
       await saveChange(change, token, controller.signal);
-      if (change.purpose === 'screening' && typeof BroadcastChannel === 'function') {
-        const channel = new BroadcastChannel('uscan-consent');
+      if (typeof BroadcastChannel === 'function') {
+        const channel = new BroadcastChannel(
+          change.purpose === 'screening' ? 'uscan-consent' : 'uscan-support',
+        );
         channel.postMessage('refresh');
         channel.close();
       }

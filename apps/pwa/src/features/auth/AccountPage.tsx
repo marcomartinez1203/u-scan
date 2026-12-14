@@ -111,6 +111,9 @@ export function AccountPage() {
         <Link className="action-link" to="/perfil">
           Mi perfil estudiantil
         </Link>
+        <Link className="action-link" to="/apoyo">
+          Apoyo institucional
+        </Link>
         <SignOut />
       </section>
     </PageLayout>

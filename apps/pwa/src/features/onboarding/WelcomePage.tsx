@@ -35,6 +35,9 @@ export function WelcomePage() {
             <Link className="text-button" to="/orientacion" state={{ fromApp: true }}>
               Opciones de apoyo
             </Link>
+            <Link className="text-button" to="/apoyo">
+              Apoyo institucional
+            </Link>
           </div>
         </div>
         <TrailLandscape />

@@ -21,7 +21,7 @@ function tsType(type) {
   return mapping[type];
 }
 const empty = 'Record<never, never>';
-await withDatabase(async (db) => {
+export async function generateTypes(db) {
   const { cols, keys, functions } = await db.begin('read only', async (tx) => ({
     cols: await tx`SELECT c.relname AS tab, a.attname AS col,t.typname AS type, NOT a.attnotnull AS nullable,a.atthasdef AS has_default
       FROM pg_class c JOIN pg_attribute a ON a.attrelid=c.oid JOIN pg_type t ON t.oid=a.atttypid
@@ -44,8 +44,8 @@ await withDatabase(async (db) => {
   }));
   const tables = [...new Set(cols.map((c) => c.tab))];
   if (
-    tables.length !== 19 ||
-    keys.length !== 28 ||
+    tables.length !== (tables.includes('referral_events') ? 20 : 19) ||
+    keys.length !== (tables.includes('referral_events') ? 31 : 28) ||
     !functions.some((f) => f.name === 'uscan_station_catalog')
   )
     throw new Error('Esquema inesperado');
@@ -77,6 +77,7 @@ await withDatabase(async (db) => {
   const rpcTypes = functions.map((fn) => {
     const origin = {
       uscan_sessions: 'screenings',
+      uscan_versions: 'consent_versions',
       uscan_runs: 'station_runs',
       uscan_responses: 'responses',
     }[fn.name];
@@ -127,4 +128,5 @@ export type Database = {uscan:{Tables:{${tableTypes.join(';')}};Functions:${empt
   console.info(
     `${tables.length} tablas, ${keys.length} relaciones y ${functions.length} RPC tipados.`,
   );
-});
+}
+if (import.meta.main) await withDatabase(generateTypes);

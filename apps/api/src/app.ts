@@ -9,6 +9,7 @@ import { healthRoutes } from './modules/health/health.routes.js';
 import { stationRoutes } from './modules/screening/stations.routes.js';
 import { journeyRoutes } from './modules/screening/journey.routes.js';
 import { resultsRoutes } from './modules/results/results.routes.js';
+import { supportRoutes } from './modules/support/support.routes.js';
 import { authRoutes } from './modules/auth/auth.routes.js';
 import { profileRoutes } from './modules/student-profile/profile.routes.js';
 import { consentRoutes } from './modules/consents/consent.routes.js';
@@ -27,7 +28,7 @@ export function createApp(config: Environment, project?: ReturnType<typeof readP
         callback(new ApiError(403, 'ORIGIN_DENIED', 'Origen no autorizado.'));
       },
       methods: ['GET', 'HEAD', 'POST', 'PUT'],
-      allowedHeaders: ['Accept', 'Content-Type', 'Authorization'],
+      allowedHeaders: ['Accept', 'Content-Type', 'Authorization', 'Idempotency-Key'],
       exposedHeaders: ['X-Request-Id'],
     }),
   );
@@ -46,6 +47,7 @@ export function createApp(config: Environment, project?: ReturnType<typeof readP
   app.use('/api/v1/stations', stationRoutes(project));
   app.use('/api/v1/journey', journeyRoutes(project));
   app.use('/api/v1/results', resultsRoutes(project));
+  app.use('/api/v1/support', supportRoutes(project));
   app.use((_req, _res, next) => next(new ApiError(404, 'NOT_FOUND', 'Ruta no encontrada.')));
   app.use(errorHandler);
   return app;

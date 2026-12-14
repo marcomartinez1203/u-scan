@@ -16,6 +16,7 @@ import { ConsentsPage } from '../features/consents/ConsentsPage';
 
 const ResultsPage = lazy(() => import('../features/results/ResultsPage'));
 const SupportOrientation = lazy(() => import('../features/results/SupportOrientation'));
+const SupportPage = lazy(() => import('../features/support/SupportPage'));
 const VisualPage = lazy(async () => {
   const { VisualPage } = await import('../features/screening/visual/VisualPage');
   return { default: VisualPage };
@@ -66,6 +67,14 @@ export function AppRoutes() {
           <RequireAccount>
             <AccountPage />
           </RequireAccount>
+        }
+      />
+      <Route
+        path="/apoyo/*"
+        element={
+          <Suspense fallback={<p role="status">Cargando apoyo…</p>}>
+            <SupportPage />
+          </Suspense>
         }
       />
       <Route element={<ResultsScope />}>

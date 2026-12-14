@@ -43,9 +43,12 @@ export default function SupportOrientation() {
           <div>
             <h2>Bienestar Universitario</h2>
             <p>
-              Puedes consultar qué alternativas ofrece tu sede. Esta página es informativa. Al
-              abrirla no se comparte tu recorrido.
+              Consulta las opciones de tu sede sin compartir tu recorrido. Puedes pedir apoyo aunque
+              no hayas empezado las estaciones.
             </p>
+            <Link className="text-button" to="/apoyo">
+              Ir a Apoyo institucional
+            </Link>
           </div>
         </section>
         <div className="results-actions">
