@@ -15,6 +15,12 @@ Express comprueba cada token con `auth.getUser`, exige un correo confirmado y ll
 
 La pérdida de conexión suspende el acceso al recorrido abierto. La reconexión vuelve a consultar los permisos. El Service Worker solo guarda archivos estáticos. Las solicitudes a Supabase y a la API usan `no-store`. Los registros de Express contienen el identificador de solicitud, la operación, el código de estado y la duración.
 
+## Enlaces de correo
+
+Si la confirmación falla, intenta iniciar sesión primero. El correo podría estar confirmado. Si la cuenta sigue pendiente, usa **Reenviar confirmación** en `/auth/reenviar`. El formulario solo pide el correo y utiliza [Supabase Auth resend](https://supabase.com/docs/reference/javascript/auth-resend) con `type: 'signup'`. Abre el enlace más reciente en el mismo navegador, perfil y dispositivo desde el que pediste el reenvío. Para restablecer la contraseña pide otro enlace en `/auth/recuperar`.
+
+La página de confirmación distingue un enlace vencido, un código ausente y un verificador PKCE ausente o incompatible. Limpia la dirección y evita mostrar las descripciones de error recibidas en la URL.
+
 ## Configuración y ejecución
 
 1. Configura la URL de Supabase y la clave publicable del mismo proyecto en la API y la PWA según la [guía del entorno](../database/supabase.md). Para un despliegue nuevo, aplica las migraciones versionadas en orden.

@@ -37,6 +37,7 @@ test('registro y confirmación PKCE sin matrícula automática', async ({ page }
   await page.getByLabel('Repetir contraseña').fill(testPassword);
   await page.getByRole('button', { name: 'Crear cuenta' }).click();
   await expect(page.getByRole('status')).toContainText('confirma');
+  await expect(page.getByRole('link', { name: 'Reenviar confirmación' })).toBeVisible();
   expect(state.challenge).toBeTruthy();
   await page.goto('/auth/confirmar?code=test-code');
   await expect(page).toHaveURL('/cuenta');
@@ -45,6 +46,56 @@ test('registro y confirmación PKCE sin matrícula automática', async ({ page }
   await page.goto('/recorrido');
   await expect(page).toHaveURL('/cuenta');
 });
+test('un enlace vencido permite reenviar la confirmación y completar PKCE sin otra cuenta', async ({
+  page,
+  context,
+}) => {
+  const state = await mockAuth(page);
+  state.student = false;
+  await page.goto(
+    '/auth/confirmar?error=access_denied&error_code=otp_expired&error_description=privado',
+  );
+  await expect(page.getByRole('alert')).toContainText('venció');
+  await expect(page.getByRole('alert')).not.toContainText('privado');
+  await expect(page).toHaveURL('/auth/confirmar');
+  await page.getByRole('link', { name: 'Reenviar confirmación' }).click();
+  await expect(page).toHaveURL('/auth/reenviar');
+  await expect(page.locator('input[type="password"]')).toHaveCount(0);
+  await page.getByLabel('Correo electrónico').fill(testEmail);
+  const send = page.getByRole('button', { name: 'Enviar nuevo enlace' });
+  await context.setOffline(true);
+  await expect(send).toBeDisabled();
+  await context.setOffline(false);
+  const request = page.waitForRequest('**/auth/v1/resend*');
+  await send.click();
+  const sent = await request;
+  expect(sent.postDataJSON()).toMatchObject({ type: 'signup', email: testEmail });
+  expect(new URL(sent.url()).searchParams.get('redirect_to')).toBe(
+    new URL('/auth/confirmar', page.url()).href,
+  );
+  await expect(page.getByRole('status')).toContainText('más reciente');
+  expect(state.challenge).toBeTruthy();
+  expect(state.exchanges).toBe(0);
+  await page.goto('/auth/confirmar?code=test-code');
+  await expect(page).toHaveURL('/cuenta');
+  expect(state.exchanges).toBe(1);
+});
+
+test('distingue un enlace incompleto, un error en el fragmento y la falta de verificador local', async ({
+  page,
+}) => {
+  const state = await mockAuth(page);
+  await page.goto('/auth/confirmar');
+  await expect(page.getByRole('alert')).toContainText('Falta el código');
+  await page.goto('/auth/confirmar?code=ignored#error=access_denied&error_code=otp_expired');
+  await expect(page.getByRole('alert')).toContainText('venció');
+  await expect(page).toHaveURL('/auth/confirmar');
+  await page.goto('/auth/confirmar?code=test-code');
+  await expect(page.getByRole('alert')).toContainText('mismo navegador');
+  await expect(page).toHaveURL('/auth/confirmar');
+  expect(state.exchanges).toBe(0);
+});
+
 test('recuperación, cambio de contraseña y enlace inválido', async ({ page }) => {
   const state = await mockAuth(page);
   await page.goto('/auth/nueva-clave');
@@ -119,7 +170,7 @@ test('los formularios públicos mantienen accesibilidad y se recuperan al volver
 }) => {
   await mockAuth(page);
   await page.setViewportSize({ width: 320, height: 740 });
-  for (const path of ['/auth/ingreso', '/auth/registro', '/auth/recuperar']) {
+  for (const path of ['/auth/ingreso', '/auth/registro', '/auth/reenviar', '/auth/recuperar']) {
     await page.goto(path);
     await expect(page.getByRole('button', { name: 'Accesibilidad' })).toBeVisible();
     const result = await new AxeBuilder({ page })

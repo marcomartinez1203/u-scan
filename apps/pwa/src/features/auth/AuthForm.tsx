@@ -11,13 +11,18 @@ import { recoveryUser, clearRecovery } from './recovery';
 import { SignOut } from './AccountPage';
 import './auth.css';
 
-type Mode = 'login' | 'register' | 'forgot' | 'reset';
+type Mode = 'login' | 'register' | 'resend' | 'forgot' | 'reset';
 const copy = {
   login: ['Iniciar sesión', 'Entra con el correo de tu cuenta de U-Scan.', 'Iniciar sesión'],
   register: [
     'Crear cuenta',
     'La Universidad vincula tu perfil de estudiante por separado.',
     'Crear cuenta',
+  ],
+  resend: [
+    'Reenviar confirmación',
+    'Escribe el correo con el que te registraste. Si ya lo confirmaste, puedes iniciar sesión.',
+    'Enviar nuevo enlace',
   ],
   forgot: [
     'Recuperar contraseña',
@@ -60,6 +65,7 @@ export function AuthForm({ mode }: { mode: Mode }) {
   const state = location.state as { from?: unknown; expired?: boolean; updated?: boolean } | null;
   const [title, intro, action] = copy[mode];
   const needsEmail = mode !== 'reset',
+    needsPassword = mode !== 'forgot' && mode !== 'resend',
     newPassword = mode === 'register' || mode === 'reset';
   if (updated) return <Navigate to="/cuenta" replace state={{ updated: true }} />;
   if (mode === 'reset' && session !== undefined && (!session || recoveryUser() !== session.user.id))
@@ -112,6 +118,17 @@ export function AuthForm({ mode }: { mode: Mode }) {
         form.reset();
         if (!result.data.session)
           setNotice('Revisa tu correo para confirmar la cuenta. Abre el enlace en este navegador.');
+      } else if (mode === 'resend') {
+        const { error } = await auth.resend({
+          type: 'signup',
+          email,
+          options: { emailRedirectTo: callback },
+        });
+        if (error && error.code !== 'user_not_found' && error.code !== 'email_exists') throw error;
+        form.reset();
+        setNotice(
+          'Si tu cuenta está pendiente de confirmación, recibirás un correo. Abre solo el enlace más reciente en este mismo navegador y dispositivo.',
+        );
       } else if (mode === 'forgot') {
         const result = await auth.resetPasswordForEmail(email, { redirectTo: callback });
         if (result.error) throw result.error;
@@ -196,7 +213,7 @@ export function AuthForm({ mode }: { mode: Mode }) {
                 />
               </label>
             )}
-            {mode !== 'forgot' && (
+            {needsPassword && (
               <label>
                 {newPassword ? 'Nueva contraseña' : 'Contraseña'}
                 <input
@@ -232,6 +249,9 @@ export function AuthForm({ mode }: { mode: Mode }) {
           </form>
         )}
         <div className="auth-links">
+          {(mode === 'login' || (mode === 'register' && notice)) && (
+            <Link to="/auth/reenviar">Reenviar confirmación</Link>
+          )}
           {mode === 'login' ? (
             <>
               <Link to="/auth/registro">Crear cuenta</Link>

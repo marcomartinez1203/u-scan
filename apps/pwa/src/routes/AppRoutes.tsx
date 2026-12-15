@@ -35,6 +35,7 @@ export function AppRoutes() {
       <Route path="/" element={online ? <WelcomePage /> : <OfflinePage />} />
       <Route path="/auth/ingreso" element={<AuthForm key="login" mode="login" />} />
       <Route path="/auth/registro" element={<AuthForm key="register" mode="register" />} />
+      <Route path="/auth/reenviar" element={<AuthForm key="resend" mode="resend" />} />
       <Route path="/auth/recuperar" element={<AuthForm key="forgot" mode="forgot" />} />
       <Route path="/auth/confirmar" element={<AuthCallback />} />
       <Route

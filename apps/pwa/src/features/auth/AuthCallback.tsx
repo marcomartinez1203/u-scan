@@ -5,12 +5,33 @@ import { getPublicSupabase } from '../../services/supabase';
 import { useOnlineStatus } from '../../pwa/useOnlineStatus';
 import { beginRecovery } from './recovery';
 
+function linkError(error: unknown) {
+  const code = error && typeof error === 'object' && 'code' in error ? error.code : undefined;
+  switch (code) {
+    case 'otp_expired':
+    case 'flow_state_expired':
+      return 'El enlace venció o ya se usó. Si confirmabas tu correo, prueba iniciar sesión antes de pedir otro enlace.';
+    case 'pkce_code_verifier_not_found':
+    case 'bad_code_verifier':
+      return 'Este navegador no pudo vincular el enlace con tu solicitud. Abre el correo más reciente en el mismo navegador y dispositivo donde lo pediste.';
+    case 'missing_code':
+      return 'Falta el código de verificación. Abre el enlace completo del correo más reciente.';
+    default:
+      return 'No pudimos verificar el enlace. Comprueba tu conexión y solicita otro si lo necesitas.';
+  }
+}
+
 async function exchange() {
   const url = new URL(window.location.href);
+  const fragment = new URLSearchParams(url.hash.slice(1));
   const code = url.searchParams.get('code'),
     flowId = url.searchParams.get('sb_flow_id');
   window.history.replaceState(window.history.state, '', url.pathname);
-  if (!code || url.searchParams.has('error')) throw new Error('invalid_link');
+  const errorCode = url.searchParams.get('error_code') ?? fragment.get('error_code');
+  if (errorCode || url.searchParams.has('error') || fragment.has('error')) {
+    throw Object.assign(new Error('invalid_link'), { code: errorCode });
+  }
+  if (!code) throw Object.assign(new Error('invalid_link'), { code: 'missing_code' });
   const auth = getPublicSupabase().auth;
   let recoveryId: string | undefined;
   const {
@@ -23,7 +44,8 @@ async function exchange() {
       code,
       flowId ? { flowId } : undefined,
     );
-    if (error || !data.session) throw new Error('invalid_link');
+    if (error) throw error;
+    if (!data.session) throw new Error('invalid_link');
     if (recoveryId === data.session.user.id) {
       beginRecovery(recoveryId);
       return '/auth/nueva-clave';
@@ -37,7 +59,7 @@ export function AuthCallback() {
   const online = useOnlineStatus(),
     nav = useNavigate();
   const pending = useRef<Promise<string> | null>(null),
-    [failed, setFailed] = useState(false);
+    [failure, setFailure] = useState('');
   useEffect(() => {
     if (!online) return;
     let active = true;
@@ -46,8 +68,8 @@ export function AuthCallback() {
       (path) => {
         if (active) nav(path, { replace: true });
       },
-      () => {
-        if (active) setFailed(true);
+      (error: unknown) => {
+        if (active) setFailure(linkError(error));
       },
     );
     return () => {
@@ -57,18 +79,18 @@ export function AuthCallback() {
   return (
     <PageLayout title="Verificar correo">
       <div className="auth-panel">
-        <p role={failed ? 'alert' : 'status'}>
-          {failed
-            ? 'El enlace ha caducado, ya se usó o pertenece a otro navegador.'
-            : online
+        <p role={failure ? 'alert' : 'status'}>
+          {failure ||
+            (online
               ? 'Verificando el enlace…'
-              : 'Recupera la conexión para verificar este enlace.'}
+              : 'Recupera la conexión para verificar este enlace.')}
         </p>
-        {failed && (
-          <>
-            <Link to="/auth/ingreso">Ir al ingreso</Link>
-            <Link to="/auth/recuperar">Solicitar recuperación</Link>
-          </>
+        {failure && (
+          <div className="auth-links">
+            <Link to="/auth/ingreso">Iniciar sesión</Link>
+            <Link to="/auth/reenviar">Reenviar confirmación</Link>
+            <Link to="/auth/recuperar">Recuperar contraseña</Link>
+          </div>
         )}
       </div>
     </PageLayout>

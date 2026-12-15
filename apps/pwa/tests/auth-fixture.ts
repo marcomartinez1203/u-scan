@@ -118,7 +118,7 @@ export async function mockAuth(page: Page, initial?: 'student' | 'expired') {
       }
       return route.fulfill({ json: testSession() });
     }
-    if (url.pathname.endsWith('/recover') || url.pathname.endsWith('/signup')) {
+    if (/\/(recover|signup|resend)$/.test(url.pathname)) {
       state.challenge = body.code_challenge;
       return route.fulfill({ json: url.pathname.endsWith('/signup') ? testSession().user : {} });
     }
