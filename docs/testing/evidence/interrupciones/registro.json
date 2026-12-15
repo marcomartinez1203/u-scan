@@ -1,0 +1,428 @@
+{
+  "fecha": "2026-12-14",
+  "zona": "America/Bogota",
+  "ejecucion": "interrupciones",
+  "motor": "Edge 159.0.4402.55",
+  "tablas": 21,
+  "conRLS": 21,
+  "usuariosAlInicio": 0,
+  "confirmacionesHTTP": 107,
+  "porEstado": {
+    "200": 101,
+    "204": 5,
+    "403": 1
+  },
+  "todasNoStore": true,
+  "observaciones": [
+    {
+      "name": "X02-cognitive",
+      "info": {
+        "width": 1280,
+        "overflow": 0,
+        "controls": 14,
+        "small": [],
+        "title": "Estación cognitiva",
+        "noMotion": false
+      }
+    },
+    {
+      "name": "cognitive-reload",
+      "info": []
+    },
+    {
+      "name": "A04-cognitive",
+      "info": {
+        "width": 1280,
+        "overflow": 0,
+        "controls": 14,
+        "small": [],
+        "title": "Estación cognitiva",
+        "noMotion": false
+      }
+    },
+    {
+      "name": "A04-cognitive-ok",
+      "info": "help pause reload skip reload 1/3"
+    },
+    {
+      "name": "X02-technological",
+      "info": {
+        "width": 1280,
+        "overflow": 0,
+        "controls": 15,
+        "small": [],
+        "title": "Estación tecnológica",
+        "noMotion": false
+      }
+    },
+    {
+      "name": "technological-reload",
+      "info": []
+    },
+    {
+      "name": "A04-technological",
+      "info": {
+        "width": 1280,
+        "overflow": 0,
+        "controls": 14,
+        "small": [],
+        "title": "Estación tecnológica",
+        "noMotion": false
+      }
+    },
+    {
+      "name": "A04-technological-ok",
+      "info": "help pause reload skip reload 1/3"
+    },
+    {
+      "name": "A04-visual",
+      "info": {
+        "width": 1280,
+        "overflow": 0,
+        "controls": 17,
+        "small": [],
+        "title": "Estación visual",
+        "noMotion": false
+      }
+    },
+    {
+      "name": "A04-visual-ok",
+      "info": "help pause reload skip reload 1/3"
+    },
+    {
+      "name": "A04-auditory",
+      "info": {
+        "width": 1280,
+        "overflow": 0,
+        "controls": 19,
+        "small": [],
+        "title": "Estación auditiva",
+        "noMotion": false
+      }
+    },
+    {
+      "name": "A04-auditory-ok",
+      "info": "help pause reload skip reload 1/3"
+    },
+    {
+      "name": "X02",
+      "info": [
+        {
+          "code": "auditory",
+          "kind": "help",
+          "n": 1
+        },
+        {
+          "code": "auditory",
+          "kind": "pause",
+          "n": 1
+        },
+        {
+          "code": "auditory",
+          "kind": "resume",
+          "n": 1
+        },
+        {
+          "code": "auditory",
+          "kind": "skip_item",
+          "n": 1
+        },
+        {
+          "code": "auditory",
+          "kind": "start",
+          "n": 1
+        },
+        {
+          "code": "auditory",
+          "kind": "viewport",
+          "n": 2
+        },
+        {
+          "code": "cognitive",
+          "kind": "help",
+          "n": 1
+        },
+        {
+          "code": "cognitive",
+          "kind": "interrupt",
+          "n": 1
+        },
+        {
+          "code": "cognitive",
+          "kind": "pause",
+          "n": 1
+        },
+        {
+          "code": "cognitive",
+          "kind": "present",
+          "n": 1
+        },
+        {
+          "code": "cognitive",
+          "kind": "presentation_mode",
+          "n": 5
+        },
+        {
+          "code": "cognitive",
+          "kind": "receipt",
+          "n": 9
+        },
+        {
+          "code": "cognitive",
+          "kind": "restart",
+          "n": 3
+        },
+        {
+          "code": "cognitive",
+          "kind": "resume",
+          "n": 2
+        },
+        {
+          "code": "cognitive",
+          "kind": "skip_item",
+          "n": 1
+        },
+        {
+          "code": "cognitive",
+          "kind": "start",
+          "n": 1
+        },
+        {
+          "code": "cognitive",
+          "kind": "viewport",
+          "n": 3
+        },
+        {
+          "code": "technological",
+          "kind": "help",
+          "n": 1
+        },
+        {
+          "code": "technological",
+          "kind": "interrupt",
+          "n": 1
+        },
+        {
+          "code": "technological",
+          "kind": "pause",
+          "n": 1
+        },
+        {
+          "code": "technological",
+          "kind": "present",
+          "n": 1
+        },
+        {
+          "code": "technological",
+          "kind": "presentation_mode",
+          "n": 5
+        },
+        {
+          "code": "technological",
+          "kind": "receipt",
+          "n": 9
+        },
+        {
+          "code": "technological",
+          "kind": "restart",
+          "n": 3
+        },
+        {
+          "code": "technological",
+          "kind": "resume",
+          "n": 2
+        },
+        {
+          "code": "technological",
+          "kind": "skip_item",
+          "n": 1
+        },
+        {
+          "code": "technological",
+          "kind": "start",
+          "n": 1
+        },
+        {
+          "code": "technological",
+          "kind": "viewport",
+          "n": 3
+        },
+        {
+          "code": "visual",
+          "kind": "help",
+          "n": 1
+        },
+        {
+          "code": "visual",
+          "kind": "pause",
+          "n": 1
+        },
+        {
+          "code": "visual",
+          "kind": "resume",
+          "n": 1
+        },
+        {
+          "code": "visual",
+          "kind": "skip_item",
+          "n": 1
+        },
+        {
+          "code": "visual",
+          "kind": "start",
+          "n": 1
+        },
+        {
+          "code": "visual",
+          "kind": "viewport",
+          "n": 2
+        }
+      ]
+    },
+    {
+      "name": "X02-state",
+      "info": {
+        "answers": 0,
+        "sessions": 1
+      }
+    },
+    {
+      "name": "X03-contexto",
+      "info": {
+        "width": 393,
+        "overflow": 0,
+        "controls": 17,
+        "small": [],
+        "title": "Mi recorrido",
+        "noMotion": false
+      }
+    },
+    {
+      "name": "X03",
+      "info": {
+        "previousSession": 403
+      }
+    },
+    {
+      "name": "X03-retirada",
+      "info": {
+        "width": 393,
+        "overflow": 0,
+        "controls": 14,
+        "small": [],
+        "title": "Mi recorrido",
+        "noMotion": false
+      }
+    }
+  ],
+  "formato": "Método, ruta observada por Express (puede ser relativa al router), acción si se capturó, estado y directiva de caché. Se reemplazaron los identificadores. Sin cuerpos, parámetros de consulta ni cabeceras privadas.",
+  "http": [
+    "GET /access - 200 no-store",
+    "GET / - 200 no-store",
+    "POST /screening/decisions - 200 no-store",
+    "GET / - 200 no-store",
+    "GET /access - 200 no-store",
+    "GET / - 200 no-store",
+    "POST /sessions - 200 no-store",
+    "GET / - 200 no-store",
+    "GET /access - 200 no-store",
+    "GET / - 200 no-store",
+    "PUT /sessions/:id/stations/:id - 204 no-store",
+    "GET / - 200 no-store",
+    "GET / - 200 no-store",
+    "GET /sessions/:id/cognitive - 200 no-store",
+    "POST /sessions/:id/cognitive - 200 no-store",
+    "POST /sessions/:id/cognitive present 200 no-store",
+    "GET /access - 200 no-store",
+    "GET / - 200 no-store",
+    "GET /sessions/:id/cognitive - 200 no-store",
+    "POST /sessions/:id/cognitive present 200 no-store",
+    "POST /sessions/:id/cognitive interrupt 200 no-store",
+    "GET / - 200 no-store",
+    "POST /sessions/:id/cognitive resume 200 no-store",
+    "POST /sessions/:id/cognitive present 200 no-store",
+    "POST /sessions/:id/cognitive help 200 no-store",
+    "POST /sessions/:id/cognitive pause 200 no-store",
+    "GET /access - 200 no-store",
+    "GET / - 200 no-store",
+    "GET /sessions/:id/cognitive - 200 no-store",
+    "POST /sessions/:id/cognitive resume 200 no-store",
+    "POST /sessions/:id/cognitive present 200 no-store",
+    "POST /sessions/:id/cognitive - 200 no-store",
+    "POST /sessions/:id/cognitive skip_item 200 no-store",
+    "GET /access - 200 no-store",
+    "GET / - 200 no-store",
+    "GET /sessions/:id/cognitive - 200 no-store",
+    "GET /access - 200 no-store",
+    "GET / - 200 no-store",
+    "PUT /sessions/:id/stations/:id - 204 no-store",
+    "GET / - 200 no-store",
+    "GET / - 200 no-store",
+    "GET /sessions/:id/technological - 200 no-store",
+    "POST /sessions/:id/technological - 200 no-store",
+    "POST /sessions/:id/technological present 200 no-store",
+    "GET /access - 200 no-store",
+    "GET / - 200 no-store",
+    "GET /sessions/:id/technological - 200 no-store",
+    "POST /sessions/:id/technological present 200 no-store",
+    "POST /sessions/:id/technological interrupt 200 no-store",
+    "GET / - 200 no-store",
+    "POST /sessions/:id/technological resume 200 no-store",
+    "POST /sessions/:id/technological present 200 no-store",
+    "POST /sessions/:id/technological help 200 no-store",
+    "POST /sessions/:id/technological pause 200 no-store",
+    "GET /access - 200 no-store",
+    "GET / - 200 no-store",
+    "GET /sessions/:id/technological - 200 no-store",
+    "POST /sessions/:id/technological resume 200 no-store",
+    "POST /sessions/:id/technological present 200 no-store",
+    "POST /sessions/:id/technological - 200 no-store",
+    "POST /sessions/:id/technological skip_item 200 no-store",
+    "GET /access - 200 no-store",
+    "GET / - 200 no-store",
+    "GET /sessions/:id/technological - 200 no-store",
+    "GET /access - 200 no-store",
+    "GET / - 200 no-store",
+    "PUT /sessions/:id/stations/:id - 204 no-store",
+    "GET / - 200 no-store",
+    "GET / - 200 no-store",
+    "GET /sessions/:id/visual - 200 no-store",
+    "POST /sessions/:id/visual - 200 no-store",
+    "POST /sessions/:id/visual help 200 no-store",
+    "POST /sessions/:id/visual pause 200 no-store",
+    "GET /access - 200 no-store",
+    "GET / - 200 no-store",
+    "GET /sessions/:id/visual - 200 no-store",
+    "POST /sessions/:id/visual resume 200 no-store",
+    "POST /sessions/:id/visual skip_item 200 no-store",
+    "GET /access - 200 no-store",
+    "GET / - 200 no-store",
+    "GET /sessions/:id/visual - 200 no-store",
+    "GET /access - 200 no-store",
+    "GET / - 200 no-store",
+    "PUT /sessions/:id/stations/:id - 204 no-store",
+    "GET / - 200 no-store",
+    "GET / - 200 no-store",
+    "GET /sessions/:id/auditory - 200 no-store",
+    "POST /sessions/:id/auditory - 200 no-store",
+    "POST /sessions/:id/auditory help 200 no-store",
+    "POST /sessions/:id/auditory pause 200 no-store",
+    "GET /access - 200 no-store",
+    "GET / - 200 no-store",
+    "GET /sessions/:id/auditory - 200 no-store",
+    "POST /sessions/:id/auditory resume 200 no-store",
+    "POST /sessions/:id/auditory skip_item 200 no-store",
+    "GET /access - 200 no-store",
+    "GET / - 200 no-store",
+    "GET /sessions/:id/auditory - 200 no-store",
+    "GET /access - 200 no-store",
+    "GET / - 200 no-store",
+    "GET /access - 200 no-store",
+    "GET / - 200 no-store",
+    "POST /withdrawals - 204 no-store",
+    "GET / - 200 no-store",
+    "GET /api/v1/journey/sessions/:id/auditory - 403 no-store",
+    "GET /access - 200 no-store",
+    "GET / - 200 no-store"
+  ]
+}

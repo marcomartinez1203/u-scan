@@ -1,0 +1,109 @@
+{
+  "fecha": "2026-12-15",
+  "entorno": "PWA y API locales, PostgreSQL de Supabase alojado. Auth de ensayo y adaptador de RPC en una sola transacción.",
+  "navegador": "159.0.4402.55",
+  "conectividad": [
+    "sameProject true",
+    "/auth/v1/settings 200 { signup: true, email: true, confirmation: true }",
+    "/rest/v1/rpc/uscan_my_access 401 42501",
+    "/rest/v1/rpc/uscan_institutional_read_v1 401 42501"
+  ],
+  "respuestasAPI": 259,
+  "noStore": true,
+  "estados": {
+    "200": 247,
+    "201": 2,
+    "204": 5,
+    "400": 2,
+    "401": 2,
+    "404": 1
+  },
+  "respuestasPorEstacion": {
+    "visual": 12,
+    "auditory": 12,
+    "cognitive": 12,
+    "technological": 12
+  },
+  "verificaciones": [
+    {
+      "name": "E01-PKCE",
+      "info": "sin permiso estudiantil"
+    },
+    {
+      "name": "E01",
+      "info": {
+        "pending": 1,
+        "linked": 0
+      }
+    },
+    {
+      "name": "B02",
+      "info": {
+        "assignment": "confirmed",
+        "other": 404,
+        "escape": true
+      }
+    },
+    {
+      "name": "B03",
+      "info": "en acompañamiento, actuación desactivada"
+    },
+    {
+      "name": "B04",
+      "info": [
+        {
+          "action": "create",
+          "revision": 1,
+          "to_state": "pending",
+          "audit": 0
+        },
+        {
+          "action": "assign",
+          "revision": 2,
+          "to_state": "pending",
+          "audit": 1
+        },
+        {
+          "action": "review",
+          "revision": 3,
+          "to_state": "in_review",
+          "audit": 1
+        },
+        {
+          "action": "start",
+          "revision": 4,
+          "to_state": "in_support",
+          "audit": 1
+        },
+        {
+          "action": "finish",
+          "revision": 5,
+          "to_state": "completed",
+          "audit": 1
+        }
+      ]
+    },
+    {
+      "name": "P01",
+      "info": {
+        "worker": true,
+        "total": 48,
+        "nonstatic": 0,
+        "api": 0
+      }
+    },
+    {
+      "name": "E09",
+      "info": "cerrada y ruta protegida"
+    }
+  ],
+  "salida": [
+    "QA guard { rls: 21, safe: true, empty: true }",
+    "PWA auditiva local { plays: 12, repeats: 4, helps: 1, adaptations: 1 } progreso 2/4.",
+    "PWA cognitiva local, 12 respuestas, reinicio de memoria y progreso 3/4.",
+    "PWA sin red: participación oculta y orientación pública accesible.",
+    "QA screens 48",
+    "QA state { answers: 48, journeys: 1, stations: 4, closed: 1 }",
+    "QA rollback {\"users\":0,\"students\":0,\"staff\":0,\"programs\":0,\"periods\":0,\"options\":0,\"docs\":0,\"answers\":0,\"referrals\":0}"
+  ]
+}

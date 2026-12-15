@@ -18,6 +18,7 @@ interface RequestOptions {
   body?: unknown;
   headers?: HeadersInit;
   signal?: AbortSignal;
+  keepalive?: boolean;
 }
 
 // No realiza solicitudes hasta invocar request. Los datos recibidos requieren validación.
@@ -62,6 +63,7 @@ export function createHttpClient({ apiBaseUrl, httpTimeoutMs }: PublicEnvironmen
           headers,
           ...(body !== undefined ? { body } : {}),
           signal: controller.signal,
+          keepalive: options.keepalive ?? false,
           credentials: 'omit',
           cache: 'no-store',
           redirect: 'error',

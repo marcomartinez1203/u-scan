@@ -1,0 +1,109 @@
+U-Scan 10.2 · 15 de diciembre de 2026 · America/Bogota
+Extractos de las ejecuciones finales. Se excluyen rutas del equipo y avisos de color de consola.
+
+> @u-scan/pwa@0.0.0 build
+> npm run typecheck && vite build --outDir test-results/phase102-dist
+> @u-scan/pwa@0.0.0 typecheck
+> tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.node.json && tsc --noEmit -p tsconfig.tests.json
+✓ 362 modules transformed.
+✓ built in 988ms
+PWA v2.0.0
+mode      generateSW
+precache  48 entries (966.39 KiB)
+> u-scan@0.0.0 lint
+> eslint . --max-warnings=0
+> u-scan@0.0.0 typecheck
+> npm run typecheck --workspaces
+> @u-scan/api@0.0.0 typecheck
+> tsc --noEmit -p tsconfig.json
+> @u-scan/pwa@0.0.0 typecheck
+> tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.node.json && tsc --noEmit -p tsconfig.tests.json
+> @u-scan/shared@0.0.0 typecheck
+> tsc --noEmit -p tsconfig.json
+
+> u-scan@0.0.0 build
+> npm run build --workspace=@u-scan/shared && npm run build --workspace=@u-scan/api && npm run build --workspace=@u-scan/pwa
+> @u-scan/shared@0.0.0 build
+> tsc -p tsconfig.json
+> @u-scan/api@0.0.0 build
+> tsc -p tsconfig.json
+> @u-scan/pwa@0.0.0 build
+> npm run typecheck && vite build
+> @u-scan/pwa@0.0.0 typecheck
+> tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.node.json && tsc --noEmit -p tsconfig.tests.json
+✓ 362 modules transformed.
+✓ built in 477ms
+PWA v2.0.0
+mode      generateSW
+precache  48 entries (966.41 KiB)
+
+ Test Files  2 passed (2)
+      Tests  32 passed (32)
+
+Running 27 tests using 2 workers
+  ok  2 [chromium] › tests\auth.spec.ts:31:1 › registro y confirmación PKCE sin matrícula automática (6.6s)
+  ok  1 [chromium] › tests\auth.spec.ts:10:1 › acceso protegido, ingreso, restauración y salida (8.8s)
+  ok  4 [chromium] › tests\auth.spec.ts:73:1 › renueva una sesión vencida y deniega el acceso si falla la renovación (2.8s)
+  ok  3 [chromium] › tests\auth.spec.ts:48:1 › recuperación, cambio de contraseña y enlace inválido (8.4s)
+  ok  5 [chromium] › tests\auth.spec.ts:88:1 › una cuenta de Bienestar recibe sus permisos, sin acceso al recorrido estudiantil (3.7s)
+  ok  6 [chromium] › tests\auth.spec.ts:102:1 › suspende el recorrido sin conexión y revalida el acceso al reconectar (1.8s)
+  ok  8 [chromium] › tests\cognitive.spec.ts:10:1 › Práctica opcional por teclado, correcciones y foco sin persistencia (4.6s)
+  ok  7 [chromium] › tests\auth.spec.ts:116:1 › los formularios públicos mantienen accesibilidad y se recuperan al volver la conexión (6.2s)
+  ok 10 [chromium] › tests\cognitive.spec.ts:90:1 › Salir, pausar y recargar no recuperan la secuencia sin otro intento (5.3s)
+  ok  9 [chromium] › tests\cognitive.spec.ts:31:1 › Memoria separa exposición y reconstrucción, excluye la ayuda y registra el reinicio (5.8s)
+  ok 12 [chromium] › tests\cognitive.spec.ts:149:1 › Sin plan confirmado se permite practicar y no se envían respuestas (2.4s)
+  ok 13 [chromium] › tests\cognitive.spec.ts:157:1 › Al desconectar se retira el modelo y se recupera el intento sin omitir ni responder (2.6s)
+  ok 11 [chromium] › tests\cognitive.spec.ts:118:1 › Instrucciones visibles, directorio versionado y omisión parcial (6.2s)
+  ok 14 [chromium] › tests\cognitive.spec.ts:174:1 › Una respuesta cuya confirmación se pierde se reconcilia antes de continuar (2.5s)
+  ok 16 [chromium] › tests\frontend.spec.ts:51:1 › mapa y lista comparten cuatro nodos libres y accesibles (3.0s)
+  ok 15 [chromium] › tests\frontend.spec.ts:18:1 › bienvenida, teclado, diálogo de instrucciones e historial (5.4s)
+  ok 17 [chromium] › tests\frontend.spec.ts:79:3 › accesibilidad y disposición a 320 px (6.3s)
+  ok 18 [chromium] › tests\frontend.spec.ts:79:3 › accesibilidad y disposición a 768 px (5.9s)
+  ok 20 [chromium] › tests\frontend.spec.ts:104:1 › Las palabras de la navegación y el título se mantienen completas al ampliar (2.3s)
+  ok 19 [chromium] › tests\frontend.spec.ts:79:3 › accesibilidad y disposición a 1440 px (7.2s)
+  ok 21 [chromium] › tests\frontend.spec.ts:146:1 › movimiento reducido, modo oscuro y colores forzados (6.8s)
+  ok 22 [chromium] › tests\frontend.spec.ts:163:1 › las rutas auxiliares y el retorno a bienvenida siguen disponibles (6.1s)
+  ok 23 [chromium] › tests\interruption.spec.ts:6:1 › Un aviso de otro intento no se aplica al plan actual y se elimina al salir (6.7s)
+  ok 24 [chromium] › tests\interruption.spec.ts:29:3 › cognitive · reintenta una salida perdida una sola vez con la misma clave (7.2s)
+  ok 25 [chromium] › tests\interruption.spec.ts:29:3 › technological · reintenta una salida perdida una sola vez con la misma clave (7.8s)
+  ok 26 [chromium] › tests\technological.spec.ts:5:1 › Campus de práctica accesible a 320 px, rutas alternativas y campos privados (7.1s)
+  ok 27 [chromium] › tests\technological.spec.ts:44:1 › La pérdida de red conserva el ejercicio pendiente y las preferencias del campus son locales (4.7s)
+  27 passed (1.3m)
+
+Running 4 tests using 1 worker
+  ok 1 tests\pwa.spec.ts:21:1 › manifest, iconos y criterios de instalación de Chromium (2.7s)
+  ok 2 tests\pwa.spec.ts:76:1 › precarga solo recursos estáticos y no guarda solicitudes API ni rutas privadas (1.9s)
+  ok 3 tests\pwa.spec.ts:169:1 › arranca offline, cambia de ruta y recupera la conexión sin errores (2.1s)
+  ok 4 tests\pwa.spec.ts:214:1 › una versión nueva espera autorización y se activa al aceptar la actualización (2.1s)
+  4 passed (12.2s)
+
+npm ci --dry-run --no-offline --ignore-scripts --no-audit --no-fund
+npm audit --no-offline --include=dev
+npm audit --no-offline --omit=dev
+npm ls glob minimatch --all
+
+up to date in 4s
+found 0 vulnerabilities
+found 0 vulnerabilities
+u-scan@0.0.0 E:\u-scan
+├─┬ @u-scan/pwa@0.0.0 -> .\apps\pwa
+│ └─┬ @ionic/react@9.0.15
+│   └─┬ @stencil/react-output-target@1.8.2
+│     └─┬ ts-morph@28.0.0
+│       └─┬ @ts-morph/common@0.29.1
+│         └── minimatch@11.0.12 deduped
+├─┬ eslint@10.16.0
+│ ├─┬ @eslint/config-array@0.23.7
+│ │ └── minimatch@11.0.12 deduped
+│ └── minimatch@11.0.12
+├─┬ typescript-eslint@8.75.0
+│ └─┬ @typescript-eslint/typescript-estree@8.75.0
+│   └── minimatch@11.0.12 deduped
+└─┬ workbox-build@7.4.1 overridden
+  ├─┬ @trickfilm400/rollup-plugin-off-main-thread@3.0.0-pre1
+  │ └─┬ ejs@3.1.10
+  │   └─┬ jake@10.9.4
+  │     └─┬ filelist@1.0.6
+  │       └── minimatch@5.1.9
+  └─┬ glob@14.0.9 overridden
+    └── minimatch@11.0.12 deduped

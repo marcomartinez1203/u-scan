@@ -7,7 +7,7 @@ import { Dialog } from '../../../components/ui/Dialog';
 import { ActivityControls, ActivityMeter } from '../shared/ActivityControls';
 import { OrderedPicker } from '../shared/OrderedPicker';
 import type { ExerciseProps } from '../shared/StationPage';
-import { useInterruption, viewport } from '../shared/useActivitySession';
+import { useAttemptInterruption, viewport } from '../shared/useActivitySession';
 import { useResponseTimer } from '../shared/useResponseTimer';
 import type { CognitiveActivity } from './exercises';
 
@@ -83,14 +83,7 @@ export function CognitiveExercise({
     setPhase('interrupted');
     show(null);
   }, []);
-  useInterruption(code, item, interrupt);
-  useEffect(() => {
-    window.addEventListener('pagehide', interrupt);
-    return () => window.removeEventListener('pagehide', interrupt);
-  }, [interrupt]);
-  useEffect(() => {
-    if (phase === 'interrupted' && !busy) void act({ ...context(), kind: 'interrupt' });
-  }, [phase, busy, act, context]);
+  useAttemptInterruption(context(), act, interrupt, phase === 'interrupted', busy);
   useEffect(() => {
     if (phase === 'expose' || phase === 'respond') heading.current?.focus();
   }, [phase]);

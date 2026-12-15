@@ -128,8 +128,12 @@ function StationPlan<T extends Tile>({
     [send, config.station],
   );
   const launch = (r: ActivityProgress) => {
-    if (r.state === 'active') setView(r.code);
-    else
+    if (r.state === 'active') {
+      announce(
+        r.attempt ? 'Se recuperó un intento abierto. Reinicia el ejercicio para continuar.' : '',
+      );
+      setView(r.code);
+    } else
       void act({
         kind: r.state === 'pending' ? 'start' : 'resume',
         code: r.code,

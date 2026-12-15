@@ -1,0 +1,208 @@
+{
+  "fecha": "2026-12-14",
+  "zona": "America/Bogota",
+  "ejecucion": "alternativas",
+  "motor": "Edge 159.0.4402.55",
+  "tablas": 21,
+  "conRLS": 21,
+  "usuariosAlInicio": 0,
+  "confirmacionesHTTP": 81,
+  "porEstado": {
+    "200": 72,
+    "201": 1,
+    "204": 3,
+    "404": 4,
+    "409": 1
+  },
+  "todasNoStore": true,
+  "observaciones": [
+    {
+      "name": "X04-omitida",
+      "info": {
+        "width": 1280,
+        "overflow": 0,
+        "controls": 8,
+        "small": [],
+        "title": "Estación auditiva",
+        "noMotion": false
+      }
+    },
+    {
+      "name": "X05-server",
+      "info": 200
+    },
+    {
+      "name": "X05-duda",
+      "info": {
+        "width": 1280,
+        "overflow": 0,
+        "controls": 9,
+        "small": [],
+        "title": "Estación visual",
+        "noMotion": false
+      }
+    },
+    {
+      "name": "X04-parcial",
+      "info": {
+        "width": 1280,
+        "overflow": 0,
+        "controls": 8,
+        "small": [],
+        "title": "Estación visual",
+        "noMotion": false
+      }
+    },
+    {
+      "name": "X04",
+      "info": [
+        {
+          "code": "auditory",
+          "closed": true,
+          "answers": 0
+        },
+        {
+          "code": "visual",
+          "closed": true,
+          "answers": 1
+        }
+      ]
+    },
+    {
+      "name": "B05-0",
+      "info": [
+        200,
+        404
+      ]
+    },
+    {
+      "name": "B05-1",
+      "info": [
+        404,
+        200
+      ]
+    },
+    {
+      "name": "B05-withdraw",
+      "info": [
+        404,
+        404
+      ]
+    },
+    {
+      "name": "B05-retirada",
+      "info": {
+        "width": 1280,
+        "overflow": 0,
+        "controls": 18,
+        "small": [],
+        "title": "Solicitudes",
+        "noMotion": false
+      }
+    },
+    {
+      "name": "B05-events",
+      "info": [
+        {
+          "action": "create",
+          "revision": 1,
+          "to_state": "pending"
+        },
+        {
+          "action": "assign",
+          "revision": 2,
+          "to_state": "pending"
+        },
+        {
+          "action": "assign",
+          "revision": 3,
+          "to_state": "pending"
+        }
+      ]
+    }
+  ],
+  "formato": "Método, ruta observada por Express (puede ser relativa al router), acción si se capturó, estado y directiva de caché. Se reemplazaron los identificadores. Sin cuerpos, parámetros de consulta ni cabeceras privadas.",
+  "http": [
+    "GET /access - 200 no-store",
+    "GET / - 200 no-store",
+    "POST /screening/decisions - 200 no-store",
+    "GET / - 200 no-store",
+    "GET /access - 200 no-store",
+    "GET / - 200 no-store",
+    "POST /sessions - 200 no-store",
+    "GET / - 200 no-store",
+    "GET /access - 200 no-store",
+    "GET / - 200 no-store",
+    "PUT /sessions/:id/stations/:id - 204 no-store",
+    "GET / - 200 no-store",
+    "GET / - 200 no-store",
+    "GET /sessions/:id/auditory - 200 no-store",
+    "POST /sessions/:id/auditory - 200 no-store",
+    "POST /sessions/:id/auditory skip 200 no-store",
+    "POST /sessions/:id/auditory - 200 no-store",
+    "POST /sessions/:id/auditory skip 200 no-store",
+    "POST /sessions/:id/auditory - 200 no-store",
+    "POST /sessions/:id/auditory skip 200 no-store",
+    "POST /sessions/:id/auditory - 200 no-store",
+    "POST /sessions/:id/auditory skip 200 no-store",
+    "POST /sessions/:id/auditory finish 200 no-store",
+    "GET /access - 200 no-store",
+    "GET / - 200 no-store",
+    "PUT /sessions/:id/stations/:id - 204 no-store",
+    "GET / - 200 no-store",
+    "GET / - 200 no-store",
+    "GET /sessions/:id/visual - 200 no-store",
+    "POST /sessions/:id/visual - 200 no-store",
+    "POST /sessions/:id/visual answer 200 no-store",
+    "GET /sessions/:id/visual - 200 no-store",
+    "POST /sessions/:id/visual skip 200 no-store",
+    "POST /sessions/:id/visual - 200 no-store",
+    "POST /sessions/:id/visual skip 200 no-store",
+    "POST /sessions/:id/visual - 200 no-store",
+    "POST /sessions/:id/visual skip 200 no-store",
+    "POST /sessions/:id/visual - 200 no-store",
+    "POST /sessions/:id/visual skip 200 no-store",
+    "POST /sessions/:id/visual finish 200 no-store",
+    "GET /access - 200 no-store",
+    "GET /types - 200 no-store",
+    "GET / - 200 no-store",
+    "POST /support/decisions - 200 no-store",
+    "GET / - 200 no-store",
+    "POST /requests - 201 no-store",
+    "GET /requests/:id - 200 no-store",
+    "GET /requests/:id - 200 no-store",
+    "GET /access - 200 no-store",
+    "POST /referrals/search - 200 no-store",
+    "GET /access - 200 no-store",
+    "POST /referrals/search - 200 no-store",
+    "GET /access - 200 no-store",
+    "GET /access - 200 no-store",
+    "POST /referrals/search - 200 no-store",
+    "POST /referrals/search - 200 no-store",
+    "POST /referrals/detail - 200 no-store",
+    "POST /referrals/advisors - 200 no-store",
+    "POST /referrals/assign - 200 no-store",
+    "POST /referrals/search - 200 no-store",
+    "POST /referrals/detail - 200 no-store",
+    "POST /api/v1/institutional/referrals/detail - 404 no-store",
+    "GET /access - 200 no-store",
+    "POST /referrals/search - 200 no-store",
+    "POST /referrals/detail - 200 no-store",
+    "POST /referrals/advisors - 200 no-store",
+    "POST /referrals/assign - 200 no-store",
+    "POST /referrals/search - 200 no-store",
+    "POST /api/v1/institutional/referrals/detail - 404 no-store",
+    "POST /referrals/detail - 200 no-store",
+    "GET /access - 200 no-store",
+    "POST /referrals/search - 200 no-store",
+    "POST /referrals/detail - 200 no-store",
+    "GET /access - 200 no-store",
+    "GET / - 200 no-store",
+    "POST /withdrawals - 204 no-store",
+    "GET / - 200 no-store",
+    "POST /api/v1/institutional/referrals/detail - 404 no-store",
+    "POST /api/v1/institutional/referrals/detail - 404 no-store",
+    "POST /api/v1/institutional/referrals/review - 409 no-store",
+    "POST /referrals/search - 200 no-store"
+  ]
+}

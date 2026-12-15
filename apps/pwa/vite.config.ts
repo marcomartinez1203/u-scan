@@ -58,7 +58,9 @@ export default defineConfig(({ mode }) => {
       }),
     ],
     server: {
-      proxy: { '^/api/v1(?:/|$)': 'http://127.0.0.1:3000' },
+      // Al cerrar Playwright, una petición keepalive puede sobrevivir al simulador.
+      // Nunca reenviar tráfico sintético al backend de desarrollo.
+      proxy: mode === 'e2e' ? {} : { '^/api/v1(?:/|$)': 'http://127.0.0.1:3000' },
       host: '127.0.0.1',
       port: 5173,
       strictPort: true,

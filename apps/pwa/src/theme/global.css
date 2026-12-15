@@ -89,9 +89,12 @@ main,
 .header-inner {
   gap: var(--s4);
   justify-content: space-between;
+  flex-wrap: wrap;
+  overflow-wrap: normal;
   min-height: 4.5rem;
 }
 .brand {
+  white-space: nowrap;
   gap: 0.65rem;
   color: var(--ink);
   font: 900 1.75rem/1 var(--titles);
@@ -198,16 +201,31 @@ h2 {
   line-height: 1.18;
 }
 .hero {
+  margin-inline: min(0px, 3vw - var(--gutter));
   border: 1px solid var(--edge);
   border-radius: var(--r-panel);
   background: var(--hero);
   display: grid;
+  container: welcome / inline-size;
   overflow: hidden;
 }
 .hero-copy {
+  min-width: 0;
   padding: clamp(1.5rem, 3.7vw, 3.75rem);
   align-self: center;
   z-index: 1;
+}
+@container welcome (width < 17rem) {
+  .hero-copy {
+    padding-inline: 3cqi;
+  }
+  .hero-actions .button {
+    padding-inline: 0.4rem;
+    gap: 0.25rem;
+  }
+  .hero-copy .overline {
+    flex-wrap: wrap;
+  }
 }
 .overline {
   gap: var(--s2);
@@ -737,23 +755,28 @@ h2 {
   }
 }
 @media (max-width: 24rem) {
-  .access-button span {
-    display: none;
-  }
   .hero-actions {
     gap: var(--s2);
   }
+  .mapped li:nth-child(even) {
+    margin-left: 8%;
+  }
+}
+@container uscan-header (width < 34rem) {
+  .access-button span {
+    display: none;
+  }
   .main-nav a {
+    flex: 1 1 auto;
     flex-direction: column;
     padding-inline: 0.1rem;
     font-size: 0.9rem;
   }
   .main-nav {
+    margin-inline-start: 0;
+    flex-wrap: wrap;
     padding-inline: max(0.4rem, env(safe-area-inset-left)) max(0.4rem, env(safe-area-inset-right));
     gap: 0.2rem;
-  }
-  .mapped li:nth-child(even) {
-    margin-left: 8%;
   }
 }
 @media (min-width: 48rem) and (max-width: 58rem) {

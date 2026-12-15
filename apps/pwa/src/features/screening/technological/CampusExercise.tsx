@@ -4,7 +4,7 @@ import { GuideNote } from '../../../components/common/GuideNote';
 import { Dialog } from '../../../components/ui/Dialog';
 import { usePreferences } from '../../../components/accessibility/preferences';
 import { ActivityControls, ActivityMeter } from '../shared/ActivityControls';
-import { useInterruption, viewport } from '../shared/useActivitySession';
+import { useAttemptInterruption, viewport } from '../shared/useActivitySession';
 import { useResponseTimer } from '../shared/useResponseTimer';
 import type { ExerciseProps } from '../shared/StationPage';
 
@@ -58,14 +58,7 @@ export function CampusExercise({ activity, item, attempt, busy, act }: ExerciseP
     setRaw('');
     setDialog(null);
   }, []);
-  useInterruption(code, item, hide);
-  useEffect(() => {
-    window.addEventListener('pagehide', hide);
-    return () => window.removeEventListener('pagehide', hide);
-  }, [hide]);
-  useEffect(() => {
-    if (interrupted && !busy) void act({ kind: 'interrupt', code, item, attempt, layout });
-  }, [act, interrupted, busy, attempt, code, item, layout]);
+  useAttemptInterruption(fields, act, hide, interrupted, busy);
   useEffect(() => {
     if (active && !interrupted && !busy && lastLayout.current !== layout) {
       lastLayout.current = layout;

@@ -1,0 +1,650 @@
+{
+  "fecha": "2026-12-15",
+  "zona": "America/Bogota",
+  "tablas": 21,
+  "conRLS": 21,
+  "usuariosAlInicio": 0,
+  "browser": "159.0.4402.55",
+  "marks": [
+    {
+      "name": "cognitive-reload",
+      "info": {
+        "interruptions": 1,
+        "presentations": 1,
+        "skips": 0,
+        "answers": 0
+      }
+    },
+    {
+      "name": "cognitive-lost",
+      "info": {
+        "interruptions": 2,
+        "presentations": 2,
+        "skips": 0,
+        "answers": 0
+      }
+    },
+    {
+      "name": "cognitive-replay",
+      "info": {
+        "interruptions": 3,
+        "presentations": 3,
+        "skips": 0,
+        "answers": 0
+      }
+    },
+    {
+      "name": "cognitive-hide",
+      "info": {
+        "interruptions": 4,
+        "presentations": 4,
+        "skips": 0,
+        "answers": 0
+      }
+    },
+    {
+      "name": "cognitive-close",
+      "info": {
+        "interruptions": 5,
+        "presentations": 5,
+        "skips": 0,
+        "answers": 0
+      }
+    },
+    {
+      "name": "technological-reload",
+      "info": {
+        "interruptions": 1,
+        "presentations": 1,
+        "skips": 0,
+        "answers": 0
+      }
+    },
+    {
+      "name": "technological-lost",
+      "info": {
+        "interruptions": 2,
+        "presentations": 2,
+        "skips": 0,
+        "answers": 0
+      }
+    },
+    {
+      "name": "technological-replay",
+      "info": {
+        "interruptions": 3,
+        "presentations": 3,
+        "skips": 0,
+        "answers": 0
+      }
+    },
+    {
+      "name": "technological-hide",
+      "info": {
+        "interruptions": 4,
+        "presentations": 4,
+        "skips": 0,
+        "answers": 0
+      }
+    },
+    {
+      "name": "technological-close",
+      "info": {
+        "interruptions": 5,
+        "presentations": 5,
+        "skips": 0,
+        "answers": 0
+      }
+    },
+    {
+      "name": "withdrawn",
+      "info": 403
+    }
+  ],
+  "requests": 85,
+  "uncached": true,
+  "http": [
+    {
+      "method": "GET",
+      "path": "/access",
+      "status": 200,
+      "noStore": true
+    },
+    {
+      "method": "GET",
+      "path": "/",
+      "status": 200,
+      "noStore": true
+    },
+    {
+      "method": "POST",
+      "path": "/screening/decisions",
+      "status": 200,
+      "noStore": true
+    },
+    {
+      "method": "GET",
+      "path": "/",
+      "status": 200,
+      "noStore": true
+    },
+    {
+      "method": "GET",
+      "path": "/access",
+      "status": 200,
+      "noStore": true
+    },
+    {
+      "method": "GET",
+      "path": "/",
+      "status": 200,
+      "noStore": true
+    },
+    {
+      "method": "POST",
+      "path": "/sessions",
+      "status": 200,
+      "noStore": true
+    },
+    {
+      "method": "GET",
+      "path": "/",
+      "status": 200,
+      "noStore": true
+    },
+    {
+      "method": "GET",
+      "path": "/access",
+      "status": 200,
+      "noStore": true
+    },
+    {
+      "method": "GET",
+      "path": "/",
+      "status": 200,
+      "noStore": true
+    },
+    {
+      "method": "PUT",
+      "path": "/sessions/:id/stations/:id",
+      "status": 204,
+      "noStore": true
+    },
+    {
+      "method": "GET",
+      "path": "/",
+      "status": 200,
+      "noStore": true
+    },
+    {
+      "method": "GET",
+      "path": "/",
+      "status": 200,
+      "noStore": true
+    },
+    {
+      "method": "GET",
+      "path": "/sessions/:id/cognitive",
+      "status": 200,
+      "noStore": true
+    },
+    {
+      "method": "POST",
+      "path": "/sessions/:id/cognitive",
+      "status": 200,
+      "noStore": true
+    },
+    {
+      "method": "POST",
+      "path": "/sessions/:id/cognitive",
+      "status": 200,
+      "noStore": true,
+      "action": "present"
+    },
+    {
+      "method": "GET",
+      "path": "/access",
+      "status": 200,
+      "noStore": true
+    },
+    {
+      "method": "GET",
+      "path": "/",
+      "status": 200,
+      "noStore": true
+    },
+    {
+      "method": "GET",
+      "path": "/sessions/:id/cognitive",
+      "status": 200,
+      "noStore": true
+    },
+    {
+      "method": "POST",
+      "path": "/sessions/:id/cognitive",
+      "status": 200,
+      "noStore": true,
+      "action": "interrupt"
+    },
+    {
+      "method": "POST",
+      "path": "/sessions/:id/cognitive",
+      "status": 200,
+      "noStore": true,
+      "action": "resume"
+    },
+    {
+      "method": "POST",
+      "path": "/sessions/:id/cognitive",
+      "status": 200,
+      "noStore": true,
+      "action": "present"
+    },
+    {
+      "method": "GET",
+      "path": "/access",
+      "status": 200,
+      "noStore": true
+    },
+    {
+      "method": "GET",
+      "path": "/",
+      "status": 200,
+      "noStore": true
+    },
+    {
+      "method": "GET",
+      "path": "/sessions/:id/cognitive",
+      "status": 200,
+      "noStore": true
+    },
+    {
+      "method": "POST",
+      "path": "/sessions/:id/cognitive",
+      "status": 200,
+      "noStore": true,
+      "action": "interrupt"
+    },
+    {
+      "method": "POST",
+      "path": "/sessions/:id/cognitive",
+      "status": 200,
+      "noStore": true,
+      "action": "resume"
+    },
+    {
+      "method": "POST",
+      "path": "/sessions/:id/cognitive",
+      "status": 200,
+      "noStore": true,
+      "action": "present"
+    },
+    {
+      "method": "POST",
+      "path": "/sessions/:id/cognitive",
+      "status": 200,
+      "noStore": true,
+      "action": "interrupt"
+    },
+    {
+      "method": "GET",
+      "path": "/access",
+      "status": 200,
+      "noStore": true
+    },
+    {
+      "method": "GET",
+      "path": "/",
+      "status": 200,
+      "noStore": true
+    },
+    {
+      "method": "GET",
+      "path": "/sessions/:id/cognitive",
+      "status": 200,
+      "noStore": true
+    },
+    {
+      "method": "POST",
+      "path": "/sessions/:id/cognitive",
+      "status": 200,
+      "noStore": true,
+      "action": "resume"
+    },
+    {
+      "method": "POST",
+      "path": "/sessions/:id/cognitive",
+      "status": 200,
+      "noStore": true,
+      "action": "present"
+    },
+    {
+      "method": "GET",
+      "path": "/",
+      "status": 200,
+      "noStore": true
+    },
+    {
+      "method": "POST",
+      "path": "/sessions/:id/cognitive",
+      "status": 200,
+      "noStore": true,
+      "action": "interrupt"
+    },
+    {
+      "method": "POST",
+      "path": "/sessions/:id/cognitive",
+      "status": 200,
+      "noStore": true,
+      "action": "resume"
+    },
+    {
+      "method": "POST",
+      "path": "/sessions/:id/cognitive",
+      "status": 200,
+      "noStore": true,
+      "action": "present"
+    },
+    {
+      "method": "POST",
+      "path": "/sessions/:id/cognitive",
+      "status": 200,
+      "noStore": true,
+      "action": "interrupt"
+    },
+    {
+      "method": "GET",
+      "path": "/access",
+      "status": 200,
+      "noStore": true
+    },
+    {
+      "method": "GET",
+      "path": "/",
+      "status": 200,
+      "noStore": true
+    },
+    {
+      "method": "GET",
+      "path": "/sessions/:id/cognitive",
+      "status": 200,
+      "noStore": true
+    },
+    {
+      "method": "POST",
+      "path": "/sessions/:id/cognitive",
+      "status": 200,
+      "noStore": true,
+      "action": "resume"
+    },
+    {
+      "method": "POST",
+      "path": "/sessions/:id/cognitive",
+      "status": 200,
+      "noStore": true,
+      "action": "pause"
+    },
+    {
+      "method": "GET",
+      "path": "/access",
+      "status": 200,
+      "noStore": true
+    },
+    {
+      "method": "GET",
+      "path": "/",
+      "status": 200,
+      "noStore": true
+    },
+    {
+      "method": "PUT",
+      "path": "/sessions/:id/stations/:id",
+      "status": 204,
+      "noStore": true
+    },
+    {
+      "method": "GET",
+      "path": "/",
+      "status": 200,
+      "noStore": true
+    },
+    {
+      "method": "GET",
+      "path": "/",
+      "status": 200,
+      "noStore": true
+    },
+    {
+      "method": "GET",
+      "path": "/sessions/:id/technological",
+      "status": 200,
+      "noStore": true
+    },
+    {
+      "method": "POST",
+      "path": "/sessions/:id/technological",
+      "status": 200,
+      "noStore": true
+    },
+    {
+      "method": "POST",
+      "path": "/sessions/:id/technological",
+      "status": 200,
+      "noStore": true,
+      "action": "present"
+    },
+    {
+      "method": "GET",
+      "path": "/access",
+      "status": 200,
+      "noStore": true
+    },
+    {
+      "method": "POST",
+      "path": "/sessions/:id/technological",
+      "status": 200,
+      "noStore": true,
+      "action": "interrupt"
+    },
+    {
+      "method": "GET",
+      "path": "/",
+      "status": 200,
+      "noStore": true
+    },
+    {
+      "method": "GET",
+      "path": "/sessions/:id/technological",
+      "status": 200,
+      "noStore": true
+    },
+    {
+      "method": "POST",
+      "path": "/sessions/:id/technological",
+      "status": 200,
+      "noStore": true,
+      "action": "resume"
+    },
+    {
+      "method": "POST",
+      "path": "/sessions/:id/technological",
+      "status": 200,
+      "noStore": true,
+      "action": "present"
+    },
+    {
+      "method": "GET",
+      "path": "/access",
+      "status": 200,
+      "noStore": true
+    },
+    {
+      "method": "GET",
+      "path": "/",
+      "status": 200,
+      "noStore": true
+    },
+    {
+      "method": "GET",
+      "path": "/sessions/:id/technological",
+      "status": 200,
+      "noStore": true
+    },
+    {
+      "method": "POST",
+      "path": "/sessions/:id/technological",
+      "status": 200,
+      "noStore": true,
+      "action": "interrupt"
+    },
+    {
+      "method": "POST",
+      "path": "/sessions/:id/technological",
+      "status": 200,
+      "noStore": true,
+      "action": "resume"
+    },
+    {
+      "method": "POST",
+      "path": "/sessions/:id/technological",
+      "status": 200,
+      "noStore": true,
+      "action": "present"
+    },
+    {
+      "method": "POST",
+      "path": "/sessions/:id/technological",
+      "status": 200,
+      "noStore": true,
+      "action": "interrupt"
+    },
+    {
+      "method": "GET",
+      "path": "/access",
+      "status": 200,
+      "noStore": true
+    },
+    {
+      "method": "GET",
+      "path": "/",
+      "status": 200,
+      "noStore": true
+    },
+    {
+      "method": "GET",
+      "path": "/sessions/:id/technological",
+      "status": 200,
+      "noStore": true
+    },
+    {
+      "method": "POST",
+      "path": "/sessions/:id/technological",
+      "status": 200,
+      "noStore": true,
+      "action": "resume"
+    },
+    {
+      "method": "POST",
+      "path": "/sessions/:id/technological",
+      "status": 200,
+      "noStore": true,
+      "action": "present"
+    },
+    {
+      "method": "GET",
+      "path": "/",
+      "status": 200,
+      "noStore": true
+    },
+    {
+      "method": "POST",
+      "path": "/sessions/:id/technological",
+      "status": 200,
+      "noStore": true,
+      "action": "interrupt"
+    },
+    {
+      "method": "POST",
+      "path": "/sessions/:id/technological",
+      "status": 200,
+      "noStore": true,
+      "action": "resume"
+    },
+    {
+      "method": "POST",
+      "path": "/sessions/:id/technological",
+      "status": 200,
+      "noStore": true,
+      "action": "present"
+    },
+    {
+      "method": "POST",
+      "path": "/sessions/:id/technological",
+      "status": 200,
+      "noStore": true,
+      "action": "interrupt"
+    },
+    {
+      "method": "GET",
+      "path": "/access",
+      "status": 200,
+      "noStore": true
+    },
+    {
+      "method": "GET",
+      "path": "/",
+      "status": 200,
+      "noStore": true
+    },
+    {
+      "method": "GET",
+      "path": "/sessions/:id/technological",
+      "status": 200,
+      "noStore": true
+    },
+    {
+      "method": "POST",
+      "path": "/sessions/:id/technological",
+      "status": 200,
+      "noStore": true,
+      "action": "resume"
+    },
+    {
+      "method": "POST",
+      "path": "/sessions/:id/technological",
+      "status": 200,
+      "noStore": true,
+      "action": "pause"
+    },
+    {
+      "method": "GET",
+      "path": "/access",
+      "status": 200,
+      "noStore": true
+    },
+    {
+      "method": "GET",
+      "path": "/",
+      "status": 200,
+      "noStore": true
+    },
+    {
+      "method": "POST",
+      "path": "/withdrawals",
+      "status": 204,
+      "noStore": true
+    },
+    {
+      "method": "GET",
+      "path": "/",
+      "status": 200,
+      "noStore": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/journey/sessions/:id/technological",
+      "status": 403,
+      "noStore": true
+    }
+  ]
+}

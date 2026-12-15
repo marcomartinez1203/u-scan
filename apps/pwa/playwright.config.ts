@@ -27,7 +27,7 @@ export default defineConfig({
       VITE_SUPABASE_PUBLISHABLE_KEY: 'sb_publishable_test_only',
       VITE_API_BASE_URL: '/api',
     },
-    command: 'npm run dev',
+    command: 'npm run dev -- --mode e2e',
     url: 'http://127.0.0.1:5173',
     reuseExistingServer: false,
   },

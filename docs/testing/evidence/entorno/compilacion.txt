@@ -1,0 +1,85 @@
+> @u-scan/shared@0.0.0 build
+> tsc -p tsconfig.json
+
+
+> @u-scan/api@0.0.0 build
+> tsc -p tsconfig.json
+
+
+> @u-scan/pwa@0.0.0 build
+> npm run typecheck && vite build --outDir test-results/phase102-dist
+
+
+> @u-scan/pwa@0.0.0 typecheck
+> tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.node.json && tsc --noEmit -p tsconfig.tests.json
+
+vite v8.4.2 building client environment for production...
+transforming...
+✓ 361 modules transformed.
+rendering chunks...
+computing gzip size...
+test-results/phase102-dist/manifest.webmanifest                                   0.61 kB
+test-results/phase102-dist/index.html                                             1.94 kB │ gzip:  0.67 kB
+test-results/phase102-dist/assets/v1-2-G7clKVzl.wav                              29.15 kB
+test-results/phase102-dist/assets/nunito-sans-latin-wght-normal-BWQ3gi2K.woff2   31.07 kB
+test-results/phase102-dist/assets/nunito-latin-wght-normal-BzFMHfZw.woff2        39.12 kB
+test-results/phase102-dist/assets/v1-3-DtrSxvJG.wav                              43.26 kB
+test-results/phase102-dist/assets/v1-0-PWoDdRhI.wav                              44.14 kB
+test-results/phase102-dist/assets/v1-4-CQjSNAEP.wav                              47.67 kB
+test-results/phase102-dist/assets/v1-1-D3ALyYal.wav                              48.55 kB
+test-results/phase102-dist/assets/v1-5-CeWZYMYQ.wav                              86.48 kB
+test-results/phase102-dist/assets/v1-7-Wge_4N4b.wav                             105.76 kB
+test-results/phase102-dist/assets/v1-10-CyeN0gqm.wav                            110.29 kB
+test-results/phase102-dist/assets/v1-11-JJzk4kfL.wav                            110.29 kB
+test-results/phase102-dist/assets/v1-12-CleI1-bj.wav                            110.29 kB
+test-results/phase102-dist/assets/v1-6-BlU1Pdbt.wav                             114.70 kB
+test-results/phase102-dist/assets/v1-13-CsFhC1JZ.wav                            116.46 kB
+test-results/phase102-dist/assets/v1-9-BM4z2RdO.wav                             130.67 kB
+test-results/phase102-dist/assets/v1-8-37oMWfi2.wav                             142.58 kB
+test-results/phase102-dist/assets/TechnologicalPage-DpV7kfgw.css                  1.13 kB │ gzip:  0.52 kB
+test-results/phase102-dist/assets/AuditoryPage-DHX4pJ8L.css                       1.13 kB │ gzip:  0.52 kB
+test-results/phase102-dist/assets/SupportPage-CJ_soutA.css                        2.18 kB │ gzip:  0.78 kB
+test-results/phase102-dist/assets/CognitivePage-r9OWrQEX.css                      2.63 kB │ gzip:  0.84 kB
+test-results/phase102-dist/assets/results-DYTAbzME.css                            2.98 kB │ gzip:  0.98 kB
+test-results/phase102-dist/assets/useResponseTimer-C9G9s1d2.css                   3.50 kB │ gzip:  1.11 kB
+test-results/phase102-dist/assets/InstitutionalPage-BvatVgO8.css                  5.70 kB │ gzip:  1.82 kB
+test-results/phase102-dist/assets/index-ChZs1tzh.css                             31.58 kB │ gzip:  7.86 kB
+test-results/phase102-dist/assets/p-ZjP4CjeZ-DJ1DGIsW.js                          0.09 kB │ gzip:  0.09 kB
+test-results/phase102-dist/assets/p-Dj4J3LkD-CdWAa8ga.js                          0.19 kB │ gzip:  0.15 kB
+test-results/phase102-dist/assets/p-BumInQYT-DmG579nK.js                          0.48 kB │ gzip:  0.32 kB
+test-results/phase102-dist/assets/p-C8n1kmjg-Cgog9ED1.js                          0.49 kB │ gzip:  0.33 kB
+test-results/phase102-dist/assets/p-DWh32GVO-DBOYAqUe.js                          0.65 kB │ gzip:  0.45 kB
+test-results/phase102-dist/assets/rolldown-runtime-BLXQ4ufn.js                    0.77 kB │ gzip:  0.44 kB
+test-results/phase102-dist/assets/p-D7-vHX0A-B_2aGhVR.js                          0.91 kB │ gzip:  0.48 kB
+test-results/phase102-dist/assets/p-BmVRXR1y-tEpWjZ2F.js                          0.92 kB │ gzip:  0.45 kB
+test-results/phase102-dist/assets/p-CCpvdQ1F-C40t32eS.js                          0.94 kB │ gzip:  0.50 kB
+test-results/phase102-dist/assets/results-B4iLJFt0.js                             1.14 kB │ gzip:  0.59 kB
+test-results/phase102-dist/assets/p-CixYrL7E-Du-9Qk9H.js                          1.27 kB │ gzip:  0.73 kB
+test-results/phase102-dist/assets/p-C5zGntuD-DVdZ-cFg.js                          1.57 kB │ gzip:  0.79 kB
+test-results/phase102-dist/assets/SupportOrientation-pLNhHOhf.js                  1.75 kB │ gzip:  0.79 kB
+test-results/phase102-dist/assets/p-vBBGetx6-Df11rzv6.js                          1.83 kB │ gzip:  0.87 kB
+test-results/phase102-dist/assets/p-CmDwAGfM-DoXB5W33.js                          4.73 kB │ gzip:  2.06 kB
+test-results/phase102-dist/assets/workbox-window.prod.es5-Bd17z0YL.js             5.65 kB │ gzip:  2.20 kB
+test-results/phase102-dist/assets/useResponseTimer-CpTTSgbu.js                    7.59 kB │ gzip:  3.11 kB
+test-results/phase102-dist/assets/VisualPage-B_g-6odS.js                          7.97 kB │ gzip:  3.04 kB
+test-results/phase102-dist/assets/AuditoryPage-2510zNxe.js                       10.06 kB │ gzip:  4.25 kB
+test-results/phase102-dist/assets/p-D9uVfgmC-D9udRTnj.js                         10.10 kB │ gzip:  2.83 kB
+test-results/phase102-dist/assets/CognitivePage-CNibf9l8.js                      10.34 kB │ gzip:  4.17 kB
+test-results/phase102-dist/assets/ResultsPage-B0Kb3sX3.js                        10.61 kB │ gzip:  4.01 kB
+test-results/phase102-dist/assets/p-BgjAK-TD-I8pUZjTi.js                         11.03 kB │ gzip:  4.45 kB
+test-results/phase102-dist/assets/TechnologicalPage-CUUvdpsq.js                  12.88 kB │ gzip:  5.14 kB
+test-results/phase102-dist/assets/SupportPage-C49NSE8D.js                        15.76 kB │ gzip:  4.97 kB
+test-results/phase102-dist/assets/InstitutionalPage-C56Hz5SI.js                  19.54 kB │ gzip:  6.39 kB
+test-results/phase102-dist/assets/p-CyKwPay6-DOmB6Mvh.js                         37.45 kB │ gzip: 14.08 kB
+test-results/phase102-dist/assets/react-Ehmc1mhi.js                             218.22 kB │ gzip: 68.13 kB
+test-results/phase102-dist/assets/supabase-B6qGxNWf.js                          218.89 kB │ gzip: 56.75 kB
+test-results/phase102-dist/assets/index-CcpJi5Mh.js                             240.52 kB │ gzip: 71.97 kB
+
+✓ built in 456ms
+
+PWA v2.0.0
+mode      generateSW
+precache  48 entries (964.88 KiB)
+files generated
+  test-results/phase102-dist/sw.js
+  test-results/phase102-dist/workbox-778a14ff.js

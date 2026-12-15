@@ -1,0 +1,409 @@
+{
+  "fecha": "2026-12-14",
+  "zona": "America/Bogota",
+  "privado": {
+    "browser": "159.0.4402.55",
+    "install": {
+      "installabilityErrors": [
+        {
+          "errorId": "in-incognito",
+          "errorArguments": []
+        }
+      ]
+    },
+    "manifest": {
+      "name": "U-Scan",
+      "display": "standalone",
+      "start": "/",
+      "controlled": true,
+      "icons": [
+        [
+          "any",
+          192,
+          192
+        ],
+        [
+          "any",
+          512,
+          512
+        ],
+        [
+          "maskable",
+          192,
+          192
+        ],
+        [
+          "maskable",
+          512,
+          512
+        ]
+      ]
+    },
+    "tab": [
+      [
+        "Saltar al contenido",
+        "3px solid rgb(8, 123, 67)",
+        false
+      ],
+      [
+        "U-Scan, bienvenida",
+        "3px solid rgb(8, 123, 67)",
+        false
+      ],
+      [
+        "Bienvenida",
+        "3px solid rgb(8, 123, 67)",
+        false
+      ],
+      [
+        "Mi recorrido",
+        "3px solid rgb(8, 123, 67)",
+        false
+      ],
+      [
+        "Ingresar",
+        "3px solid rgb(8, 123, 67)",
+        false
+      ],
+      [
+        "Accesibilidad",
+        "3px solid rgb(8, 123, 67)",
+        false
+      ],
+      [
+        "Explorar mi recorrido",
+        "3px solid rgb(8, 123, 67)",
+        false
+      ],
+      [
+        "Cómo funciona",
+        "3px solid rgb(8, 123, 67)",
+        false
+      ]
+    ],
+    "A01-foco": {
+      "viewport": 1280,
+      "overflow": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "heading": "67.84px",
+      "body": "16px",
+      "small": [],
+      "controls": 14,
+      "transition": "0.16s, 0.16s",
+      "animations": 0,
+      "colors": [
+        [
+          "h1",
+          "rgb(23, 46, 39)",
+          "rgba(0, 0, 0, 0)"
+        ],
+        [
+          ".hero-description",
+          "rgb(82, 100, 91)",
+          "rgba(0, 0, 0, 0)"
+        ],
+        [
+          ".hero-actions a",
+          "rgb(255, 255, 255)",
+          "rgb(8, 123, 67)"
+        ]
+      ]
+    },
+    "dialog": [
+      [
+        "Cerrar",
+        "3px solid rgb(8, 123, 67)",
+        true
+      ],
+      [
+        "Ver mi recorrido",
+        "3px solid rgb(8, 123, 67)",
+        true
+      ],
+      [
+        "BODY / sin control activo en la página",
+        "3px none rgb(23, 46, 39)",
+        false
+      ],
+      [
+        "Ver mi recorrido",
+        "3px solid rgb(8, 123, 67)",
+        true
+      ],
+      [
+        "Cerrar",
+        "3px solid rgb(8, 123, 67)",
+        true
+      ]
+    ],
+    "return": [
+      "Cómo funciona",
+      "3px solid rgb(8, 123, 67)",
+      false
+    ],
+    "A03-320": {
+      "viewport": 320,
+      "overflow": [
+        0,
+        0,
+        0,
+        84,
+        0
+      ],
+      "heading": "41.6px",
+      "body": "16px",
+      "small": [],
+      "controls": 14,
+      "transition": "0s",
+      "animations": 0,
+      "colors": [
+        [
+          "h1",
+          "rgb(23, 46, 39)",
+          "rgba(0, 0, 0, 0)"
+        ],
+        [
+          ".hero-description",
+          "rgb(82, 100, 91)",
+          "rgba(0, 0, 0, 0)"
+        ],
+        [
+          ".hero-actions a",
+          "rgb(255, 255, 255)",
+          "rgb(8, 123, 67)"
+        ]
+      ]
+    },
+    "A03-320-doble": {
+      "viewport": 320,
+      "overflow": [
+        0,
+        0,
+        0,
+        486,
+        0
+      ],
+      "heading": "83.2px",
+      "body": "32px",
+      "small": [],
+      "controls": 14,
+      "transition": "0s",
+      "animations": 0,
+      "colors": [
+        [
+          "h1",
+          "rgb(23, 46, 39)",
+          "rgba(0, 0, 0, 0)"
+        ],
+        [
+          ".hero-description",
+          "rgb(82, 100, 91)",
+          "rgba(0, 0, 0, 0)"
+        ],
+        [
+          ".hero-actions a",
+          "rgb(255, 255, 255)",
+          "rgb(8, 123, 67)"
+        ]
+      ]
+    },
+    "A03-doble": {
+      "viewport": 640,
+      "overflow": [
+        0,
+        0,
+        0,
+        166,
+        0
+      ],
+      "heading": "83.2px",
+      "body": "32px",
+      "small": [],
+      "controls": 14,
+      "transition": "0s",
+      "animations": 0,
+      "colors": [
+        [
+          "h1",
+          "rgb(23, 46, 39)",
+          "rgba(0, 0, 0, 0)"
+        ],
+        [
+          ".hero-description",
+          "rgb(82, 100, 91)",
+          "rgba(0, 0, 0, 0)"
+        ],
+        [
+          ".hero-actions a",
+          "rgb(255, 255, 255)",
+          "rgb(8, 123, 67)"
+        ]
+      ]
+    },
+    "form": "- main \"Iniciar sesión\":\n  - heading \"Iniciar sesión\" [level=1]\n  - paragraph: Entra con el correo de tu cuenta de U-Scan.\n  - text: Correo electrónico\n  - textbox \"Correo electrónico\"\n  - text: Contraseña\n  - textbox \"Contraseña\"\n  - button \"Iniciar sesión\"\n  - link \"Crear cuenta\":\n    - /url: /auth/registro\n  - link \"Olvidé mi contraseña\":\n    - /url: /auth/recuperar",
+    "invalidFocus": [
+      "INPUT",
+      "3px solid rgb(8, 123, 67)",
+      false
+    ],
+    "pending": true,
+    "disconnected": "Estás sin conexión",
+    "waitOffline": true,
+    "after": false,
+    "connected": "Explora a\ntu ritmo."
+  },
+  "temporalNormal": {
+    "install": {
+      "installabilityErrors": []
+    },
+    "skip": [
+      "MAIN",
+      "main-content"
+    ],
+    "surface": [
+      [
+        ".hero",
+        "rgb(237, 245, 229)",
+        "none"
+      ],
+      [
+        ".hero-copy",
+        "rgba(0, 0, 0, 0)",
+        "none"
+      ],
+      [
+        "main",
+        "rgba(0, 0, 0, 0)",
+        "none"
+      ],
+      [
+        "body",
+        "rgb(250, 251, 247)",
+        "none"
+      ]
+    ],
+    "items": [
+      [
+        "Saltar al contenido",
+        0,
+        320
+      ],
+      [
+        "U-Scan",
+        0,
+        147
+      ],
+      [
+        "Bienvenida",
+        0,
+        304
+      ],
+      [
+        "Mi recorrido",
+        0,
+        304
+      ],
+      [
+        "Ingresar",
+        0,
+        304
+      ],
+      [
+        "Accesibilidad",
+        0,
+        304
+      ],
+      [
+        "Bienvenida a U-Scan",
+        0,
+        249
+      ],
+      [
+        "Explora a tu ritmo.",
+        0,
+        249
+      ],
+      [
+        "Conoce cuatro estaciones para de",
+        0,
+        249
+      ],
+      [
+        "Explorar mi recorrido",
+        0,
+        249
+      ],
+      [
+        "Cómo funciona",
+        0,
+        249
+      ],
+      [
+        "Opciones de apoyo",
+        0,
+        249
+      ],
+      [
+        "Apoyo institucional",
+        0,
+        249
+      ],
+      [
+        "VisualPercepción y lectura",
+        0,
+        304
+      ],
+      [
+        "AuditivaSonidos e instrucciones",
+        0,
+        304
+      ],
+      [
+        "CognitivaAtención y memoria",
+        0,
+        304
+      ],
+      [
+        "TecnológicaNavegación digital",
+        0,
+        304
+      ]
+    ]
+  },
+  "salida": [
+    "QA A01-foco {\"width\":1280,\"overflow\":0,\"controls\":14,\"small\":[],\"title\":\"Explora a tu ritmo.\",\"noMotion\":false}",
+    "QA A01-dialogo {\"width\":1280,\"overflow\":0,\"controls\":16,\"small\":[],\"title\":\"Explora a tu ritmo.\",\"noMotion\":false}",
+    "QA A03-320 {\"width\":320,\"overflow\":0,\"controls\":14,\"small\":[],\"title\":\"Explora a tu ritmo.\",\"noMotion\":true}",
+    "QA A03-320-doble {\"width\":320,\"overflow\":0,\"controls\":14,\"small\":[],\"title\":\"Explora a tu ritmo.\",\"noMotion\":true}",
+    "QA A03-doble {\"width\":640,\"overflow\":0,\"controls\":14,\"small\":[],\"title\":\"Explora a tu ritmo.\",\"noMotion\":true}",
+    "QA A02-ingreso {\"width\":640,\"overflow\":0,\"controls\":11,\"small\":[],\"title\":\"Iniciar sesión\",\"noMotion\":true}",
+    "QA P02-espera {\"width\":640,\"overflow\":0,\"controls\":12,\"small\":[],\"title\":\"Estás sin conexión\",\"noMotion\":true}"
+  ],
+  "contraste": [
+    [
+      "172e27",
+      "edf5e5",
+      12.9
+    ],
+    [
+      "52645b",
+      "edf5e5",
+      5.64
+    ],
+    [
+      "087b43",
+      "edf5e5",
+      4.79
+    ],
+    [
+      "ffffff",
+      "087b43",
+      5.35
+    ]
+  ]
+}

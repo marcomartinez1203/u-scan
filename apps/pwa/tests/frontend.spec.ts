@@ -101,6 +101,48 @@ for (const width of [320, 768, 1440]) {
     }
   });
 }
+test('Las palabras de la navegación y el título se mantienen completas al ampliar', async ({
+  page,
+}) => {
+  await page.goto('/');
+  await page.getByRole('heading', { name: heading }).waitFor();
+  await page.evaluate(() => document.fonts.ready);
+  for (const [width, size] of [
+    [393, 100],
+    [320, 200],
+    [640, 200],
+  ] as const) {
+    await page.setViewportSize({ width, height: 820 });
+    await page.evaluate((percent) => {
+      document.documentElement.style.fontSize = percent + '%';
+    }, size);
+    const broken = await page
+      .locator('.header-inner a, .access-button, .hero h1')
+      .evaluateAll((els) => {
+        const errors: string[] = [];
+        for (const el of els) {
+          const bounds = el.getBoundingClientRect();
+          if (
+            bounds.left < -1 ||
+            bounds.right > innerWidth + 1 ||
+            el.scrollWidth > el.clientWidth + 1
+          )
+            errors.push(el.textContent ?? 'control');
+          const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+          for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+            for (const word of (node.textContent ?? '').matchAll(/\p{L}+/gu)) {
+              const range = document.createRange();
+              range.setStart(node, word.index);
+              range.setEnd(node, word.index + word[0].length);
+              if (range.getClientRects().length > 1) errors.push(word[0]);
+            }
+          }
+        }
+        return errors;
+      });
+    expect(broken, width + 'px al ' + size + '%').toEqual([]);
+  }
+});
 test('movimiento reducido, modo oscuro y colores forzados', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce', colorScheme: 'dark' });
   await page.goto('/recorrido');

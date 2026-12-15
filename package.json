@@ -25,6 +25,11 @@
     "format:check": "prettier . --check",
     "check": "npm run format:check && npm run lint && npm run typecheck && npm run build"
   },
+  "overrides": {
+    "workbox-build@7.4.1": {
+      "glob": "14.0.9"
+    }
+  },
   "devDependencies": {
     "@eslint/js": "10.0.1",
     "@types/node": "24.19.4",
@@ -35,6 +40,7 @@
     "globals": "17.15.0",
     "prettier": "3.10.2",
     "typescript": "6.0.3",
-    "typescript-eslint": "8.75.0"
+    "typescript-eslint": "8.75.0",
+    "workbox-build": "7.4.1"
   }
 }

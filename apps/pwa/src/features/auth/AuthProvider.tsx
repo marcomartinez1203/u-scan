@@ -7,6 +7,7 @@ import { getPublicSupabase } from '../../services/supabase';
 import { useOnlineStatus } from '../../pwa/useOnlineStatus';
 import { AuthContext, type Access, type Permissions } from './context';
 import { clearRecovery } from './recovery';
+import { clearInterruption } from '../../services/pending-interruption';
 
 function readPermissions(body: unknown): Permissions {
   if (!body || typeof body !== 'object' || !('data' in body)) throw new Error('Respuesta inválida');
@@ -39,6 +40,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (!env.supabase) return;
     const { data } = getPublicSupabase().auth.onAuthStateChange((event, next) => {
       if (event === 'SIGNED_OUT') clearRecovery();
+      if (!next) clearInterruption();
       setSession(next);
     });
     return () => data.subscription.unsubscribe();

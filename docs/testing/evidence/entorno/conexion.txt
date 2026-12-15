@@ -1,0 +1,5 @@
+> @u-scan/api@0.0.0 check:supabase
+> node --env-file-if-exists=.env --import tsx src/database/check-connection.ts
+
+Supabase Auth OK
+PostgreSQL OK

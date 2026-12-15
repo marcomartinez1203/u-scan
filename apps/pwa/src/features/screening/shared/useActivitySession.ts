@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
-import type { ActivityAction, ActivityProgress } from '@u-scan/shared';
+import { useCallback, useEffect, useEffectEvent, useRef, useState } from 'react';
+import type { ActivityAction, ActivityProgress, Presentation } from '@u-scan/shared';
 import { HttpError } from '../../../services/http-client';
 import { requestActivities } from './activity-api';
 
@@ -81,4 +81,40 @@ export function useInterruption(
     document.addEventListener('visibilitychange', leave);
     return () => document.removeEventListener('visibilitychange', leave);
   }, [onInterrupt, code, item]);
+}
+
+// Los dos avisos del navegador pueden corresponder a una sola salida del ejercicio.
+export function useAttemptInterruption(
+  fields: Presentation & { code: string; item: number },
+  act: (action: ActivityAction) => Promise<boolean>,
+  hide: () => void,
+  interrupted: boolean,
+  busy: boolean,
+) {
+  const sent = useRef(false);
+  const send = useEffectEvent(() => {
+    if (busy || sent.current) return;
+    sent.current = true;
+    void act({ ...fields, kind: 'interrupt' });
+  });
+  const leave = useEffectEvent(() => {
+    hide();
+    // Iniciar fetch en el evento. Al cerrar puede no haber otro render.
+    send();
+  });
+  useEffect(() => {
+    const hidden = () => {
+      if (document.hidden) leave();
+    };
+    window.addEventListener('pagehide', leave);
+    document.addEventListener('visibilitychange', hidden);
+    return () => {
+      window.removeEventListener('pagehide', leave);
+      document.removeEventListener('visibilitychange', hidden);
+    };
+  }, []);
+  // Si había una operación en curso, usar el intento que confirmó el servidor.
+  useEffect(() => {
+    if (interrupted && !busy) send();
+  }, [interrupted, busy]);
 }
