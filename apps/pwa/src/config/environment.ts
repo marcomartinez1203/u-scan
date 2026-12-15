@@ -4,22 +4,23 @@ export interface PublicEnvironment {
   readonly httpTimeoutMs: number;
 }
 
-interface EnvironmentInput {
-  readonly VITE_SUPABASE_URL?: string;
-  readonly VITE_SUPABASE_PUBLISHABLE_KEY?: string;
-  readonly VITE_API_BASE_URL?: string;
-  readonly VITE_HTTP_TIMEOUT_MS?: string;
-}
+export const publicEnvKeys = [
+  'VITE_API_BASE_URL',
+  'VITE_HTTP_TIMEOUT_MS',
+  'VITE_SUPABASE_URL',
+  'VITE_SUPABASE_PUBLISHABLE_KEY',
+] as const;
+
+type EnvironmentInput = Partial<Record<(typeof publicEnvKeys)[number], string>>;
+const allowed = new Set<string>(publicEnvKeys);
 
 export function readEnvironment(input: EnvironmentInput): PublicEnvironment {
-  const allowed = [
-    'VITE_API_BASE_URL',
-    'VITE_HTTP_TIMEOUT_MS',
-    'VITE_SUPABASE_URL',
-    'VITE_SUPABASE_PUBLISHABLE_KEY',
-  ];
-  if (Object.keys(input).some((name) => name.startsWith('VITE_') && !allowed.includes(name))) {
-    throw new Error('Variable VITE_* no autorizada en el entorno público.');
+  for (const name of Object.keys(input)) {
+    // Vercel añade metadatos al compilar. envPrefix los deja fuera del cliente.
+    if (!name.startsWith('VITE_') || name.startsWith('VITE_VERCEL_')) continue;
+    if (!allowed.has(name)) {
+      throw new Error(`Variable ${name} no autorizada en el entorno público.`);
+    }
   }
   const projectUrl = input.VITE_SUPABASE_URL?.trim().replace(/\/$/, '');
   const key = input.VITE_SUPABASE_PUBLISHABLE_KEY?.trim();

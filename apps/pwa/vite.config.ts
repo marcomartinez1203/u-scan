@@ -1,11 +1,12 @@
 import react from '@vitejs/plugin-react';
 import { defineConfig, loadEnv } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
-import { readEnvironment } from './src/config/environment.js';
+import { publicEnvKeys, readEnvironment } from './src/config/environment.js';
 
 export default defineConfig(({ mode }) => {
   readEnvironment(loadEnv(mode, import.meta.dirname, 'VITE_'));
   return {
+    envPrefix: [...publicEnvKeys],
     plugins: [
       react(),
       VitePWA({
