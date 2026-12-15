@@ -17,6 +17,7 @@ import { ConsentsPage } from '../features/consents/ConsentsPage';
 const ResultsPage = lazy(() => import('../features/results/ResultsPage'));
 const SupportOrientation = lazy(() => import('../features/results/SupportOrientation'));
 const SupportPage = lazy(() => import('../features/support/SupportPage'));
+const InstitutionalPage = lazy(() => import('../features/institutional/InstitutionalPage'));
 const VisualPage = lazy(async () => {
   const { VisualPage } = await import('../features/screening/visual/VisualPage');
   return { default: VisualPage };
@@ -66,6 +67,16 @@ export function AppRoutes() {
         element={
           <RequireAccount>
             <AccountPage />
+          </RequireAccount>
+        }
+      />
+      <Route
+        path="/institucional/*"
+        element={
+          <RequireAccount>
+            <Suspense fallback={<p role="status">Verificando acceso institucional…</p>}>
+              <InstitutionalPage />
+            </Suspense>
           </RequireAccount>
         }
       />

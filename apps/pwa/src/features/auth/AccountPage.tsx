@@ -103,6 +103,11 @@ export function AccountPage() {
             .
           </p>
         )}
+        {(advisor || coordinator) && (
+          <Link className="action-link" to="/institucional">
+            Panel de Bienestar
+          </Link>
+        )}
         {student && (
           <Link className="action-link" to="/recorrido">
             Ir a mi recorrido

@@ -6,7 +6,7 @@ import { result } from './support.schema.js';
 
 const unavailable = () =>
   new ApiError(503, 'SUPPORT_UNAVAILABLE', 'No se pudo confirmar la información de apoyo.');
-function checked({
+export function checked({
   data,
   error,
   status,

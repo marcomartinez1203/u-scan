@@ -10,6 +10,7 @@ import { stationRoutes } from './modules/screening/stations.routes.js';
 import { journeyRoutes } from './modules/screening/journey.routes.js';
 import { resultsRoutes } from './modules/results/results.routes.js';
 import { supportRoutes } from './modules/support/support.routes.js';
+import { institutionalRoutes } from './modules/institutional/institutional.routes.js';
 import { authRoutes } from './modules/auth/auth.routes.js';
 import { profileRoutes } from './modules/student-profile/profile.routes.js';
 import { consentRoutes } from './modules/consents/consent.routes.js';
@@ -48,6 +49,7 @@ export function createApp(config: Environment, project?: ReturnType<typeof readP
   app.use('/api/v1/journey', journeyRoutes(project));
   app.use('/api/v1/results', resultsRoutes(project));
   app.use('/api/v1/support', supportRoutes(project));
+  app.use('/api/v1/institutional', institutionalRoutes(project));
   app.use((_req, _res, next) => next(new ApiError(404, 'NOT_FOUND', 'Ruta no encontrada.')));
   app.use(errorHandler);
   return app;

@@ -96,6 +96,19 @@ test('precarga solo recursos estáticos y no guarda solicitudes API ni rutas pri
     }),
   );
   expect(await page.evaluate(async (url) => (await fetch(url)).ok, support)).toBe(true);
+  const queue = '/api/v1/institutional/referrals/search';
+  await context.route('**' + queue, (route) =>
+    route.fulfill({
+      headers: { 'Cache-Control': 'no-store' },
+      json: { data: { items: [], next: null, types: [] } },
+    }),
+  );
+  expect(
+    await page.evaluate(
+      async (url) => (await fetch(url, { method: 'POST', body: '{}', cache: 'no-store' })).ok,
+      queue,
+    ),
+  ).toBe(true);
   await context.route('**/api/v1/journey', (route) =>
     route.fulfill({ headers: { 'Cache-Control': 'no-store' }, json: { data: { session: null } } }),
   );

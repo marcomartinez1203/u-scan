@@ -282,6 +282,64 @@ export type Database = {
           },
         ];
       };
+      institutional_audit: {
+        Row: {
+          id: string;
+          occurred_at: string;
+          actor_id: string;
+          actor_role: string;
+          operation: string;
+          purpose: string;
+          referral_id: string | null;
+          event_revision: number | null;
+          request_id: string;
+        };
+        Insert: {
+          id?: string;
+          occurred_at?: string;
+          actor_id: string;
+          actor_role: string;
+          operation: string;
+          purpose: string;
+          referral_id?: string | null;
+          event_revision?: number | null;
+          request_id?: string;
+        };
+        Update: {
+          id?: string;
+          occurred_at?: string;
+          actor_id?: string;
+          actor_role?: string;
+          operation?: string;
+          purpose?: string;
+          referral_id?: string | null;
+          event_revision?: number | null;
+          request_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'institutional_audit_actor_id_fkey';
+            columns: ['actor_id'];
+            isOneToOne: false;
+            referencedRelation: 'users';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'institutional_audit_referral_id_event_revision_fkey';
+            columns: ['referral_id', 'event_revision'];
+            isOneToOne: false;
+            referencedRelation: 'referral_events';
+            referencedColumns: ['referral_id', 'revision'];
+          },
+          {
+            foreignKeyName: 'institutional_audit_referral_id_fkey';
+            columns: ['referral_id'];
+            isOneToOne: false;
+            referencedRelation: 'referrals';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       interaction_events: {
         Row: {
           id: string;
@@ -339,6 +397,7 @@ export type Database = {
           assigned_advisor_id: string | null;
           operation_id: string | null;
           request_hash: string | null;
+          action_code: string | null;
         };
         Insert: {
           referral_id: string;
@@ -352,6 +411,7 @@ export type Database = {
           assigned_advisor_id?: string | null;
           operation_id?: string | null;
           request_hash?: string | null;
+          action_code?: string | null;
         };
         Update: {
           referral_id?: string;
@@ -365,6 +425,7 @@ export type Database = {
           assigned_advisor_id?: string | null;
           operation_id?: string | null;
           request_hash?: string | null;
+          action_code?: string | null;
         };
         Relationships: [
           {
@@ -540,9 +601,9 @@ export type Database = {
         ];
       };
       staff_roles: {
-        Row: { user_id: string; role: string };
-        Insert: { user_id: string; role: string };
-        Update: { user_id?: string; role?: string };
+        Row: { user_id: string; role: string; work_label: string | null };
+        Insert: { user_id: string; role: string; work_label?: string | null };
+        Update: { user_id?: string; role?: string; work_label?: string | null };
         Relationships: [
           {
             foreignKeyName: 'staff_roles_user_id_fkey';
@@ -729,6 +790,31 @@ export type Database = {
           outcome_code: string;
           generated_at: string;
         }[];
+      };
+      uscan_institutional_action_v1: {
+        Args: {
+          p_action: string;
+          p_case: string;
+          p_revision: number;
+          p_operation: string;
+          p_label?: string;
+          p_code?: string;
+        };
+        Returns: unknown;
+      };
+      uscan_institutional_read_v1: {
+        Args: {
+          p_role: string;
+          p_view: string;
+          p_case?: string;
+          p_state?: string;
+          p_type?: string;
+          p_unassigned?: boolean;
+          p_offset?: number;
+          p_from?: string;
+          p_until?: string;
+        };
+        Returns: unknown;
       };
       uscan_my_access: {
         Args: Record<never, never>;

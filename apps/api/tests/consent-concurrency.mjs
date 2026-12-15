@@ -328,7 +328,16 @@ try {
   if (argv.includes('--support')) {
     assert.ok(argv.includes('--indicator-proposal'));
     const { testSupport } = await import('./support-integration.mjs');
-    await testSupport(sql, subject, stranger, argv.includes('--generate-types'));
+    await testSupport(
+      sql,
+      subject,
+      stranger,
+      argv.includes('--generate-types') && !argv.includes('--institutional'),
+    );
+    if (argv.includes('--institutional')) {
+      const { testInstitutional } = await import('./institutional-integration.mjs');
+      await testInstitutional(sql, subject, stranger, argv.includes('--generate-types'));
+    }
   }
 } finally {
   await sql.end({ timeout: 2 });

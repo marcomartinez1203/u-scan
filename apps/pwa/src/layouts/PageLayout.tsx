@@ -12,10 +12,12 @@ export function PageLayout({
   title,
   children,
   customHeading = false,
+  institutionalNav,
 }: {
   title: string;
   children: ReactNode;
   customHeading?: boolean;
+  institutionalNav?: ReactNode;
 }) {
   const [settings, setSettings] = useState(false);
   const { linear, setLinear } = usePreferences();
@@ -25,7 +27,7 @@ export function PageLayout({
   return (
     <IonPage>
       <IonContent role="presentation">
-        <div className="app-shell">
+        <div className={institutionalNav ? 'app-shell inst-shell' : 'app-shell'}>
           <SkipLink targetId="main-content" />
           <header className="app-header">
             <div className="header-inner">
@@ -35,7 +37,7 @@ export function PageLayout({
                 </span>
                 U-Scan
               </Link>
-              <MainNavigation />
+              {institutionalNav ? <strong>Bienestar Universitario</strong> : <MainNavigation />}
               <button
                 className="access-button"
                 aria-label="Accesibilidad"
@@ -46,6 +48,7 @@ export function PageLayout({
               </button>
             </div>
           </header>
+          {institutionalNav}
           <main
             id="main-content"
             className={customHeading ? '' : 'auxiliary'}

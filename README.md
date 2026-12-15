@@ -27,6 +27,8 @@ Al finalizar un recorrido puedes consultar **Mi participación** y volver a abri
 
 La [subfase 9.11 de acompañamiento institucional](docs/architecture/support.md) incorpora **Apoyo institucional** en Bienvenida y Mi cuenta. La migración de solicitudes está desplegada en Supabase. Para habilitar envíos reales se necesitan opciones confirmadas por la seccional y un documento vigente de acompañamiento. La orientación pública sigue disponible sin completar el tamizaje.
 
+La [subfase 9.12 del Panel de Bienestar](docs/architecture/institutional.md) integra la bandeja, la asignación y el seguimiento en **Mi cuenta → Panel de Bienestar** para profesionales y coordinación. Las dos migraciones del panel se aplicaron y verificaron en Supabase el 14 de diciembre de 2026. El acceso requiere roles institucionales y la asignación requiere etiquetas de trabajo autorizadas. El catálogo de actuaciones, los resultados y los reportes académicos permanecen restringidos.
+
 El [motor experimental de indicadores](docs/architecture/indicators.md) procesa los 48 ejercicios en 16 fichas descriptivas. La [migración de cálculos](supabase/migrations/20261212000800_indicator_calculations.sql) está aplicada en Supabase. El procesamiento requiere un entorno privado de validación y permanece deshabilitado por defecto. La comparación de respuestas está pendiente de aprobación metodológica.
 
 El esquema privado `uscan` cuenta con 19 tablas con RLS y 28 claves foráneas. Ejecuta `npm run check:schema --workspace=@u-scan/api` para verificarlo. [Modelo inicial](docs/database/relational-model.md) · [Ejecución de actividades](docs/database/activity-runs.md)

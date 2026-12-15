@@ -67,7 +67,7 @@ export function AuthForm({ mode }: { mode: Mode }) {
   if ((mode === 'login' || mode === 'register') && access.status === 'ready') {
     const target =
       typeof state?.from === 'string' &&
-      /^(?:\/cuenta|\/perfil|\/identificacion|\/autorizaciones|\/apoyo\/(?:opciones|solicitudes|historial)|\/recorrido(?:\?estacion=(?:visual|auditory|cognitive|technological))?)$/.test(
+      /^(?:\/institucional(?:\/(?:solicitudes|estudiantes|seguimiento|reportes))?|\/cuenta|\/perfil|\/identificacion|\/autorizaciones|\/apoyo\/(?:opciones|solicitudes|historial)|\/recorrido(?:\?estacion=(?:visual|auditory|cognitive|technological))?)$/.test(
         state.from,
       )
         ? state.from

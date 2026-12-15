@@ -13,7 +13,9 @@ await withDatabase(async (db) => {
       FROM pg_class WHERE relnamespace='uscan'::regnamespace AND relkind='r'`;
     const [{ support }] =
       await tx`SELECT to_regclass('uscan.referral_events') IS NOT NULL AS support`;
-    const tables = support ? 20 : 19;
+    const [{ institutional }] =
+      await tx`SELECT to_regclass('uscan.institutional_audit') IS NOT NULL AS institutional`;
+    const tables = institutional ? 21 : support ? 20 : 19;
     assert.deepEqual({ ...stats }, { tables, protected: tables, anonymous: 0, writable: 0 });
     await verifyTechnological(tx);
     const [privateAccess] = await tx`SELECT relforcerowsecurity as forced,
@@ -27,12 +29,13 @@ await withDatabase(async (db) => {
     );
     const [keys] = await tx`SELECT count(*)::int AS total FROM pg_constraint
       WHERE connamespace='uscan'::regnamespace AND contype='f' AND convalidated`;
-    assert.equal(keys.total, support ? 31 : 28);
+    assert.equal(keys.total, institutional ? 34 : support ? 31 : 28);
     const [unsafe] = await tx`SELECT count(*)::int AS total FROM pg_proc p
       WHERE pronamespace='public'::regnamespace AND left(proname,6)='uscan_' AND
         (has_function_privilege('anon',p.oid,'execute') OR
         has_function_privilege('authenticated',p.oid,'execute') =
-          (${support} AND p.proname IN ('uscan_refer','uscan_assign','uscan_close_case','uscan_supports','uscan_referrals')))`;
+          ((${support} AND p.proname IN ('uscan_refer','uscan_assign','uscan_close_case','uscan_supports','uscan_referrals'))
+            OR (${institutional} AND p.proname IN ('uscan_case_queue','uscan_case_contact'))))`;
     assert.equal(unsafe.total, 0);
     const [participation] = await tx`SELECT NOT prosecdef AND proisstrict AND provolatile='s'
       AND 'row_security=on'=ANY(proconfig) AND 'search_path=pg_catalog, pg_temp'=ANY(proconfig)
