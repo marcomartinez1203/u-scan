@@ -20,7 +20,7 @@ manifest manual ni un segundo Service Worker. En `dist/` se generan
 | `id`, `scope` y `start_url` | `/`          |
 | `display`                   | `standalone` |
 | `lang`                      | `es`         |
-| Color de tema               | `#174ea6`    |
+| Color de tema               | `#087B43`    |
 | Fondo inicial               | `#ffffff`    |
 
 La aplicación está preparada para publicarse en la raíz de un origen dedicado.
@@ -97,7 +97,9 @@ pendiente para la siguiente apertura.
 
 ## Iconos provisionales
 
-`public/icons/icon.svg` es la fuente vectorial: una U blanca sobre fondo azul opaco.
+`public/icons/u-scan.svg` adapta la brújula de la cabecera sobre el verde de U-Scan.
+El navegador usa el SVG como favicon. Los iconos maskable y de Apple conservan el fondo opaco
+hasta los bordes para que cada sistema aplique su recorte.
 El símbolo queda dentro de la zona segura circular de los iconos maskable. Se incluyen:
 
 - `icon-192.png` y `icon-512.png`, propósito `any`.
@@ -213,16 +215,16 @@ sigue pendiente antes de una publicación definitiva.
 
 Rutas relativas a `apps/pwa/`, salvo indicación contraria:
 
-| Estado                     | Archivos                                                                                                                |
-| -------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| Creados: estado y UI PWA   | `src/pwa/PwaProvider.tsx`, `context.ts`, `PwaStatus.tsx`, `useOnlineStatus.ts`, `OfflinePage.tsx` en esa misma carpeta  |
-| Creados: iconos            | `public/icons/icon.svg`, `icon-192.png`, `icon-512.png`, `maskable-192.png`, `maskable-512.png`, `apple-touch-icon.png` |
-| Creado: herramienta        | `scripts/generate-icons.mjs`                                                                                            |
-| Creados: verificación      | `playwright.pwa.config.ts`, `tests/pwa.spec.ts`                                                                         |
-| Modificados: configuración | `vite.config.ts`, `package.json`, `index.html`, `tsconfig.json`, `tsconfig.tests.json`, `playwright.config.ts`          |
-| Modificados: integración   | `src/App.tsx`, `src/layouts/PageLayout.tsx`, `src/routes/AppRoutes.tsx`, `src/theme/global.css`                         |
-| Modificados: raíz          | `eslint.config.js`, `package-lock.json`, `README.md`                                                                    |
-| Documentación              | Nuevo `docs/architecture/pwa.md`; enlace añadido a `docs/architecture/frontend.md`                                      |
+| Estado                     | Archivos                                                                                                                  |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| Creados: estado y UI PWA   | `src/pwa/PwaProvider.tsx`, `context.ts`, `PwaStatus.tsx`, `useOnlineStatus.ts`, `OfflinePage.tsx` en esa misma carpeta    |
+| Creados: iconos            | `public/icons/u-scan.svg`, `icon-192.png`, `icon-512.png`, `maskable-192.png`, `maskable-512.png`, `apple-touch-icon.png` |
+| Creado: herramienta        | `scripts/generate-icons.mjs`                                                                                              |
+| Creados: verificación      | `playwright.pwa.config.ts`, `tests/pwa.spec.ts`                                                                           |
+| Modificados: configuración | `vite.config.ts`, `package.json`, `index.html`, `tsconfig.json`, `tsconfig.tests.json`, `playwright.config.ts`            |
+| Modificados: integración   | `src/App.tsx`, `src/layouts/PageLayout.tsx`, `src/routes/AppRoutes.tsx`, `src/theme/global.css`                           |
+| Modificados: raíz          | `eslint.config.js`, `package-lock.json`, `README.md`                                                                      |
+| Documentación              | Nuevo `docs/architecture/pwa.md`; enlace añadido a `docs/architecture/frontend.md`                                        |
 
 Referencias: [registro React](https://vite-pwa-org.netlify.app/frameworks/react.html),
 [actualizaciones con confirmación](https://vite-pwa-org.netlify.app/guide/prompt-for-update.html),

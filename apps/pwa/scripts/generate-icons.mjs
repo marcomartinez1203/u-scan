@@ -2,9 +2,8 @@ import { readFile, mkdir } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { chromium } from '@playwright/test';
 
-// Rasterización del vector provisional; no modifica ni utiliza ilustraciones de Tuki.
 const iconDirectory = new URL('../public/icons/', import.meta.url);
-const source = await readFile(new URL('icon.svg', iconDirectory), 'utf8');
+const source = await readFile(new URL('u-scan.svg', iconDirectory), 'utf8');
 const browser = await chromium.launch({
   ...(process.env.PLAYWRIGHT_CHANNEL ? { channel: process.env.PLAYWRIGHT_CHANNEL } : {}),
 });
@@ -18,13 +17,15 @@ try {
     ['maskable-512.png', 512],
     ['apple-touch-icon.png', 180],
   ]) {
+    // Android e iOS aplican su propio recorte sobre un fondo opaco.
+    const fullBleed = name.startsWith('maskable-') || name === 'apple-touch-icon.png';
     await page.setViewportSize({ width: size, height: size });
     await page.setContent(
-      `<style>html,body{margin:0}svg{display:block;width:100vw;height:100vh}</style>${source}`,
+      `<style>html,body{margin:0}svg{display:block;width:100vw;height:100vh}${fullBleed ? 'rect{rx:0}' : ''}</style>${source}`,
     );
     await page.screenshot({
       path: fileURLToPath(new URL(name, iconDirectory)),
-      omitBackground: false,
+      omitBackground: !fullBleed,
     });
   }
 } finally {
