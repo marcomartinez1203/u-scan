@@ -124,8 +124,8 @@ function Personal({ token, student }: { token: string; student: boolean }) {
             <p>{choice.purpose}</p>
           </div>
           <GuideNote title="¿Qué pasará si continúas?">
-            Podrás revisar la autorización y decidir si quieres enviar una solicitud. Tus respuestas
-            y resultados quedan fuera.
+            La solicitud no incluye respuestas ni resultados. Una vez que te asignen un profesional,
+            podrás compartir un resumen opcional desde «Mi participación».
           </GuideNote>
           {student ? (
             <Button

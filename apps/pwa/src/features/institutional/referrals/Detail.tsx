@@ -3,6 +3,7 @@ import type { CaseDetail, CommandBody, StaffAction, FollowUpCode } from '@u-scan
 import { Button } from '../../../components/ui/Button';
 import { Dialog } from '../../../components/ui/Dialog';
 import { actions, codes, date, responsible, roles, states } from '../labels';
+import { SharedParticipation } from '../../results/Sharing';
 import { Loading } from '../Loading';
 import { message, submit, usePanel, type Scope } from '../client';
 
@@ -97,14 +98,8 @@ function CaseView({ scope, student, item, close }: Omit<Props, 'id'> & { item: C
           </ol>
         </section>
       </div>
-      {student && (
-        <section className="inst-card">
-          <h2>Resultados restringidos</h2>
-          <p>
-            El acompañamiento es independiente del tamizaje. El acceso a este caso no permite
-            consultar datos académicos, participación ni resultados.
-          </p>
-        </section>
+      {scope.role === 'advisor' && (
+        <SharedParticipation key={item.id} token={scope.token} caseId={item.id} />
       )}
       {change && (
         <Dialog title={change.title} dismissible={!busy} onClose={() => setChange(undefined)}>

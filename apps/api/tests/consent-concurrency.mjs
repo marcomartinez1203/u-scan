@@ -326,7 +326,20 @@ try {
     'PostgreSQL 17: revocación concurrente verificada; 0 sesiones abiertas y 0 cuentas Auth.',
   );
   if (argv.includes('--support')) {
-    assert.ok(argv.includes('--indicator-proposal'));
+    if (argv.includes('--sharing')) {
+      // El resumen no depende del motor experimental ni de la aprobación de sus claves.
+      assert.ok(tech && argv.includes('--institutional') && !argv.includes('--indicator-proposal'));
+      for (const file of [
+        '20261212000800_indicator_calculations.sql',
+        '20261213000100_participation_v1.sql',
+      ]) {
+        const ddl = await readFile(
+          new URL('../../../supabase/migrations/' + file, import.meta.url),
+          'utf8',
+        );
+        await sql.begin((tx) => tx.unsafe(ddl).simple());
+      }
+    } else assert.ok(argv.includes('--indicator-proposal'));
     const { testSupport } = await import('./support-integration.mjs');
     await testSupport(
       sql,

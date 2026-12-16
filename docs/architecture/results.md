@@ -135,7 +135,7 @@ La función de lectura `public.uscan_participation_v1(p_session uuid)` es `STABL
 
 ### API implementada
 
-El [módulo de resultados](../../apps/api/src/modules/results/) usa autenticación, Zod, servicio, repositorio y [contratos compartidos](../../packages/shared/src/participation.ts). Todos los endpoints exigen el token del estudiante vinculado. Se comprueba el consentimiento antes de consultar, en SQL y de nuevo antes de entregar los datos.
+El [módulo de resultados](../../apps/api/src/modules/results/) usa autenticación, Zod, servicio, repositorio y [contratos compartidos](../../packages/shared/src/participation.ts). Las consultas del historial exigen el token del estudiante vinculado. La [consulta de resúmenes autorizados](institutional.md#resumen-voluntario-de-participación) tiene un contrato independiente para el profesional asignado. Se comprueba el consentimiento antes de consultar, en SQL y de nuevo antes de entregar los datos.
 
 | GET bajo `/api/v1/results`               | Datos entregados                                                                                        |
 | ---------------------------------------- | ------------------------------------------------------------------------------------------------------- |

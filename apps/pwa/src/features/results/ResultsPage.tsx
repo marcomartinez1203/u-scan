@@ -13,6 +13,7 @@ import { StationDetail, StationResultsCard } from './ParticipationCards';
 import { useParticipation } from './useParticipation';
 import { useSelection } from './useSelection';
 import { topics } from './catalog';
+import { ShareParticipation } from './Sharing';
 import './results.css';
 
 const messages = {
@@ -172,6 +173,14 @@ function SelectedResults({
               <StationDetail row={result.stations[0]!} />
             ) : (
               <ResultsOverview data={result} finish={finish} />
+            )}
+            {!finish && !station && sessionId && (
+              <ShareParticipation
+                key={sessionId}
+                sessionId={sessionId}
+                token={token}
+                closedAt={result.closedAt}
+              />
             )}
             {!finish && <MethodologicalNotice />}
           </>

@@ -126,6 +126,29 @@ for (const width of [320, 768, 1280]) {
           },
         });
       });
+      let shared = false;
+      await page.route('**/api/v1/results/sharing', (route) => {
+        const body = route.request().postDataJSON();
+        expect(body.sessionId).toBe(id);
+        if (body.action !== 'options') shared = body.action === 'share';
+        return route.fulfill({
+          json: {
+            data: {
+              counts: { visual: 5, auditory: 0, cognitive: 12 },
+              options: [
+                {
+                  caseId: 'test',
+                  type: 'Apoyo local',
+                  advisor: 'Profesional A',
+                  generation: shared ? 1 : 0,
+                  assignment: 2,
+                  shared,
+                },
+              ],
+            },
+          },
+        });
+      });
       await page.goto('/recorrido');
       await page.getByRole('button', { name: 'Finalizar recorrido' }).click();
       await expect(page.getByRole('heading', { name: 'Recorrido finalizado' })).toBeVisible();
@@ -134,6 +157,16 @@ for (const width of [320, 768, 1280]) {
       await expect(page.getByText('Participación omitida')).toBeVisible();
       await expect(page.getByText('Detalle incompleto')).toBeVisible();
       await audit(page);
+      await page.getByRole('button', { name: 'Consultar profesionales y permisos' }).click();
+      await page.getByRole('button', { name: /Revisar y compartir/ }).click();
+      await expect(page.getByRole('dialog')).toContainText('Visual · 5');
+      expect(shared).toBe(false);
+      await audit(page);
+      await page.getByRole('button', { name: 'Autorizar y compartir' }).click();
+      await expect(page.getByText('Resumen compartido')).toBeVisible();
+      await page.getByRole('button', { name: /Retirar acceso/ }).click();
+      await expect(page.getByText('Sin compartir', { exact: true })).toBeVisible();
+      expect(shared).toBe(false);
       const visual = page.getByRole('link', { name: /^Visual/ });
       await visual.focus();
       await page.keyboard.press('Enter');

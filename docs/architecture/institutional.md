@@ -59,7 +59,7 @@ El modelo actual carece de columna de sede y de ámbito territorial en `staff_ro
 
 La sección «Estudiantes» es una vista de los casos asignados, sin directorio global. Buscar por referencia exacta del caso y filtrar por los campos autorizados dentro de ese conjunto. Un estudiante puede tener varios casos. Entrar en uno nunca abre los demás. Evitar inferir que su ausencia del listado indica que no está vinculado.
 
-La ficha mínima indica referencia, vínculo con `students` y solicitud activa. Programa y periodo de ingreso se resuelven con `program_id` y `entry_period_id` solo cuando la finalidad lo permita. Sin base autorizada, omitir los campos desde SQL. No hay búsqueda por documento, nombre o correo. La participación individual permanece restringida. Contacto y resultados tienen controles separados.
+La ficha mínima indica referencia, vínculo con `students` y solicitud activa. Programa y periodo de ingreso se resuelven con `program_id` y `entry_period_id` solo cuando la finalidad lo permita. Sin base autorizada, omitir los campos desde SQL. No hay búsqueda por documento, nombre o correo. La participación individual se limita al [resumen autorizado para el caso](#resumen-voluntario-de-participación). Contacto y resultados tienen controles separados.
 
 | Estado inicial             | Acción confirmada           | Responsable                                 | Estado posterior                                 |
 | -------------------------- | --------------------------- | ------------------------------------------- | ------------------------------------------------ |
@@ -318,3 +318,28 @@ La restauración en PostgreSQL 17 temporal reprodujo el inventario y los catálo
 Una conexión nueva confirmó las huellas, los permisos y el historial. PostgreSQL rechazó con `42501` cinco operaciones con identidad transitoria sin rol institucional sobre la fuente de indicadores, la lectura y el comando del panel, la bitácora y la cola anterior. Por separado, las dos RPC nuevas devolvieron HTTP 401 y código `42501` al SDK del backend sin sesión. La Data API mantuvo oculto el esquema privado. No se insertaron identidades, solicitudes ni actuaciones de prueba en el proyecto remoto.
 
 En el momento de la verificación no había roles institucionales asignados, estudiantes vinculados, opciones de apoyo ni versiones de consentimiento publicadas. El catálogo de actuaciones siguió desactivado. Este despliegue corresponde a la base de datos. La publicación de la API y la PWA en un servicio de alojamiento queda fuera de esta operación.
+
+## Resumen voluntario de participación
+
+En **Mi participación → Compartir con Bienestar** el estudiante consulta sus solicitudes abiertas con profesional asignado, revisa la fecha de cierre y los recuentos por estación, y confirma cada permiso por separado. Puede retirarlo desde la misma sección. Solicitar apoyo sigue siendo independiente del recorrido.
+
+En el detalle de la solicitud, **Consultar resúmenes** muestra al profesional asignado únicamente el cierre y el número de ejercicios con respuesta registrada por estación. Un cero indica que no hay respuestas registradas. Una estación sin detalle se muestra como «Sin información». La consulta se audita como lectura de la ficha del estudiante. La vista vuelve a comprobar el permiso cada 30 segundos mientras muestra datos y se limpia al ocultarse o perder conexión. Una retirada impide nuevas lecturas, sin poder deshacer una consulta ya realizada.
+
+El endpoint `POST /api/v1/results/sharing` valida el token, el rol y los campos con Zod. La [migración](../../supabase/migrations/20261215000100_participation_sharing.sql) define `public.uscan_sharing_v1` con cuatro operaciones.
+
+- `options` recibe `sessionId` y devuelve la vista previa y las solicitudes disponibles del titular.
+- `share` y `withdraw` requieren además `caseId`, `assignment` y `generation`. La revisión identifica la asignación concreta. La generación evita reactivar un permiso retirado mediante reintentos antiguos.
+- `read` recibe solo `caseId`. Verifica rol, asignación y vigencia de las dos autorizaciones originales. Una reasignación, incluso de vuelta al mismo profesional, requiere otro permiso.
+
+La tabla privada `uscan.participation_shares` conserva permisos y fechas, sin copias del resumen. La RPC calcula los recuentos al consultar. No entrega respuestas individuales, indicadores experimentales, identificadores de recorridos al profesional ni datos académicos. La PWA utiliza memoria temporal. No se envían correos.
+
+### Verificación local
+
+Tras compilar la API, ejecutar en una instancia temporal con los binarios de PostgreSQL 17.
+
+```powershell
+node apps/api/tests/consent-concurrency.mjs $env:PG_BIN --activity-runs --auditory --cognitive --technological --sharing --support --institutional
+npm.cmd run test:e2e --workspace=@u-scan/pwa -- results.spec.ts institutional.spec.ts support.spec.ts
+```
+
+El ensayo usa datos sintéticos, autenticación y transporte de PostgREST simulados, Express y PostgreSQL local con RLS. Comprueba la vista previa, la entrega, el aislamiento entre usuarios, la retirada, reintentos, concesiones simultáneas, reasignación y cierre. El modo `--sharing` instala el esquema de indicadores sin ejecutar su validación metodológica. La prueba separada `--indicator-proposal` detectó una diferencia de huella en `CampusExercise.tsx` tras el cambio de manejo de interrupciones de `f55dfd4`. Se conserva el manifiesto congelado.

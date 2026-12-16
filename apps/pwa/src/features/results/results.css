@@ -1,3 +1,13 @@
+.sharing-controls,
+.sharing-option {
+  display: grid;
+  gap: var(--s3);
+  grid-template-columns: minmax(0, 1fr);
+}
+.sharing-option {
+  border-top: 1px solid var(--edge);
+  padding-top: var(--s3);
+}
 .results-shell {
   container: participation / inline-size;
   max-width: 52rem;

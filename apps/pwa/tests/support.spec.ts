@@ -137,7 +137,9 @@ for (const width of [320, 768, 1280]) {
     await button('Confirmar cancelación').click();
     await expect(page.getByText(/Cancelación registrada/)).toBeVisible();
     await page.getByRole('link', { name: 'Ver historial' }).click();
-    await expect(page.getByText('Cancelada')).toBeVisible();
+    await expect(
+      page.getByRole('main', { name: 'Historial' }).getByText('Cancelada'),
+    ).toBeVisible();
     await audit(page);
     expect(operations).toHaveLength(2);
     expect(new Set(operations).size).toBe(2);

@@ -36,10 +36,15 @@ export async function verifyActivities(tx) {
     await tx`SELECT to_regclass('uscan.indicator_calculations') IS NOT NULL AS calculations`;
   const [{ support }] =
     await tx`SELECT to_regclass('uscan.referral_events') IS NOT NULL AS support`;
+  const [{ sharing }] =
+    await tx`SELECT to_regclass('uscan.participation_shares') IS NOT NULL AS sharing`;
   const [{ institutional }] =
     await tx`SELECT to_regclass('uscan.institutional_audit') IS NOT NULL AS institutional`;
-  assert.equal(state.tables, institutional ? 21 : support ? 20 : calculations ? 19 : 18);
-  assert.equal(state.fk, institutional ? 34 : support ? 31 : calculations ? 28 : 26);
+  assert.equal(
+    state.tables,
+    sharing ? 22 : institutional ? 21 : support ? 20 : calculations ? 19 : 18,
+  );
+  assert.equal(state.fk, sharing ? 36 : institutional ? 34 : support ? 31 : calculations ? 28 : 26);
   const rows = await tx`SELECT relname,
     has_table_privilege('authenticated',oid,'SELECT') own_read,
     has_any_column_privilege('authenticated',oid,'INSERT,UPDATE') OR has_table_privilege('authenticated',oid,'DELETE') direct_write,

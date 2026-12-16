@@ -13,9 +13,11 @@ await withDatabase(async (db) => {
       FROM pg_class WHERE relnamespace='uscan'::regnamespace AND relkind='r'`;
     const [{ support }] =
       await tx`SELECT to_regclass('uscan.referral_events') IS NOT NULL AS support`;
+    const [{ sharing }] =
+      await tx`SELECT to_regclass('uscan.participation_shares') IS NOT NULL AS sharing`;
     const [{ institutional }] =
       await tx`SELECT to_regclass('uscan.institutional_audit') IS NOT NULL AS institutional`;
-    const tables = institutional ? 21 : support ? 20 : 19;
+    const tables = sharing ? 22 : institutional ? 21 : support ? 20 : 19;
     assert.deepEqual({ ...stats }, { tables, protected: tables, anonymous: 0, writable: 0 });
     await verifyTechnological(tx);
     const [privateAccess] = await tx`SELECT relforcerowsecurity as forced,
@@ -29,7 +31,7 @@ await withDatabase(async (db) => {
     );
     const [keys] = await tx`SELECT count(*)::int AS total FROM pg_constraint
       WHERE connamespace='uscan'::regnamespace AND contype='f' AND convalidated`;
-    assert.equal(keys.total, institutional ? 34 : support ? 31 : 28);
+    assert.equal(keys.total, sharing ? 36 : institutional ? 34 : support ? 31 : 28);
     const [unsafe] = await tx`SELECT count(*)::int AS total FROM pg_proc p
       WHERE pronamespace='public'::regnamespace AND left(proname,6)='uscan_' AND
         (has_function_privilege('anon',p.oid,'execute') OR

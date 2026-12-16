@@ -14,6 +14,7 @@ export async function testInstitutional(sql, owner, other, generate) {
     for (const file of [
       '20261214000200_institutional_audit_v1.sql',
       '20261214000300_institutional_cases_v1.sql',
+      '20261215000100_participation_sharing.sql',
     ]) {
       const script = await readFile(
         new URL('../../../supabase/migrations/' + file, import.meta.url),
@@ -158,6 +159,8 @@ export async function testInstitutional(sql, owner, other, generate) {
   await sql`revoke insert(actor_id,actor_role,operation,purpose,referral_id,event_revision,request_id) on uscan.institutional_audit from uscan_workflow`;
   await assert.rejects(read(coord, 'summary'), blocked);
   await sql`grant insert(actor_id,actor_role,operation,purpose,referral_id,event_revision,request_id) on uscan.institutional_audit to uscan_workflow`;
+  const { testSharing } = await import('./sharing.mjs');
+  await testSharing({ sql, as, owner, other, advisor, next, coord, type, consent, act, create });
   const ref = await create();
   await supportHttp(as, owner, other, type.id, consent.id, {
     actors: { coord, advisor, next },

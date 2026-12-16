@@ -378,6 +378,48 @@ export type Database = {
           },
         ];
       };
+      participation_shares: {
+        Row: {
+          referral_id: string;
+          assignment: number;
+          screening_id: string;
+          generation: number;
+          granted_at: string;
+          withdrawn_at: string | null;
+        };
+        Insert: {
+          referral_id: string;
+          assignment: number;
+          screening_id: string;
+          generation: number;
+          granted_at?: string;
+          withdrawn_at?: string | null;
+        };
+        Update: {
+          referral_id?: string;
+          assignment?: number;
+          screening_id?: string;
+          generation?: number;
+          granted_at?: string;
+          withdrawn_at?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'participation_shares_referral_id_assignment_fkey';
+            columns: ['referral_id', 'assignment'];
+            isOneToOne: false;
+            referencedRelation: 'referral_events';
+            referencedColumns: ['referral_id', 'revision'];
+          },
+          {
+            foreignKeyName: 'participation_shares_screening_id_fkey';
+            columns: ['screening_id'];
+            isOneToOne: false;
+            referencedRelation: 'screenings';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       programs: {
         Row: { id: string; code: string; name: string };
         Insert: { id?: string; code: string; name: string };
@@ -892,6 +934,16 @@ export type Database = {
           ended_at: string | null;
           state: string;
         }[];
+      };
+      uscan_sharing_v1: {
+        Args: {
+          p_action: string;
+          p_session?: string;
+          p_case?: string;
+          p_assignment?: number;
+          p_generation?: number;
+        };
+        Returns: unknown;
       };
       uscan_start: { Args: { p_consent: string }; Returns: string };
       uscan_station: {

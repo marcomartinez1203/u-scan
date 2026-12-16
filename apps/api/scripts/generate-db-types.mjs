@@ -45,17 +45,21 @@ export async function generateTypes(db) {
   const tables = [...new Set(cols.map((c) => c.tab))];
   if (
     tables.length !==
-      (tables.includes('institutional_audit')
-        ? 21
-        : tables.includes('referral_events')
-          ? 20
-          : 19) ||
+      (tables.includes('participation_shares')
+        ? 22
+        : tables.includes('institutional_audit')
+          ? 21
+          : tables.includes('referral_events')
+            ? 20
+            : 19) ||
     keys.length !==
-      (tables.includes('institutional_audit')
-        ? 34
-        : tables.includes('referral_events')
-          ? 31
-          : 28) ||
+      (tables.includes('participation_shares')
+        ? 36
+        : tables.includes('institutional_audit')
+          ? 34
+          : tables.includes('referral_events')
+            ? 31
+            : 28) ||
     !functions.some((f) => f.name === 'uscan_station_catalog')
   )
     throw new Error('Esquema inesperado');

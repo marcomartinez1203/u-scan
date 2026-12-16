@@ -24,6 +24,10 @@ export async function supportHttp(as, owner, other, type, consent, panel) {
     try {
       const result = await as(user, async (tx) => {
         if (rpc === 'uscan_my_access') return (await tx`select * from public.uscan_my_access()`)[0];
+        if (rpc === 'uscan_sharing_v1')
+          return (
+            await tx`select public.uscan_sharing_v1(${p.p_action},${p.p_session ?? null},${p.p_case ?? null},${p.p_assignment ?? null},${p.p_generation ?? null}) as data`
+          )[0].data;
         if (rpc === 'uscan_institutional_read_v1')
           return (
             await tx`select public.uscan_institutional_read_v1(${p.p_role},${p.p_view},${p.p_case ?? null},${p.p_state ?? null},${p.p_type ?? null},${p.p_unassigned},${p.p_offset},${p.p_from ?? null},${p.p_until ?? null}) as data`
@@ -65,7 +69,7 @@ export async function supportHttp(as, owner, other, type, consent, panel) {
         'http://127.0.0.1:' +
           server.address().port +
           '/api/v1/' +
-          (panel ? 'institutional/' : 'support/') +
+          (path === 'results/sharing' ? '' : panel ? 'institutional/' : 'support/') +
           path,
         {
           method: body ? 'POST' : 'GET',

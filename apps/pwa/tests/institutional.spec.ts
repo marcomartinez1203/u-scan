@@ -144,7 +144,29 @@ test('Profesional, ficha vinculada, actuación y cierre', async ({ page }) => {
   const open = page.getByRole('button', { name: /Abrir solicitud/ });
   await open.click();
   await expect(page.getByText('Perfil vinculado')).toBeVisible();
-  await expect(page.getByText('Resultados restringidos')).toBeVisible();
+  let allowed = true;
+  await page.route('**/api/v1/results/sharing', (route) => {
+    expect(route.request().postDataJSON().action).toBe('read');
+    return route.fulfill({
+      json: {
+        data: allowed
+          ? [
+              {
+                closedAt: '2026-03-02T12:00:00Z',
+                counts: { visual: 4, auditory: 6, cognitive: 0, technological: 5 },
+              },
+            ]
+          : [],
+      },
+    });
+  });
+  await page.getByRole('button', { name: 'Consultar resúmenes' }).click();
+  await expect(page.getByText('Visual · 4')).toBeVisible();
+  await audit(page, 'resumen-compartido');
+  allowed = false;
+  await page.getByRole('button', { name: 'Actualizar resúmenes' }).click();
+  await expect(page.getByText('Sin resúmenes disponibles.')).toBeVisible();
+  await expect(page.getByText('Visual · 4')).toHaveCount(0);
   await page.getByLabel('Actuación realizada').selectOption('information_v1');
   await audit(page, 'seguimiento');
   await page.getByRole('button', { name: 'Registrar actuación' }).click();
