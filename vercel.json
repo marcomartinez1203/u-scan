@@ -12,6 +12,7 @@
       "root": "apps/api",
       "framework": "express",
       "entrypoint": "app.cjs",
+      "outputDirectory": "dist/vercel",
       "buildCommand": "npm run build --workspace=@u-scan/shared && npm run build:vercel --workspace=@u-scan/api"
     }
   },

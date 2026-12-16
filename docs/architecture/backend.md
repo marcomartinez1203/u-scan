@@ -41,9 +41,10 @@ error con los logs usando el identificador generado por el servidor.
 
 `src/app.ts` valida el entorno, ensambla Express con sus rutas y exporta la aplicación
 por defecto. `src/server.ts` abre y cierra el puerto para la ejecución local.
-En Vercel, `build:vercel` empaqueta la aplicación, sus dependencias y `@u-scan/shared` en
-`dist/handler.cjs`. El punto de entrada `apps/api/app.cjs` carga ese archivo sin
-abrir un puerto. Si la carga falla devuelve 503 y registra `startup_failed` sin
+Para Vercel, `build:vercel` comprueba los tipos sin emitir JavaScript de TypeScript.
+Empaqueta la API y `@u-scan/shared` en CommonJS y genera un único punto de entrada
+en `dist/vercel/app.cjs`. La compilación local ESM de `dist/app.js` queda fuera de
+esa carpeta. Si la carga falla en producción devuelve 503 y registra `startup_failed` sin
 imprimir valores de entorno. La comprobación de producción espera 200 en
 `/api/v1/health` y 401 en `/api/v1/auth/access` sin sesión.
 
