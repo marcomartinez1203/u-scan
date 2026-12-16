@@ -18,6 +18,11 @@ export default defineConfig([
   js.configs.recommended,
   tseslint.configs.recommended,
   {
+    files: ['apps/api/app.cjs'],
+    languageOptions: { globals: globals.node, sourceType: 'commonjs' },
+    rules: { '@typescript-eslint/no-require-imports': 'off' },
+  },
+  {
     files: ['apps/pwa/src/**/*.{ts,tsx}'],
     extends: [reactHooks.configs.flat.recommended, reactRefresh.configs.vite],
     languageOptions: { globals: globals.browser },

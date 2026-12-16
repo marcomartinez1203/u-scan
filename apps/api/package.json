@@ -11,7 +11,7 @@
     "indicators:validate": "node --env-file-if-exists=.env.validation dist/modules/screening/indicators/validate.js",
     "dev": "node --env-file-if-exists=.env --watch --import tsx src/server.ts",
     "build": "tsc -p tsconfig.json",
-    "build:vercel": "npm run build && esbuild dist/app.js --bundle --platform=node --format=esm --target=node22 --external:express --external:cors --external:helmet --external:zod --external:@supabase/supabase-js --outfile=dist/handler.js",
+    "build:vercel": "npm run build && esbuild dist/app.js --bundle --platform=node --format=cjs --target=node22 --outfile=dist/handler.cjs",
     "start": "node --env-file-if-exists=.env dist/server.js",
     "test": "npm run build && node --test tests/api.test.mjs tests/student-profile.mjs tests/consents.mjs tests/journey.mjs tests/indicators.mjs tests/results.mjs",
     "typecheck": "tsc --noEmit -p tsconfig.json"
