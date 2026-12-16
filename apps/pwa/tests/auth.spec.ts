@@ -11,6 +11,8 @@ test('acceso protegido, ingreso, restauración y salida', async ({ page }) => {
   const state = await mockAuth(page);
   await page.goto('/recorrido?estacion=visual');
   await expect(page).toHaveURL(/auth\/ingreso/);
+  const badge = page.getByText('Sesión activa', { exact: true });
+  await expect(badge).toHaveCount(0);
   await login(page, 'incorrecta');
   await expect(page.getByRole('alert')).toContainText('incorrectos');
   await login(page);
@@ -18,9 +20,11 @@ test('acceso protegido, ingreso, restauración y salida', async ({ page }) => {
   await page.keyboard.press('Escape');
   await page.reload();
   await expect(page.getByRole('heading', { name: 'Mi recorrido', exact: true })).toBeVisible();
+  await expect(badge).toBeVisible();
   await page.getByRole('link', { name: 'Mi cuenta' }).click();
   await page.getByRole('button', { name: 'Cerrar sesión' }).click();
   await expect(page).toHaveURL(/auth\/ingreso/);
+  await expect(badge).toHaveCount(0);
   expect(state.logouts).toBe(1);
   await page.reload();
   await page.goto('/cuenta');
@@ -45,6 +49,7 @@ test('registro con sesión directa sin verificación de correo ni matrícula aut
   await register(page);
   await expect(page).toHaveURL('/cuenta');
   expect(new URL((await signup).url()).searchParams.has('redirect_to')).toBe(false);
+  await expect(page.getByText('Sesión activa', { exact: true })).toBeVisible();
   expect(state.signups).toBe(1);
   expect(state.exchanges).toBe(0);
   await expect(page.getByText(/La Universidad debe vincular/)).toBeVisible();
@@ -132,6 +137,28 @@ test('una cuenta de Bienestar recibe sus permisos, sin acceso al recorrido estud
   await page.goto('/recorrido');
   await expect(page).toHaveURL('/cuenta');
 });
+test('el indicador de sesión comparte fila con la marca y accesibilidad', async ({ page }) => {
+  await mockAuth(page, 'student');
+  await page.goto('/');
+  const badge = page.getByText('Sesión activa', { exact: true });
+  await expect(badge).toBeVisible();
+  await page.evaluate(() => document.fonts.ready);
+  for (const width of [320, 375, 390, 540, 768, 930, 1024, 1440]) {
+    await page.setViewportSize({ width, height: 800 });
+    const aligned = await page.locator('.header-inner').evaluate((header) => {
+      const boxes = [...header.querySelectorAll('.brand, .session-badge, .access-button')].map(
+        (element) => element.getBoundingClientRect(),
+      );
+      return boxes.every(
+        (box) =>
+          box.left >= 0 &&
+          box.right <= innerWidth &&
+          boxes.every((other) => box.top < other.bottom && box.bottom > other.top),
+      );
+    });
+    expect(aligned, 'Cabecera a ' + width + ' px').toBe(true);
+  }
+});
 test('suspende el recorrido sin conexión y revalida el acceso al reconectar', async ({
   page,
   context,
@@ -142,9 +169,11 @@ test('suspende el recorrido sin conexión y revalida el acceso al reconectar', a
   await expect(title).toBeVisible();
   await context.setOffline(true);
   await expect(page.getByText('Necesitas conexión para verificar tu sesión.')).toBeVisible();
+  await expect(page.getByText('Sesión activa', { exact: true })).toHaveCount(0);
   await expect(title).toHaveCount(0);
   await context.setOffline(false);
   await expect(title).toBeVisible();
+  await expect(page.getByText('Sesión activa', { exact: true })).toBeVisible();
 });
 test('los formularios públicos mantienen accesibilidad y se recuperan al volver la conexión', async ({
   page,

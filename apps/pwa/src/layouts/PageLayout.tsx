@@ -6,6 +6,7 @@ import { SkipLink } from '../components/accessibility/SkipLink';
 import { usePreferences } from '../components/accessibility/preferences';
 import { Dialog } from '../components/ui/Dialog';
 import { Icon } from '../components/ui/Icon';
+import { useAuth } from '../features/auth/context';
 import { PwaStatus } from '../pwa/PwaStatus';
 
 export function PageLayout({
@@ -21,6 +22,7 @@ export function PageLayout({
 }) {
   const [settings, setSettings] = useState(false);
   const { linear, setLinear } = usePreferences();
+  const { session, access } = useAuth();
   useEffect(() => {
     document.title = title + ' | U-Scan';
   }, [title]);
@@ -38,6 +40,12 @@ export function PageLayout({
                 U-Scan
               </Link>
               {institutionalNav ? <strong>Bienestar Universitario</strong> : <MainNavigation />}
+              {session && access.status === 'ready' && (
+                <span className="session-badge">
+                  <Icon name="check" />
+                  Sesión activa
+                </span>
+              )}
               <button
                 className="access-button"
                 aria-label="Accesibilidad"
