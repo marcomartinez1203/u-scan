@@ -1,6 +1,6 @@
 # Identificación y perfil del estudiante
 
-Desde **Mi cuenta → Mi perfil estudiantil** se consultan el correo de la cuenta, el estado de vinculación y los datos de ingreso. Una cuenta confirmada puede elegir un programa y un periodo publicados por la Universidad y actualizar su declaración mientras la vinculación esté pendiente. Ambas selecciones son obligatorias para guardar. Si un catálogo está vacío, la pantalla indica cuál hace falta y permite volver a consultarlo.
+Desde **Mi cuenta → Mi perfil estudiantil** se consultan el correo de la cuenta, el estado de vinculación y los datos de ingreso. Una cuenta activa puede elegir un programa y un periodo publicados por la Universidad y actualizar su declaración mientras la vinculación esté pendiente. Ambas selecciones son obligatorias para guardar. Si un catálogo está vacío, la pantalla indica cuál hace falta y permite volver a consultarlo.
 
 ## Datos y permisos
 
@@ -17,7 +17,7 @@ RLS limita la declaración a la cuenta titular mientras carezca de perfil instit
 
 ## Contrato HTTP
 
-Las cuatro operaciones requieren una cuenta autenticada con correo confirmado. La respuesta lleva `Cache-Control: no-store`. Las consultas de perfil usan siempre la identidad de la sesión.
+Las cuatro operaciones requieren una cuenta autenticada. La respuesta lleva `Cache-Control: no-store`. Las consultas de perfil usan siempre la identidad de la sesión.
 
 | Método y ruta                          | Solicitud y respuesta                                                                                                                      |
 | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |

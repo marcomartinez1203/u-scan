@@ -5,24 +5,19 @@ import { TukiMascot } from '../../components/common/TukiMascot';
 import { Button } from '../../components/ui/Button';
 import { useOnlineStatus } from '../../pwa/useOnlineStatus';
 import { env } from '../../config/env';
-import { getPublicSupabase } from '../../services/supabase';
+import { directSignupEnabled, getPublicSupabase } from '../../services/supabase';
 import { useAuth } from './context';
 import { recoveryUser, clearRecovery } from './recovery';
 import { SignOut } from './AccountPage';
 import './auth.css';
 
-type Mode = 'login' | 'register' | 'resend' | 'forgot' | 'reset';
+type Mode = 'login' | 'register' | 'forgot' | 'reset';
 const copy = {
   login: ['Iniciar sesión', 'Entra con el correo de tu cuenta de U-Scan.', 'Iniciar sesión'],
   register: [
     'Crear cuenta',
     'La Universidad vincula tu perfil de estudiante por separado.',
     'Crear cuenta',
-  ],
-  resend: [
-    'Reenviar confirmación',
-    'Escribe el correo con el que te registraste. Si ya lo confirmaste, puedes iniciar sesión.',
-    'Enviar nuevo enlace',
   ],
   forgot: [
     'Recuperar contraseña',
@@ -40,7 +35,10 @@ function authError(code?: string) {
     case 'invalid_credentials':
       return 'El correo o la contraseña son incorrectos.';
     case 'email_not_confirmed':
-      return 'Confirma tu correo antes de iniciar sesión.';
+      return 'Esta cuenta aún no está activa. Solicita ayuda al administrador de U-Scan.';
+    case 'user_already_exists':
+    case 'email_exists':
+      return 'No se pudo crear la cuenta. Si ya te registraste, intenta iniciar sesión.';
     case 'weak_password':
       return 'Elige una contraseña más segura y vuelve a intentarlo.';
     case 'same_password':
@@ -65,7 +63,6 @@ export function AuthForm({ mode }: { mode: Mode }) {
   const state = location.state as { from?: unknown; expired?: boolean; updated?: boolean } | null;
   const [title, intro, action] = copy[mode];
   const needsEmail = mode !== 'reset',
-    needsPassword = mode !== 'forgot' && mode !== 'resend',
     newPassword = mode === 'register' || mode === 'reset';
   if (updated) return <Navigate to="/cuenta" replace state={{ updated: true }} />;
   if (mode === 'reset' && session !== undefined && (!session || recoveryUser() !== session.user.id))
@@ -103,34 +100,24 @@ export function AuthForm({ mode }: { mode: Mode }) {
     setNotice('');
     try {
       const auth = getPublicSupabase().auth;
-      const callback = window.location.origin + '/auth/confirmar';
       if (mode === 'login') {
         const result = await auth.signInWithPassword({ email, password });
         if (result.error) throw result.error;
         form.reset();
       } else if (mode === 'register') {
-        const result = await auth.signUp({
-          email,
-          password,
-          options: { emailRedirectTo: callback },
-        });
+        if (!(await directSignupEnabled())) {
+          setError(authError('signup_disabled'));
+          return;
+        }
+        const result = await auth.signUp({ email, password });
         if (result.error) throw result.error;
         form.reset();
         if (!result.data.session)
-          setNotice('Revisa tu correo para confirmar la cuenta. Abre el enlace en este navegador.');
-      } else if (mode === 'resend') {
-        const { error } = await auth.resend({
-          type: 'signup',
-          email,
-          options: { emailRedirectTo: callback },
-        });
-        if (error && error.code !== 'user_not_found' && error.code !== 'email_exists') throw error;
-        form.reset();
-        setNotice(
-          'Si tu cuenta está pendiente de confirmación, recibirás un correo. Abre solo el enlace más reciente en este mismo navegador y dispositivo.',
-        );
+          setError('No se pudo iniciar la sesión. Intenta ingresar con tu correo y contraseña.');
       } else if (mode === 'forgot') {
-        const result = await auth.resetPasswordForEmail(email, { redirectTo: callback });
+        const result = await auth.resetPasswordForEmail(email, {
+          redirectTo: window.location.origin + '/auth/confirmar',
+        });
         if (result.error) throw result.error;
         form.reset();
         setNotice(
@@ -145,11 +132,7 @@ export function AuthForm({ mode }: { mode: Mode }) {
       }
     } catch (err) {
       const code = err && typeof err === 'object' && 'code' in err ? String(err.code) : undefined;
-      // Mantener la misma respuesta pública al registrar una dirección conocida.
-      if (mode === 'register' && code === 'user_already_exists') {
-        form.reset();
-        setNotice('Revisa tu correo para confirmar la cuenta. Abre el enlace en este navegador.');
-      } else setError(authError(code));
+      setError(authError(code));
     } finally {
       setBusy(false);
     }
@@ -213,7 +196,7 @@ export function AuthForm({ mode }: { mode: Mode }) {
                 />
               </label>
             )}
-            {needsPassword && (
+            {mode !== 'forgot' && (
               <label>
                 {newPassword ? 'Nueva contraseña' : 'Contraseña'}
                 <input
@@ -249,9 +232,6 @@ export function AuthForm({ mode }: { mode: Mode }) {
           </form>
         )}
         <div className="auth-links">
-          {(mode === 'login' || (mode === 'register' && notice)) && (
-            <Link to="/auth/reenviar">Reenviar confirmación</Link>
-          )}
           {mode === 'login' ? (
             <>
               <Link to="/auth/registro">Crear cuenta</Link>

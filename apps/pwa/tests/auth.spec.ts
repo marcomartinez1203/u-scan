@@ -28,57 +28,39 @@ test('acceso protegido, ingreso, restauración y salida', async ({ page }) => {
   await login(page);
   await expect(page).toHaveURL('/cuenta');
 });
-test('registro y confirmación PKCE sin matrícula automática', async ({ page }) => {
-  const state = await mockAuth(page);
-  state.student = false;
+async function register(page: Page) {
   await page.goto('/auth/registro');
   await page.getByLabel('Correo electrónico').fill(testEmail);
   await page.getByLabel('Nueva contraseña').fill(testPassword);
   await page.getByLabel('Repetir contraseña').fill(testPassword);
   await page.getByRole('button', { name: 'Crear cuenta' }).click();
-  await expect(page.getByRole('status')).toContainText('confirma');
-  await expect(page.getByRole('link', { name: 'Reenviar confirmación' })).toBeVisible();
-  expect(state.challenge).toBeTruthy();
-  await page.goto('/auth/confirmar?code=test-code');
+}
+
+test('registro con sesión directa sin verificación de correo ni matrícula automática', async ({
+  page,
+}) => {
+  const state = await mockAuth(page);
+  state.student = false;
+  const signup = page.waitForRequest('**/auth/v1/signup*');
+  await register(page);
   await expect(page).toHaveURL('/cuenta');
-  expect(state.exchanges).toBe(1);
+  expect(new URL((await signup).url()).searchParams.has('redirect_to')).toBe(false);
+  expect(state.signups).toBe(1);
+  expect(state.exchanges).toBe(0);
   await expect(page.getByText(/La Universidad debe vincular/)).toBeVisible();
   await page.goto('/recorrido');
   await expect(page).toHaveURL('/cuenta');
 });
-test('un enlace vencido permite reenviar la confirmación y completar PKCE sin otra cuenta', async ({
-  page,
-  context,
-}) => {
+
+test('evita generar correos cuando el proyecto todavía exige verificación', async ({ page }) => {
   const state = await mockAuth(page);
-  state.student = false;
-  await page.goto(
-    '/auth/confirmar?error=access_denied&error_code=otp_expired&error_description=privado',
-  );
-  await expect(page.getByRole('alert')).toContainText('venció');
-  await expect(page.getByRole('alert')).not.toContainText('privado');
-  await expect(page).toHaveURL('/auth/confirmar');
-  await page.getByRole('link', { name: 'Reenviar confirmación' }).click();
-  await expect(page).toHaveURL('/auth/reenviar');
-  await expect(page.locator('input[type="password"]')).toHaveCount(0);
-  await page.getByLabel('Correo electrónico').fill(testEmail);
-  const send = page.getByRole('button', { name: 'Enviar nuevo enlace' });
-  await context.setOffline(true);
-  await expect(send).toBeDisabled();
-  await context.setOffline(false);
-  const request = page.waitForRequest('**/auth/v1/resend*');
-  await send.click();
-  const sent = await request;
-  expect(sent.postDataJSON()).toMatchObject({ type: 'signup', email: testEmail });
-  expect(new URL(sent.url()).searchParams.get('redirect_to')).toBe(
-    new URL('/auth/confirmar', page.url()).href,
-  );
-  await expect(page.getByRole('status')).toContainText('más reciente');
-  expect(state.challenge).toBeTruthy();
-  expect(state.exchanges).toBe(0);
-  await page.goto('/auth/confirmar?code=test-code');
-  await expect(page).toHaveURL('/cuenta');
-  expect(state.exchanges).toBe(1);
+  state.directSignup = false;
+  await register(page);
+  await expect(page.getByRole('alert')).toContainText('registro está deshabilitado');
+  expect(state.signups).toBe(0);
+  await page.goto('/auth/ingreso');
+  await expect(page.getByRole('heading', { name: 'Iniciar sesión' })).toBeVisible();
+  await expect(page.getByRole('link', { name: /reenviar/i })).toHaveCount(0);
 });
 
 test('distingue un enlace incompleto, un error en el fragmento y la falta de verificador local', async ({
@@ -170,7 +152,7 @@ test('los formularios públicos mantienen accesibilidad y se recuperan al volver
 }) => {
   await mockAuth(page);
   await page.setViewportSize({ width: 320, height: 740 });
-  for (const path of ['/auth/ingreso', '/auth/registro', '/auth/reenviar', '/auth/recuperar']) {
+  for (const path of ['/auth/ingreso', '/auth/registro', '/auth/recuperar']) {
     await page.goto(path);
     await expect(page.getByRole('button', { name: 'Accesibilidad' })).toBeVisible();
     const result = await new AxeBuilder({ page })

@@ -92,7 +92,7 @@ export function AccountPage() {
             ? 'Tu perfil de estudiante está vinculado.'
             : advisor || coordinator
               ? 'Tu cuenta tiene acceso institucional de Bienestar.'
-              : 'Tu cuenta está confirmada. La Universidad debe vincular tu perfil para habilitar el recorrido.'}
+              : 'Tu cuenta está activa. La Universidad debe vincular tu perfil para habilitar el recorrido.'}
         </GuideNote>
         {(advisor || coordinator) && (
           <p>

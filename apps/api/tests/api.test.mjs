@@ -56,14 +56,19 @@ test('el catálogo propaga el token de cada solicitud al RPC de Supabase', async
   const seen = [];
   const rpc = createServer((req, res) => {
     const token = req.headers.authorization;
-    const valid = ['Bearer context-a', 'Bearer context-b', 'Bearer adviser'].includes(token);
+    const valid = [
+      'Bearer context-a',
+      'Bearer context-b',
+      'Bearer adviser',
+      'Bearer guest',
+    ].includes(token);
     res.writeHead(valid ? 200 : 401, { 'Content-Type': 'application/json' });
     if (!valid) return res.end(JSON.stringify({ code: 'bad_jwt', message: 'Invalid JWT' }));
     if (req.url === '/auth/v1/user')
       return res.end(
         JSON.stringify({
           id: 'isolated-context',
-          email_confirmed_at: '2026-01-01',
+          is_anonymous: token === 'Bearer guest',
           user_metadata: { role: 'coordinator' },
         }),
       );
@@ -106,6 +111,7 @@ test('el catálogo propaga el token de cada solicitud al RPC de Supabase', async
       });
     assert.equal((await request('stations', 'adviser')).status, 403);
     assert.equal((await request('auth/access', 'invalid')).status, 401);
+    assert.equal((await request('auth/access', 'guest')).status, 401);
     assert.equal((await request('auth/access?user_id=someone', 'context-a')).status, 400);
     assert.deepEqual((await (await request('auth/access', 'adviser')).json()).data, {
       student: false,

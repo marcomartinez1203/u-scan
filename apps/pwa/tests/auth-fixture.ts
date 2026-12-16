@@ -45,6 +45,8 @@ export async function mockAuth(page: Page, initial?: 'student' | 'expired') {
     logouts: 0,
     challenge: '',
     exchanges: 0,
+    directSignup: true,
+    signups: 0,
   };
   if (initial)
     await page.addInitScript(
@@ -90,6 +92,11 @@ export async function mockAuth(page: Page, initial?: 'student' | 'expired') {
     const req = route.request(),
       url = new URL(req.url()),
       grant = url.searchParams.get('grant_type');
+    if (url.pathname.endsWith('/settings')) {
+      return route.fulfill({
+        json: { mailer_autoconfirm: state.directSignup, disable_signup: false },
+      });
+    }
     const body = req.postDataJSON() ?? {};
     const error = (code: string) =>
       route.fulfill({
@@ -118,9 +125,13 @@ export async function mockAuth(page: Page, initial?: 'student' | 'expired') {
       }
       return route.fulfill({ json: testSession() });
     }
-    if (/\/(recover|signup|resend)$/.test(url.pathname)) {
+    if (url.pathname.endsWith('/signup')) {
+      state.signups++;
+      return route.fulfill({ json: testSession() });
+    }
+    if (url.pathname.endsWith('/recover')) {
       state.challenge = body.code_challenge;
-      return route.fulfill({ json: url.pathname.endsWith('/signup') ? testSession().user : {} });
+      return route.fulfill({ json: {} });
     }
     if (url.pathname.endsWith('/user')) {
       if (req.method() === 'PUT') state.updates++;

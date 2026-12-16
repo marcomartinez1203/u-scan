@@ -19,7 +19,7 @@ La [estación tecnológica](docs/architecture/technological.md) ofrece doce ejer
 En **Mi perfil estudiantil → Mis autorizaciones** se consultan por separado el tamizaje y el acompañamiento institucional. La aplicación permite decidir sobre las versiones vigentes y consultar o retirar las autorizaciones propias. Cuando falta un documento publicado, muestra una propuesta de lectura. [Consentimiento informado, endpoints y pruebas](docs/architecture/consents.md)
 
 La subfase 9.2 incorpora el perfil estudiantil en **Mi cuenta → Mi perfil estudiantil**.
-Cada cuenta confirmada puede declarar su programa y periodo de ingreso cuando la
+Cada cuenta activa puede declarar su programa y periodo de ingreso cuando la
 Universidad publique los catálogos. La declaración permanece pendiente hasta que exista
 una vinculación institucional. [Perfil, endpoints y pruebas](docs/architecture/student-profile.md)
 

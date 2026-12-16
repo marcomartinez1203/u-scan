@@ -10,7 +10,7 @@ function linkError(error: unknown) {
   switch (code) {
     case 'otp_expired':
     case 'flow_state_expired':
-      return 'El enlace venció o ya se usó. Si confirmabas tu correo, prueba iniciar sesión antes de pedir otro enlace.';
+      return 'El enlace venció o ya se usó. Solicita otro si necesitas recuperar tu contraseña.';
     case 'pkce_code_verifier_not_found':
     case 'bad_code_verifier':
       return 'Este navegador no pudo vincular el enlace con tu solicitud. Abre el correo más reciente en el mismo navegador y dispositivo donde lo pediste.';
@@ -77,7 +77,7 @@ export function AuthCallback() {
     };
   }, [nav, online]);
   return (
-    <PageLayout title="Verificar correo">
+    <PageLayout title="Recuperar contraseña">
       <div className="auth-panel">
         <p role={failure ? 'alert' : 'status'}>
           {failure ||
@@ -88,7 +88,6 @@ export function AuthCallback() {
         {failure && (
           <div className="auth-links">
             <Link to="/auth/ingreso">Iniciar sesión</Link>
-            <Link to="/auth/reenviar">Reenviar confirmación</Link>
             <Link to="/auth/recuperar">Recuperar contraseña</Link>
           </div>
         )}

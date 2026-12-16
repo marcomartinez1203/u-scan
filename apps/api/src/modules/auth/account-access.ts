@@ -27,7 +27,7 @@ export async function verifiedAccount(
     throw new ApiError(503, 'AUTH_UNAVAILABLE', 'No se pudo verificar la sesión.');
   }
   const user = identity.data.user;
-  if (!user?.id || user.is_anonymous || !user.email_confirmed_at) throw unauthorized();
+  if (!user?.id || user.is_anonymous) throw unauthorized();
   const client = serverClient(project, token);
   const { data, error, status } = await client.rpc('uscan_my_access').single();
   if (status === 401) throw unauthorized();
