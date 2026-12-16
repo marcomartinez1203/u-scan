@@ -39,8 +39,9 @@ error con los logs usando el identificador generado por el servidor.
 
 ## Capas
 
-`src/server.ts` valida el entorno e inicia y cierra el listener. `src/app.ts`
-ensambla Express, los middlewares y las rutas de la versión 1. En
+`src/app.ts` valida el entorno, ensambla Express con sus rutas y exporta la aplicación
+por defecto para que Vercel pueda invocarla. `src/server.ts` abre y cierra el puerto
+cuando se ejecuta con Node.js de forma independiente. En
 `src/modules/health/`, la ruta aplica el esquema Zod, el controlador prepara la
 respuesta y el servicio proporciona el estado. `middlewares/validate-request.ts`
 entrega la entrada validada en `res.locals.input`. Los módulos que requieran

@@ -31,7 +31,7 @@ const schema = z
     ...config,
     CORS_ORIGINS: (config.CORS_ORIGINS ?? (config.NODE_ENV === 'production' ? '' : localOrigins))
       .split(',')
-      .map((value) => value.trim())
+      .map((value) => value.trim().replace(/\/$/, ''))
       .filter(Boolean),
   }))
   .pipe(

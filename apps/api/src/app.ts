@@ -1,7 +1,7 @@
 import express from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
-import type { Environment } from './config/environment.js';
+import { readEnvironment, type Environment } from './config/environment.js';
 import { ApiError } from './errors/api-error.js';
 import { errorHandler } from './middlewares/error-handler.js';
 import { requestLog } from './middlewares/request-log.js';
@@ -14,7 +14,7 @@ import { institutionalRoutes } from './modules/institutional/institutional.route
 import { authRoutes } from './modules/auth/auth.routes.js';
 import { profileRoutes } from './modules/student-profile/profile.routes.js';
 import { consentRoutes } from './modules/consents/consent.routes.js';
-import type { readProject } from './database/supabase.js';
+import { readProject, serverClient } from './database/supabase.js';
 
 export function createApp(config: Environment, project?: ReturnType<typeof readProject>) {
   const app = express();
@@ -54,3 +54,13 @@ export function createApp(config: Environment, project?: ReturnType<typeof readP
   app.use(errorHandler);
   return app;
 }
+
+// Vercel invoca Express directamente. Solo server.ts abre un puerto local.
+export const environment = readEnvironment(process.env);
+const project =
+  process.env.SUPABASE_URL || process.env.SUPABASE_PUBLISHABLE_KEY
+    ? readProject(process.env)
+    : undefined;
+const app = createApp(environment, project);
+if (project) app.locals.supabase = serverClient(project);
+export default app;

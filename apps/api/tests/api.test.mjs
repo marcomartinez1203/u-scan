@@ -27,6 +27,25 @@ test('valida la configuración antes de escuchar', () => {
     assert.throws(() => readEnvironment(input), /Configuración inválida/);
   }
   assert.deepEqual(readEnvironment({ NODE_ENV: 'production' }).CORS_ORIGINS, []);
+  assert.deepEqual(readEnvironment({ CORS_ORIGINS: allowed + '/' }).CORS_ORIGINS, [allowed]);
+});
+
+test('Vercel puede invocar directamente la aplicación exportada sin arrancar el servidor local', async () => {
+  const { default: handler } = await import('../dist/app.js');
+  assert.equal(typeof handler, 'function');
+  const http = createServer(handler).listen(0, '127.0.0.1');
+  try {
+    await once(http, 'listening');
+    const base = 'http://127.0.0.1:' + http.address().port;
+    const health = await globalThis.fetch(base + '/api/v1/health');
+    assert.equal(health.status, 200);
+    assert.deepEqual((await health.json()).data, { status: 'ok' });
+    const access = await globalThis.fetch(base + '/api/v1/auth/access');
+    assert.equal(access.status, 401);
+    assert.equal((await access.json()).error.code, 'ACCESS_DENIED');
+  } finally {
+    await new Promise((resolve) => http.close(resolve));
+  }
 });
 
 test('health devuelve el contrato, un identificador propio y las cabeceras', async () => {

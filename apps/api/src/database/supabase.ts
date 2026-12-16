@@ -3,12 +3,19 @@ import { z } from 'zod';
 import type { Database } from '../types/database.generated.js';
 
 const project = z.object({
-  SUPABASE_URL: z.url().refine((value) => {
-    if (!URL.canParse(value)) return false;
-    const url = new URL(value);
-    return url.protocol === 'https:' && value.replace(/\/$/, '') === url.origin;
-  }),
-  SUPABASE_PUBLISHABLE_KEY: z.string().regex(/^sb_publishable_[A-Za-z0-9_-]+$/),
+  SUPABASE_URL: z
+    .string()
+    .trim()
+    .pipe(z.url())
+    .refine((value) => {
+      if (!URL.canParse(value)) return false;
+      const url = new URL(value);
+      return url.protocol === 'https:' && value.replace(/\/$/, '') === url.origin;
+    }),
+  SUPABASE_PUBLISHABLE_KEY: z
+    .string()
+    .trim()
+    .regex(/^sb_publishable_[A-Za-z0-9_-]+$/),
 });
 
 export function readProject(input: NodeJS.ProcessEnv) {

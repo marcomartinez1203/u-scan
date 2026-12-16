@@ -11,7 +11,7 @@
     "api": {
       "root": "apps/api",
       "framework": "express",
-      "entrypoint": "src/server.ts",
+      "entrypoint": "src/app.ts",
       "buildCommand": "npm run build --workspace=@u-scan/shared && npm run build --workspace=@u-scan/api"
     }
   },
