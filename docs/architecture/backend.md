@@ -40,8 +40,14 @@ error con los logs usando el identificador generado por el servidor.
 ## Capas
 
 `src/app.ts` valida el entorno, ensambla Express con sus rutas y exporta la aplicación
-por defecto para que Vercel pueda invocarla. `src/server.ts` abre y cierra el puerto
-cuando se ejecuta con Node.js de forma independiente. En
+por defecto. `src/server.ts` abre y cierra el puerto para la ejecución local.
+En Vercel, `build:vercel` empaqueta la aplicación y `@u-scan/shared` en
+`dist/handler.js`. El punto de entrada `apps/api/app.mjs` carga ese archivo sin
+abrir un puerto. Si la carga falla devuelve 503 y registra `startup_failed` sin
+imprimir valores de entorno. La comprobación de producción espera 200 en
+`/api/v1/health` y 401 en `/api/v1/auth/access` sin sesión.
+
+En
 `src/modules/health/`, la ruta aplica el esquema Zod, el controlador prepara la
 respuesta y el servicio proporciona el estado. `middlewares/validate-request.ts`
 entrega la entrada validada en `res.locals.input`. Los módulos que requieran

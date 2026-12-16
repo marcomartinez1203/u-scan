@@ -11,8 +11,8 @@
     "api": {
       "root": "apps/api",
       "framework": "express",
-      "entrypoint": "src/app.ts",
-      "buildCommand": "npm run build --workspace=@u-scan/shared && npm run build --workspace=@u-scan/api"
+      "entrypoint": "app.mjs",
+      "buildCommand": "npm run build --workspace=@u-scan/shared && npm run build:vercel --workspace=@u-scan/api"
     }
   },
   "rewrites": [
