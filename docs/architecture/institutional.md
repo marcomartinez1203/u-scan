@@ -342,4 +342,25 @@ node apps/api/tests/consent-concurrency.mjs $env:PG_BIN --activity-runs --audito
 npm.cmd run test:e2e --workspace=@u-scan/pwa -- results.spec.ts institutional.spec.ts support.spec.ts
 ```
 
-El ensayo usa datos sintéticos, autenticación y transporte de PostgREST simulados, Express y PostgreSQL local con RLS. Comprueba la vista previa, la entrega, el aislamiento entre usuarios, la retirada, reintentos, concesiones simultáneas, reasignación y cierre. El modo `--sharing` instala el esquema de indicadores sin ejecutar su validación metodológica. La prueba separada `--indicator-proposal` detectó una diferencia de huella en `CampusExercise.tsx` tras el cambio de manejo de interrupciones de `f55dfd4`. Se conserva el manifiesto congelado.
+El ensayo usa datos sintéticos, autenticación y transporte de PostgREST simulados, Express y PostgreSQL local con RLS. Comprueba la vista previa, la entrega, el aislamiento entre usuarios, la retirada, reintentos, concesiones simultáneas, reasignación y cierre. Para la regresión conjunta, sustituir `--sharing` por `--indicator-proposal`. La prueba comprueba las huellas actuales de `CampusExercise.tsx` y del módulo de interrupciones. También reconstruye en memoria la revisión previa a `f55dfd4` para verificar su coincidencia exacta con el manifiesto congelado. La comparación de respuestas continúa deshabilitada.
+
+## Alta inicial en producción
+
+El operador autorizado utiliza [el script privado](../../apps/api/scripts/institutional-setup.mjs) con la conexión de administración del backend. El comando sin argumentos devuelve conteos sin identificar personas.
+
+```powershell
+npm.cmd run institutional:setup --workspace=@u-scan/api
+```
+
+El archivo local `apps/api/.env.institutional.json` se excluye de Git. La [plantilla del alta](../../apps/api/scripts/institutional-setup.example.json) incluye dos servicios sugeridos y dos borradores pendientes de revisión. Conservar en el archivo local solo la oferta y los textos autorizados. El marcador de pendiente impide activar los borradores. La referencia de aprobación permite localizar la evidencia externa. El script no puede comprobar su autenticidad.
+
+Verificar la titularidad de las cuentas por un canal institucional. Registrar los UUID de Auth del estudiante, de quien coordina y de quien atiende, junto con la etiqueta profesional aprobada. El alta comprueba la coincidencia del programa y el periodo declarados con los datos verificados. Se requieren tres personas distintas para que coordinación pueda asignar el caso sin autoasignación ni acceso al propio expediente.
+
+Con la aprobación documentada, simular el alta y comprobar los conteos antes de confirmarla.
+
+```powershell
+npm.cmd run institutional:setup --workspace=@u-scan/api -- dry-run
+npm.cmd run institutional:setup --workspace=@u-scan/api -- apply
+```
+
+El alta inicial crea los vínculos, documentos de versión 1 y servicios en una transacción. Una incompatibilidad revierte la operación completa. Repetir la misma configuración conserva los registros. Cada estudiante decide sobre los dos documentos y sobre cada permiso de consulta dentro de la PWA. No se generan decisiones ni solicitudes automáticas.

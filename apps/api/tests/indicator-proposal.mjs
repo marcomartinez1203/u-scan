@@ -15,6 +15,41 @@ const manifest = JSON.parse(
   await readFile(file('apps/api/src/modules/screening/indicators/keys.v1.json'), 'utf8'),
 );
 
+// f55dfd4 extrajo el envío de interrupciones. Verificar la nueva implementación
+// y reconstruir exactamente la fuente congelada para contrastar el resto del archivo.
+async function checkCampusRevision() {
+  const root = 'apps/pwa/src/features/screening/';
+  const path = root + 'technological/CampusExercise.tsx';
+  const hook = root + 'shared/useActivitySession.ts';
+  const source = async (name) => (await readFile(file(name), 'utf8')).replaceAll('\r\n', '\n');
+  assert.equal(
+    digest(await source(hook)),
+    'c3ab4331a901047fce74d6c82551534b70030b7f1071389e81233a1fdcf442ca',
+    hook,
+  );
+  const current = await source(path);
+  assert.equal(
+    digest(current),
+    '44544a6909d2de5f1e5a9304f492757db8b1004f5cec7bafefdb2a2a0970c55f',
+    path,
+  );
+  const original = current
+    .replace('import { useAttemptInterruption, viewport }', 'import { useInterruption, viewport }')
+    .replace(
+      '  useAttemptInterruption(fields, act, hide, interrupted, busy);',
+      `  useInterruption(code, item, hide);
+  useEffect(() => {
+    window.addEventListener('pagehide', hide);
+    return () => window.removeEventListener('pagehide', hide);
+  }, [hide]);
+  useEffect(() => {
+    if (interrupted && !busy) void act({ kind: 'interrupt', code, item, attempt, layout });
+  }, [act, interrupted, busy, attempt, code, item, layout]);`,
+    );
+  assert.equal(digest(original), manifest.sourceSha256[path], path);
+  return path;
+}
+
 async function checkSources(sql) {
   // Revisión del banco y del orden de alternativas, sin respuestas de participantes.
   const expectedLabels = {
@@ -29,7 +64,9 @@ async function checkSources(sql) {
   };
   assert.equal(manifest.comparisonAuthorized, false);
   assert.equal(manifest.definitions.length, 16);
+  const campus = await checkCampusRevision();
   for (const [path, expected] of Object.entries(manifest.sourceSha256)) {
+    if (path === campus) continue;
     const bytes = await readFile(file(path));
     assert.equal(
       digest(path.endsWith('.wav') ? bytes : bytes.toString().replaceAll('\r\n', '\n')),

@@ -1,0 +1,29 @@
+{
+  "approvalReference": "",
+  "student": {
+    "userId": "",
+    "programCode": "",
+    "periodCode": ""
+  },
+  "coordinatorId": "",
+  "advisor": {
+    "userId": "",
+    "workLabel": ""
+  },
+  "documents": {
+    "screening": "[PENDIENTE] Participar es voluntario. En las cuatro estaciones de U-Scan podrás explorar situaciones de estudio y uso de herramientas digitales. Se registrarán tus respuestas, omisiones, tiempos de interacción y ajustes de accesibilidad para describir tu participación y estudiar posibles barreras. U-Scan no realiza diagnósticos. Puedes pausar el recorrido o dejar de participar. Rechazar o retirar esta autorización no impide solicitar apoyo. Solo si decides compartir un recorrido finalizado, el profesional asignado podrá consultar la fecha de cierre y el número de ejercicios con respuesta por estación. Retirar el permiso de acceso no borra los registros. Falta concretar responsable, destinatarios, conservación, derechos y canales de atención.",
+    "support": "[PENDIENTE] Puedes pedir acompañamiento sin realizar el tamizaje. Coordinación organizará la asignación de tu solicitud. El profesional asignado consultará la solicitud y su historial para orientarte. Compartir un resumen de participación es opcional y requiere otra decisión. El resumen excluye tus respuestas individuales y los indicadores experimentales. Puedes retirar el permiso desde Mi participación y la autorización de acompañamiento desde Mis autorizaciones. Esto limita consultas futuras y no equivale a solicitar la eliminación de datos. Falta concretar responsable, conservación, derechos y canales de atención."
+  },
+  "services": [
+    {
+      "code": "ORIENTACION",
+      "name": "Orientación para el ingreso universitario",
+      "purpose": "Orientar al estudiante sobre las opciones de apoyo disponibles para iniciar su vida universitaria."
+    },
+    {
+      "code": "ACCESIBILIDAD",
+      "name": "Accesibilidad en el estudio",
+      "purpose": "Revisar con el estudiante las dificultades de acceso a materiales y herramientas digitales y explorar alternativas de apoyo."
+    }
+  ]
+}

@@ -84,6 +84,10 @@ try {
     GRANT USAGE ON SCHEMA auth TO authenticated`,
     )
     .simple();
+  if (argv.includes('--institutional')) {
+    const { testSetup } = await import('./institutional-setup.mjs');
+    await testSetup(sql);
+  }
   const cognitiveSnapshot = argv[3] === '--activity-runs' && argv.includes('--cognitive-snapshot');
   const techSnapshot = argv[3] === '--activity-runs' && argv.includes('--technological-snapshot');
   const indicatorSnapshot = argv.includes('--indicator-snapshot');

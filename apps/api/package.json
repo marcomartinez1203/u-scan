@@ -6,6 +6,7 @@
   "scripts": {
     "check:supabase": "node --env-file-if-exists=.env --import tsx src/database/check-connection.ts",
     "check:schema": "npm run build && node --env-file=.env scripts/check-schema.mjs",
+    "institutional:setup": "node --env-file=.env scripts/institutional-setup.mjs",
     "db:types": "node --env-file=.env scripts/generate-db-types.mjs",
     "indicators:catalog": "node --env-file=.env scripts/indicator-catalog.mjs",
     "indicators:validate": "node --env-file-if-exists=.env.validation dist/modules/screening/indicators/validate.js",
